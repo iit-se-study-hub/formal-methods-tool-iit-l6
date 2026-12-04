@@ -579,6 +579,12 @@ body.rc-resizing, body.rc-resizing * { user-select: none !important; cursor: inh
 #qa-q .qtext { display: block; max-width: 62ch }
 #qa-q .qtext.sb { margin-top: .7em }
 #qa-q .qtext.q-ask { font-weight: 600; margin-top: .7em }
+#qa-q .qtext.q-lead { font-weight: 600; margin-top: .7em }
+#qa-q .qparts { display: block; margin: .3em 0 .2em }
+#qa-q .qpart { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; max-width: 72ch }
+#qa-q .qlab { flex: none; min-width: 2.6em; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 600 13px/1.7 var(--f-mono); text-align: center }
+#qa-q .qpx { min-width: 0; overflow-wrap: anywhere }
+#qa-q .qpx code { font: 400 16px/1.6 var(--f-mono); font-variant-ligatures: none; background: none; padding: 0; white-space: pre-wrap }
 #qa-q code { font-size: 15px }
 #qa-q .cheat-row { font-size: 16px; font-weight: 400 }
 #qa-q .qcode { display: block; white-space: pre; overflow-x: auto; margin: .5em 0; padding: 10px 14px; background: var(--sunk); border: 1px solid var(--line);

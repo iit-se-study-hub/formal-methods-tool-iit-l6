@@ -648,6 +648,33 @@ const dDone = () => DSET.filter((q, i) => dq.ans[i] != null).length;
 function dGo(at) { dq.at = at; saveDq(); renderDrill(); }
 /* A drill question: definitions and expressions (indented lines, or lines like "A = {…}", "x : T", "!(x)…") go in a
    code block with even spacing; the wording around them stays as normal text. */
+/* Wording with part labels on one line ("Evaluate: (a) X (b) Y …") becomes a lead line plus one row per part:
+   the label as a small tag, then the part. A part that is an expression (no plain English) is shown in the code font. */
+const PART_RE = /(^|\s)(\((?:[a-h]|i{1,3}|iv|v)\))\s/g;
+const MATH_WORDS = new Set(["card", "dom", "ran", "pow", "iseq", "seq", "first", "last", "front", "tail", "rev", "conc", "size", "max", "min", "union", "inter", "prj1", "prj2", "skip", "begin", "end", "pre", "then", "else", "var", "not", "and", "bool", "true", "false"]);
+const isExpr = (t) => /[\\/{}|<>\[\]=:+*-]|\w\(/.test(t) && (t.match(/\b[a-z]{3,}\b/g) || []).filter((w) => !MATH_WORDS.has(w)).length < 2;
+function proseParts(text, sb) {
+  const out = [];
+  for (const line of text.split("\n")) {
+    const bits = line.split(PART_RE);   /* [lead, space, label, text, space, label, text, …] */
+    const gapCls = !out.length && sb ? " sb" : "";
+    if (bits.length < 4) {
+      const last = out[out.length - 1];
+      if (last && last.startsWith('<span class="qtext') && !last.includes("q-lead")) out[out.length - 1] = last.replace(/<\/span>$/, "\n" + mdl(line, true) + "</span>");
+      else out.push(`<span class="qtext${gapCls}">${mdl(line, true)}</span>`);
+      continue;
+    }
+    const lead = bits[0].trim();
+    if (lead) out.push(`<span class="qtext q-lead${gapCls}">${mdl(lead, true)}</span>`);
+    let rows = "";
+    for (let i = 2; i < bits.length; i += 3) {
+      const t = (bits[i + 1] || "").trim(), plain = t.replace(/[«»]/g, "");
+      rows += `<span class="qpart"><span class="qlab">${esc(bits[i])}</span> <span class="qpx">${isExpr(plain) ? `<code>${esc(plain)}</code>` : mdl(t, true)}</span></span>`;
+    }
+    out.push(`<span class="qparts">${rows}</span>`);
+  }
+  return out;
+}
 function drillQ(s) {
   /* "x : T" needs a space before the colon, so a label like "LibraryManagement: write …" stays text. */
   const isCode = (l) => /^\s+\S/.test(l) || /^\s*([!#]\(|[A-Za-z_]\w*(\s*=|\s+:)\s)/.test(l);
@@ -665,7 +692,7 @@ function drillQ(s) {
   };
   const parts = []; let code = [], prose = [], gap = false;
   const flush = () => {
-    if (prose.length) { parts.push(`<span class="qtext${gap && parts.length ? " sb" : ""}">${mdl(prose.join("\n"), true)}</span>`); prose = []; gap = false; }
+    if (prose.length) { proseParts(prose.join("\n"), gap && parts.length).forEach((p) => parts.push(p)); prose = []; gap = false; }
     if (code.length) { parts.push(`<span class="qcode">${code.map((l) => esc(tidy(l))).join("\n")}</span>`); code = []; gap = false; }
   };
   for (const l of s.split("\n")) {
