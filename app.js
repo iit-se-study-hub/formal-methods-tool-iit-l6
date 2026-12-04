@@ -369,7 +369,8 @@ window.REHEARSAL_VISITED = {
 };
 let mode = store.get("mode", "learn");
 
-function points(L) { return L.pts.filter((p) => (p.lv || "slx").includes(level)); }
+/* The Simple / Lecture / Exam switch is gone: every point shows (p.lv tags are kept in the data but ignored). */
+function points(L) { return L.pts; }
 
 function buildStrip() {
   let prevLec = null;
@@ -482,8 +483,7 @@ function ptFigure(f, title) {
   return `<figure class="ptimg"><button type="button" style="background:${esc(f.bg || "#FFFFFF")}" data-img="${esc(f.img)}" data-img-title="${esc(title)}" data-img-cap="${esc(f.cap)}" aria-label="${tr("Enlarge diagram: ")}${esc(f.alt)}"><img src="${esc(f.img)}" alt="${esc(f.alt)}" width="1280" height="714" loading="lazy"></button><figcaption>${esc(f.cap)} <span>· ${tr(f.note || "AI diagram, labels checked against the slide")}</span></figcaption></figure>`;
 }
 function go(i) { ti = (i + LESSONS.length) % LESSONS.length; pi = 0; renderTopic(); scrollTo({ top: 0 }); }
-/* Used by the lesson search (search.js): open a lesson at one of its points (index in L.pts, -1 = top).
-   If that point is hidden at the current depth, switch to a depth that shows it. */
+/* Used by the lesson search (search.js): open a lesson at one of its points (index in L.pts, -1 = top). */
 window.REHEARSAL_SEARCH = {
   short: SHORT, hint: "relations, override, injective",
   label: (L) => (DECKS[L.lec] && DECKS[L.lec].name) || L.lec,
@@ -493,8 +493,6 @@ window.REHEARSAL_SEARCH = {
     go(i);
     const L = LESSONS[ti], p = j >= 0 ? L.pts[j] : null;
     if (!p) return -1;
-    const lv = p.lv || "slx";
-    if (!lv.includes(level)) { level = lv.includes("l") ? "l" : lv[0]; store.set("level", level); paintLevel(); }
     pi = points(L).indexOf(p); renderSteps();
     return pi;
   }
