@@ -1,0 +1,30 @@
+<<799>>
+Life එකේ male සහ female අයව record කරගන්නවා. Marriage එක Life ව USES කරන අතරේ marriage : male >+> female විදිහට තියාගන්නවා. Registrar එක Marriage ව EXTENDS කරනවා, Life ව INCLUDES කරලා born ව PROMOTES කරනවා, ඒ වගේම dies එකතු කරනවා—ඒකෙන් එකම step එකකදී ඒ කෙනාව අයින් කරලා එයාගේ marriage එකත් ඉවර කරනවා.
+<<800>>
+Registrar ඇතුළේ Marriage (marriage : male >+> female තියෙන, EXTENDS හරහා wedding, part සහ partner ඔක්කොම promote කරපු) සහ Life (male, female <: PERSON තියෙන, born promote කරලා die හංගපු) තියෙනවා. ඊතලයකින් පෙන්නන්නේ Marriage එක Life ව USES කරනවා කියලයි. Registrar ගේම operation එකක් වෙන dies එකෙන් part සහ die call කරනවා. Registrar ගේ interface එක: wedding, part, partner, born, dies.
+<<801>>
+Registrar එක Marriage ව EXTENDS කරනවා, Life ව INCLUDES කරලා PROMOTES born දෙනවා, ඒ වගේම Marriage එක Life ව USES කරනවා.
+<<802>>
+machine තුනයි clause තුනයි: **Life** (උපත්, මරණ), **Marriage** («USES Life»: මඟුල්, දික්කසාද, කවුද කාවද බැඳලා ඉන්නේ කියන එක), **Registrar** («EXTENDS Marriage», «INCLUDES Life», «PROMOTES born», ඒ එක්කම එයාගේම «dies»).
+<<803>>
+**Life**: «SETS PERSON; SEX = {boy, girl}», «male <: PERSON & female <: PERSON & male /\ female = {}» (කවුරුත් දෙපැත්තෙම නෑ). «born(pp, sex)» එකෙන් male හරි female හරි එකට අලුත් කෙනෙක් එකතු කරනවා; «die(pp)» එකෙන් එයාලව අයින් කරනවා.
+<<804>>
+male = {PERSON1, PERSON2}, female = {PERSON3, PERSON4}, marriage එකෙන් PERSON1 ව PERSON3 ටත් PERSON2 ව PERSON4 ටත් map කරනවා, ඒක partial injection එකක්. Check කරලා බැලුවොත්: wedding(PERSON1, PERSON4) run කරන්න බෑ මොකද PERSON1 දැනටමත් බැඳලා නිසා; partner(PERSON4) දුන්නම PERSON2 එනවා; part(PERSON2, PERSON4) run කරන්න පුළුවන්; wedding(PERSON3, PERSON1) බෑ මොකද PERSON3 male කෙනෙක් නෙවෙයි නිසා.
+<<805>>
+marriage : male >+> female: හැම කෙනෙක්ටම උපරිම වශයෙන් එක partner කෙනෙක් විතරයි ඉන්න පුළුවන්.
+<<806>>
+**Marriage** («USES Life»): «marriage : male >+> female» (partial injection එකක්: එක පාරකට එක partner කෙනයි). «wedding(mm, ff)» වලට දෙන්නම බැඳලා නැති අය වෙන්න ඕනේ; «part(mm, ff)» එකෙන් ජෝඩුව අයින් කරනවා; «partner(pp)» එකෙන් husband කෙනෙක්ට නම් «marriage(pp)» හරි wife කෙනෙක්ට නම් «marriage~(pp)» හරි return කරනවා. invariant එකේ Life ගේ «male» සහ «female» ගැන කියවෙන නිසා තමයි SEES නැතුව **USES** ඕන වෙන්නේ.
+<<807>>
+කලින්: male = {PERSON1, PERSON2}, marriage = {PERSON1 |-> PERSON3, PERSON2 |-> PERSON4}. Life ගේ die(PERSON1) විතරක් කළොත්: male = {PERSON2} වෙනවා ඒත් marriage එකේ තාම PERSON1 |-> PERSON3 තියෙනවා, ඉතින් Marriage ගේ invariant එක කැඩෙනවා. Registrar ගේ dies(PERSON1) එකෙන් die(PERSON1) || part(PERSON1, PERSON3) run කරනවා, එතකොට male = {PERSON2} සහ marriage = {PERSON2 |-> PERSON4} ඉතුරු වෙනවා, invariant එකත් රැකෙනවා.
+<<808>>
+die විතරක් තනියම කළොත් මැරුණු husband කෙනෙක් තාම බැඳලා ඉන්න විදිහට ඉතුරු වෙනවා; dies එකෙන් ඒ step එකේදීම marriage එකත් ඉවර කරනවා.
+<<809>>
+**Registrar** එක «born» ව promote කරනවා ඒත් «die» ව promote කරන්නේ **නෑ**. එයාගේම «dies(pp)» එකෙන් කරන්නේ «die(pp) || IF pp : dom(marriage) THEN part(pp, marriage(pp)) ELSIF pp : ran(marriage) THEN part(marriage~(pp), pp) END». නිකම්ම «die» කළොත් මැරුණු කෙනෙක් «marriage» එකේ ඉතුරු වෙලා Marriage ගේ invariant එක කැඩෙනවා.
+<<810>>
+Slide check: slide 54 එකේ ලියලා තියෙන්නේ «pp <-- partner(pp)» කියලා, output එකටයි input එකටයි දෙකටම එකම නම පාවිච්චි කරලා. B වලට වෙනස් නම් ඕනේ, උදාහරණයක් විදිහට «res <-- partner(pp)».
+<<811>>
+Slide check: slide 50 එකේ "Safes Machine Hierarchy" කියලා තිබුණට පෙන්නන්නේ Registrar ගේ එක, ඒ වගේම slide 57 ගේ diagram එකේ Marriage ගේ variable එකට «married» කියලා කියනවා machine එකේ «marriage» කියලා තියෙද්දී.
+<<812>>
+ඇයි Registrar එක born ව promote කරලා die ව promote නොකරන්නේ?
+<<813>>
+«born» එකෙන් Marriage ගේ invariant එක කඩන්න බෑ (අලුත් කෙනෙක් කොහොමත් බැඳලා නෑනේ). බැඳපු කෙනෙක්ට «die» කළොත් එයා «male»/«female» වලින් අයින් වුණාට «marriage» එකේ ඉතුරු වෙනවා. ඒක valid විදිහට තියාගන්න තමයි «dies» එකෙන් «die» සහ «part» දෙකම එකට call කරන්නේ.

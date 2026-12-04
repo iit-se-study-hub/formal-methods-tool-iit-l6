@@ -1,0 +1,44 @@
+<<632>>
+Four cards: !(x).(x:S => P) correct, things outside S are skipped; !(x).(x:S & P) wrong, claims the whole universe is in S; #(x).(x:S & P) correct, finds a real member of S; #(x).(x:S => P) wrong, true just by picking anything outside S.
+<<633>>
+Swap the pairs and the meaning breaks: ! with & claims everything is in S, # with => is true for free.
+<<634>>
+Exam rule of thumb: **! goes with =>**, **# goes with &**. Writing «!(x).(x:S & P)» wrongly claims *everything in the universe* is in S.
+<<635>>
+Three worked examples with a plain reading and a true and false case each: xx is a square (xx = 9 works with yy = 3, xx = 8 has no yy); ff is total (every input has an arrow); ff is injective (1→a, 2→b passes, 1→a, 2→a fails).
+<<636>>
+Read from the outside in: the quantifier, then the type test, then the property, and try a quick yes and no case.
+<<637>>
+Examples: "xx is a square" is «#(yy).(yy:NAT & xx = yy*yy)». "ff is total" is «!(xx).(xx:AA => #(yy).(yy:BB & (xx,yy):ff))». "ff is injective" is «!(xx,yy).(xx:AA & yy:AA => (xx/=yy => ff(xx)/=ff(yy)))».
+<<638>>
+Left: 4, 9, 10 each with its own divisor 2, 3, 2. Right: a grid of y = 2, 3, 5 against 4, 9, 10 where no row is all ticks.
+<<639>>
+!x.#y is true (a different y each time); #y.!x is false (no single y works).
+<<640>>
+**Order matters.** Take AA = {4,9,10}, BB = {2,3,5}. "For each x there's a y dividing it" «!x.#y» is **true**: you can pick a different y each time (4 by 2, 9 by 3, 10 by 2). "One y divides every x" «#y.!x» is **false**: 2 misses 9, 3 misses 4, 5 misses 4.
+<<641>>
+Slide check: slide 15 uses AA = {4,6,10} and says «#y.!x» is false, but **2 divides 4, 6 and 10**, so it is actually true. That's why the point above uses {4,9,10}. The slide's English also says "a yy:**AA**" where it means "a yy:**BB**".
+<<642>>
+Slide check: slide 8's «isOdd(nn) == (nn : NAT & nn mod 2 = 0)» actually tests for **even**.
+<<643>>
+Is «!(x).(x:NAT1 => #(y).(y:NAT1 & x<y & y<2*x))» true?
+<<644>>
+**False.** For x = 1 we'd need 1 < y < 2, and no whole number fits. (It holds for every x ≥ 2, e.g. y = x+1.)
+<<645>>
+Sequences: ordered lists
+<<646>>
+A train: carriages have positions 1, 2, 3… and two carriages may look the same. Sets can't do either.
+<<647>>
+A sequence is an ordered list [a,b,c] that allows duplicates. It is really a function from positions 1..n to values. s(i) gets item i; first and last get the ends.
+<<648>>
+Left: two sets with the same numbers in different orders are equal, and {1, 1, 2} = {1, 2}. Right: a train a, b, c is not equal to c, b, a, and [red, red] keeps its repeat with length 2.
+<<649>>
+A set only knows who is in it. A sequence also knows where each item sits and how many times it appears.
+<<650>>
+Sets ignore order and duplicates: «{0,1,2,5,23,99} = {1,99,5,2,23,0}». When **position** or **repeats** matter (a queue, a playlist, a train), use a [[sequence]].
+<<651>>
+[red, green, red, red] drawn as coloured cells at positions 1 to 4, of type seq(Colours), next to the empty sequence []. A table checks [], [red, green, red, red] and [red, green] against seq, seq1 (non-empty) and iseq (no repeats).
+<<652>>
+[] is in seq and iseq but not seq1; [red, green, red, red] is not in iseq because red repeats.
+<<653>>
+Written with square brackets: «[red, green, red, red] : seq(Colours)». The empty sequence is «[]». Special subsets: «seq1(S)» non-empty, «iseq(S)» no repeats (injective).

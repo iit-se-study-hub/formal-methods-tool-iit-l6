@@ -1,0 +1,62 @@
+<<301>>
+✗ no
+<<302>>
+✓ yes
+<<303>>
+**Neither**
+<<304>>
+✗ no
+<<305>>
+✗ no
+<<306>>
+The 3-step test on f = {1 to a, 2 to a, 3 to b} with target {a, b, c}. Step 1 lists the outputs a, a, b. Step 2 marks the repeated a: not injective. Step 3 marks c as missing: not surjective. Result: neither, shown as mailbox a with two letters, b with one, c empty.
+<<307>>
+Step 1: list the outputs. Step 2: a repeated output means not injective. Step 3: a missing target value means not surjective.
+<<308>>
+**The 3-step test.** Take «f = {1 |-> a, 2 |-> a, 3 |-> b}» into the target «{a, b, c}». **Step 1:** list the outputs: a, a, b. **Step 2 (injective?):** is any output repeated? Yes, «a» appears twice, so **not injective**. **Step 3 (surjective?):** is any target value missing from the list? Yes, «c» never appears, so **not surjective**. This f is neither (the bottom-right panel). This f fails both checks. A function that passes both would be **bijective**.
+<<309>>
+Run the 3-step test on «g = {1 |-> c, 2 |-> a, 3 |-> c, 4 |-> b}» into «{a, b, c}». Injective? Surjective?
+<<310>>
+Outputs: c, a, c, b. «c» is repeated, so **not injective** (1 and 3 share box c). Every target value a, b, c appears, so **surjective**. So g is a total surjection «-->>», but not a bijection.
+<<311>>
+{1 |-> a, 2 |-> a, 3 |-> b} into {a, b, c}: the outputs a, a, b have a repeated a, and the target value c never appears, so the answer is neither.
+<<312>>
+Repeated output: not injective. Missing target value: not surjective. Here both, so neither.
+<<313>>
+**Quick check for a set of pairs.** Look only at the **right-hand sides** (the outputs). **Any output repeated?** Then not injective. **Any target value missing?** Then not surjective. Example: «{1 |-> a, 2 |-> a, 3 |-> b}» into «{a, b, c}» has outputs a, a, b: «a» repeats and «c» is missing, so it is neither. Read the answer off the table.
+<<314>>
+Repeat?
+<<315>>
+Missing?
+<<316>>
+Answer
+<<317>>
+no
+<<318>>
+no
+<<319>>
+**bijective**
+<<320>>
+no
+<<321>>
+yes
+<<322>>
+**injective** only
+<<323>>
+yes
+<<324>>
+no
+<<325>>
+**surjective** only
+<<326>>
+yes
+<<327>>
+yes
+<<328>>
+**neither**
+<<329>>
+{1 |-> c, 2 |-> a, 3 |-> c, 4 |-> b} into {a, b, c}: n = 4 pairs, d = 3 different outputs, t = 3 target values. n ≠ d so not injective; d = t so surjective. Trap 1: an input twice on the left means not a function. Trap 2: surjective depends on the target.
+<<330>>
+n = d means injective, d = t means surjective, n = d = t means bijective. Watch the two traps.
+<<331>>
+**Even faster: count.** n = number of pairs, d = number of **different** outputs, t = size of the target. «n = d» means no repeats, so injective. «d = t» means nothing missing, so surjective. «n = d = t» means bijective. Example: «{1 |-> c, 2 |-> a, 3 |-> c, 4 |-> b}» into «{a, b, c}» gives n = 4, d = 3, t = 3, so not injective but surjective. **Size shortcut:** more inputs than outputs means it **can't** be injective; fewer inputs than outputs means it **can't** be surjective. **Trap 1:** if the same input appears twice on the **left** with different outputs (e.g. «1 |-> a, 1 |-> b»), it is not a function at all, so none of the three words apply. **Trap 2:** surjective depends on the target: the same pairs can be surjective into «{a, b}» but not into «{a, b, c}». In «f : A --> B», B is the target.

@@ -1,0 +1,264 @@
+<<9110>>
+notes නැතුව පැහැදිලි කරන්න පුළුවන් වුණාම හැම එකම tick කරන්න. essentials <b>{1} න් {0}</b> ready.
+<<9111>>
+මට මේක කරන්න පුළුවන්
+<<9112>>
+පාවිච්චි කරන්නේ:
+<<9113>>
+tournament එක move වෙන විදිහ
+<<9114>>
+loop එකක තියෙන phases තුනක්. හැම arrow එකකින්ම පෙන්නන්නේ phase එක change කරන එකම operation එකයි.
+<<9115>>
+පියවරෙන් පියවර build කරන්න
+<<9116>>
+පිළිවෙළට steps ටික කරන්න. හැම step එකකටම: brief එක කියවන්න, ඔයාගේ design එක තීරණය කරන්න, ඒක ලියන්න try කරන්න, ඊටපස්සේ විතරක් hints open කරන්න. step එක done කියලා tick කරන්න කලින් ProB වල tests run කරන්න.
+<<9117>>
+done
+<<9118>>
+brief එකෙන් අහන්නේ මොනවද කියලා
+<<9119>>
+සරල English වලින්
+<<9120>>
+Design තීරණ
+<<9121>>
+හිරවුණාද? එකින් එක hints
+<<9122>>
+hint {1} න් {0} පෙන්වන්න
+<<9123>>
+ProB වල test කරන්න
+<<9124>>
+Revise කරන්න
+<<9125>>
+testing සඳහා සම්පූර්ණ 36-match schedule එකක්
+<<9126>>
+brief එකේ පැහැදිලි නැති කොටස්
+<<9127>>
+මේවා ගැන module leader ගෙන් අහන්න, නැත්නම් marker ට සහ viva panel එකට ඔයාගේ reasoning එක පේන විදිහට .mch එකේ උඩින්ම ඔයාගේ assumption එක comment එකක් විදිහට ලියන්න.
+<<9128>>
+නිතරම වෙන වැරදි
+<<9129>>
+Viva practice
+<<9130>>
+මුලින්ම <b>ඔයාගෙම</b> machine එක ගැන හැම question එකකටම ශබ්ද නඟලා උත්තර දෙන්න, ඊටපස්සේ guidance open කරන්න.
+<<9131>>
+Hint {0}
+<<9132>>
+“{0}” ට match වෙන වචනයක් නෑ.
+<<9133>>
+මතක් කරගැනීම: මුලින්ම හැම point එකක්ම ශබ්ද නඟලා කියන්න, ඊටපස්සේ ඒක check කරන්න <kbd>Space</kbd> ඔබන්න.
+<<9134>>
+<kbd>Space</kbd> ඊළඟ point එක · <kbd>←</kbd><kbd>→</kbd> topics · <kbd>T</kbd> timer
+<<9135>>
+එදිනෙදා අදහස
+<<9136>>
+හිතින් මවාගන්න
+<<9137>>
+Symbols ටික
+<<9138>>
+machine එකක් ඇතුළේ
+<<9139>>
+ඔයාම check කරගන්න
+<<9140>>
+Slide check
+<<9141>>
+දකුණට dock කරන්න
+<<9142>>
+වමට dock කරන්න
+<<9143>>
+පහළට dock කරන්න
+<<9144>>
+මේ controls දකුණට ගෙනියන්න
+<<9145>>
+මේ controls වමට ගෙනියන්න
+<<9146>>
+මේ controls පහළට ගෙනියන්න
+<<9147>>
+Relation & function lab
+<<9148>>
+Override & compose
+<<9149>>
+Equivalence / order checker
+<<9150>>
+Truth tables
+<<9151>>
+question එක කියවන්න (open කරපු වෙලාවට answer එකත් එක්ක)
+<<9152>>
+question එක ශබ්ද නඟලා කියවන්න
+<<9153>>
+answer එක ශබ්ද නඟලා කියවන්න
+<<9154>>
+මේ explanation එක ශබ්ද නඟලා කියවන්න
+<<9155>>
+question එක කියවන්න (open කරපු වෙලාවට guidance එකත් එක්ක)
+<<9156>>
+answer එක hide කරන්න
+<<9157>>
+slide එක open කරන්න
+<<9158>>
+මේ slide එකේ වැරැද්දක් තියෙනවා: note එක බලන්න open කරන්න
+<<9159>>
+Pause
+<<9160>>
+Resume
+<<9161>>
+timer එක start කරන්න
+<<9162>>
+Slide {1} න් {0} · original PDF
+<<9163>>
+Page {1} න් {0} · original PDF
+<<9164>>
+හෙට භාර දෙන්න ඕනෙ
+<<9165>>
+අද භාර දෙන්න ඕනෙ
+<<9166>>
+Deadline එක ඉවරයි
+<<9167>>
+essential
+<<9168>>
+optional
+<<9169>>
+ඔව්
+<<9170>>
+නෑ
+<<9171>>
+ඔව් (repeats නෑ)
+<<9172>>
+නෑ (repeats තියෙනවා)
+<<9173>>
+අඩුම තරමේ එක පේළියක් හරි T
+<<9174>>
+කිසිම පේළියක් T නෙවෙයි
+<<9175>>
+හැම පේළියක්ම T
+<<9176>>
+සමහර පේළි F, ඒ නිසා not F satisfiable වෙනවා
+<<9177>>
+Mode
+<<9178>>
+මේ session එකේ study time එක
+<<9179>>
+ශබ්ද නඟලා කියවීමට voice සහ speed
+<<9180>>
+Topics
+<<9181>>
+Depth
+<<9182>>
+සරල English, උපමා, අඩු symbols
+<<9183>>
+lecture එකේ cover කරන හැමදේම
+<<9184>>
+test වෙන්න ඉඩ තියෙන දේවල් විතරයි
+<<9185>>
+Lesson controls
+<<9186>>
+කලින් topic එක (←)
+<<9187>>
+කලින් topic එක
+<<9188>>
+කලින් point එක (PageUp)
+<<9189>>
+කලින් point එක
+<<9190>>
+ඊළඟ point එක (Space)
+<<9191>>
+ඊළඟ point එක
+<<9192>>
+ඊළඟ topic එක (→)
+<<9193>>
+ඊළඟ topic එක
+<<9194>>
+Topic
+<<9195>>
+ඔයා nailed විදිහට mark කරපු questions
+<<9196>>
+වචනයක් හරි symbol එකක් හරි search කරන්න, උදා. injective, <|, POW
+<<9197>>
+වචන list එක search කරන්න
+<<9198>>
+Lecture slide එක
+<<9199>>
+කලින් page එක
+<<9200>>
+ඊළඟ page එක
+<<9201>>
+6SENG005W Formal Methods · Lectures 1–5, 7 · හැම point එකක්ම ඒකෙ slide එකට link කරලා තියෙන්නේ
+<<9202>>
+Lessons
+<<9203>>
+Recall
+<<9204>>
+Practice drill
+<<9205>>
+Machines
+<<9206>>
+Playground
+<<9207>>
+Symbols & words
+<<9208>>
+Coursework
+<<9209>>
+Reset
+<<9210>>
+Voice
+<<9211>>
+Speed
+<<9212>>
+Voice එක test කරන්න
+<<9213>>
+Stop
+<<9214>>
+ඕනෑම block එකක තියෙන රවුම් speaker button එක tap කරලා ඒ block එක විතරක් අහන්න. Voices එන්නේ ඔයාගේ device එකෙන්, ඒ නිසා Windows වල Edge තමයි සාමාන්‍යයෙන් වඩාත්ම natural විදිහට ඇහෙන්නේ.
+<<9215>>
+මේ device එකේ Sinhala voice එකක් නෑ, ඒ නිසා Sinhala text කියවෙන්නේ නැති වෙන්න හරි වැරදියට කියවෙන්න හරි පුළුවන්. Windows වල Microsoft Edge එකේ Sinhala voices (Thilini, Sameera) තියෙනවා.
+<<9216>>
+අනිත් හැමදේම අමතක වුණොත් මේක කියන්න
+<<9217>>
+මේ topic එකට අදාළ lecture slides: check කරලා බලන්න එකක් tap කරන්න
+<<9218>>
+Simple
+<<9219>>
+Lecture
+<<9220>>
+Exam
+<<9221>>
+← Topic
+<<9222>>
+← Point
+<<9223>>
+ඊළඟ point එක →
+<<9224>>
+Topic →
+<<9225>>
+මේ topic එකට අදාළ practice questions
+<<9226>>
+ඔක්කොම questions
+<<9227>>
+practice වෙන්න ඕනෙ
+<<9228>>
+මුලින්ම ශබ්ද නඟලා හරි කොළයක හරි උත්තර දීලා, ඊටපස්සේ reveal කරන්න.
+<<9229>>
+answer එක reveal කරන්න
+<<9230>>
+Nailed it
+<<9231>>
+ආයෙත් practise කරන්න
+<<9232>>
+Skip
+<<9233>>
+lesson එක open කරන්න
+<<9234>>
+ඔයාගේ tutorials වල සහ ඔයාගේ AtelierB workspace එකේ තියෙන machines, එක clause එක බැගින් පැහැදිලි කරලා තියෙනවා. හැම පැහැදිලි කිරීමක්ම ඒක උගන්වන slide එකට link කරලා තියෙන්නේ.
+<<9235>>
+slides වල තියෙන හැම symbol එකක්ම සහ technical word එකක්ම, එදිනෙදා භාෂාවෙන්, ඒකෙ Atelier B spelling එකත් එක්කම. මේ page එකේ තිත් ඉරි තියෙන ඕනෑම වචනයක් උඩ hover කරාම හරි tap කරාම හරි ඒ පැහැදිලි කිරීමම පෙන්නනවා.
+<<9236>>
+Zoom
+<<9237>>
+Close ✕
+<<9238>>
+Theme
+<<9239>>
+White theme
+<<9240>>
+Blue theme
+<<9241>>
+OLED black theme

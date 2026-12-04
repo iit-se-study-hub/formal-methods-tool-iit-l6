@@ -1,0 +1,90 @@
+<<116>>
+Deferred sets ගොඩක් වෙලාවට constants පාවිච්චි කරලා තරමක් දුරට නියම කරගන්නවා: «CONSTANTS TechLead, Treasurer, Publicist» සහ «PROPERTIES TechLead : Members & …». **පරිස්සමෙන්:** enumerated set එකක elements වගේ නෙවෙයි, ඔයා «TechLead /= Treasurer & …» කියලා දැම්මේ නැත්නම් constants **සමාන වෙන්න පුළුවන්** (Treasurer සහ Publicist කියන්නේ එකම කෙනා වෙන්න පුළුවන්).
+<<117>>
+[[Derived sets]] හදන්නේ «CONSTANTS»/«PROPERTIES» ඇතුළේ ∪ ∩ − × POW පාවිච්චි කරලා වෙනත් sets වලින්. Chess උදාහරණය: «ChessBoard = 1..8 * 1..8», «WhiteKingStart = (5,1)», «BlackPawnStart = 1..8 * {7}».
+<<118>>
+FamilyGatherings: «Conflict = {Beth, Carl}» සහ «PossibleMeetings = {S | S <: Family & Conflict /<: S}», මේකෙන් කියන්නේ Beth සහ Carl දෙන්නම ඉන්න කණ්ඩායම් **ඇරෙන්න** පවුලේ අයගේ ඕනෑම කණ්ඩායමක් කියන එකයි.
+<<119>>
+Slide පරීක්ෂාව: CONSTANTS වල «PossibleGatherings» කියලා තිබුණට PROPERTIES වල පාවිච්චි කරන්නේ «PossibleMeetings» කියලා. ඇත්ත machine එකක මේ නම් දෙක සමාන වෙන්න ඕනේ.
+<<120>>
+ඔයාගෙම **Sets.mch** එකේ මේ වර්ග දෙකම පෙන්නනවා: «DAYS={Mon,…,Sun}» කියන්නේ enumerated එකක්, ඒ වගේම «COURSE» කියන්නේ «SE : COURSE & CS : COURSE» කියන constants තියෙන deferred එකක්.
+<<121>>
+«SETS Members» වල සාමාජිකයෝ කී දෙනෙක් ඉන්නවද කියලා අපිට කියන්න පුළුවන්ද?
+<<122>>
+බෑ. ඒක **deferred** set එකක්; ඒකේ elements මොනවද කියන එක හිතලම විවෘතව තියලයි තියෙන්නේ.
+<<123>>
+Variables, invariant, initialisation
+<<124>>
+VARIABLES කියන්නේ state එක, INVARIANT එකෙන් කියන්නේ මොන states ද වලංගු (valid) කියලා, INITIALISATION එකෙන් පටන් ගන්නා state එක දෙනවා. වෙන් කරන ලකුණු (Separators): declarations අතරට ; , ලැයිස්තු වලට කොමා (,), predicates වලට &, initialisation එකේදී ||.
+<<125>>
+කොටස් (clauses) තුනකින් state එක විස්තර කරනවා. **VARIABLES** වලින් දැනට තියෙන state එක දෙනවා, **INVARIANT** එකෙන් වලංගු states මොනවද කියලා තීරණය කරනවා, ඒ වගේම **INITIALISATION** එකෙන් පටන් ගන්නා state එක තීරණය කරනවා.
+<<126>>
+ColourText උදාහරණය: «VARIABLES foreground, background», «INVARIANT foreground : Colours & background : Colours», «INITIALISATION foreground := black || background := white».
+<<127>>
+Slide පරීක්ෂාව: මේ slide එකේ PROPERTIES ඉවර වෙන්නේ වැඩිපුර «&» එකකින්, ඒ වගේම SETS කොටසට ගැළපෙන්න නම් «black/white» කියන එක «Black/White» වෙන්න ඕනේ.
+<<128>>
+Machine එකක කොටස් වල වෙන් කරන ලකුණු පාට කරලා පෙන්නන code editor එකක්: තිත් කොමා (semicolons) කහ පාටින්, කොමා කොළ පාටින්, & ලකුණු (ampersands) රෝස පාටින්, ඉරි දෙකේ ලකුණු (double bars) ලා නිල් පාටින්.
+<<129>>
+Declarations අතරට ; , ලැයිස්තු වලට , , කොන්දේසි (conditions) අතරට &, මුල් අගයන් දීම් (initial assignments) අතරට ||.
+<<130>>
+**මොන ලකුණ කොතනටද එන්නේ** (නිතරම syntax errors එන තැනක්):
+• «SETS» සහ «OPERATIONS»: සම්පූර්ණ declarations වෙන් කරන්නේ «;» වලින්
+• «CONSTANTS» සහ «VARIABLES»: සාමාන්‍ය ලැයිස්තු වෙන් කරන්නේ «,» වලින්
+• «PROPERTIES» සහ «INVARIANT»: ප්‍රකාශ (statements) එකතු කරන්නේ «&» වලින්
+• «INITIALISATION»: අගයන් දීම් (assignments) එකතු කරන්නේ «||» වලින් ([[parallel composition]])
+<<131>>
+INVARIANT එක ඇතුළේ හැම variable එකකටම **type** එකක් ඕන වෙනවා (උදා: «x : NAT», «S <: PEOPLE», «r : A <-> B»). එහෙම නැති වුණොත් Atelier B එකේ type checker එකෙන් ලෙඩ අදිනවා.
+<<132>>
+INVARIANT එකක තියෙන predicates එකට සම්බන්ධ කරන්නේ මොන ලකුණෙන්ද?
+<<133>>
+«&» (logical and). හැම පේළියක්ම එක පාර සත්‍ය (true) වෙන්න ඕනේ.
+<<134>>
+වලංගු (Valid) states සහ invariant එක
+<<135>>
+ගුවන් යානයක invariant එකක්: උස (altitude) > 0 නම්, හැම දොරක්ම වැහිලා තියෙන්න ඕනේ. ඒ නීතිය කඩන ඕනෑම state එකක් අවලංගුයි (invalid).
+<<136>>
+Invariant එකෙන් තියෙන්න පුළුවන් හැම state එකක්ම වලංගු (valid) සහ අවලංගු (invalid) කියලා දෙකට බෙදනවා. පටන් ගන්නා states වලංගු වෙන්න ඕනේ වගේම, හැම operation එකකින්ම වලංගු state එකක ඉඳන් තවත් වලංගු state එකකට විතරයි යන්න පුළුවන්.
+<<137>>
+System එකක [[state]] එක කියන්නේ ඒකේ තියෙන ඔක්කොම variables වල ඒ වෙලාවේ තත්ත්වය (snapshot එකක්). ගුවන් යානයකට නම්: උස, ඇතුළේ පීඩනය, මොන දොරවල්ද ඇරිලා තියෙන්නේ කියන එක. [[invariant]] එක කියන්නේ හැමවෙලේම රැකෙන්න ඕන නීතිය, උදා: "උස > 0 නම් හැම දොරක්ම වැහිලා තියෙන්න ඕනේ".
+<<138>>
+ඉලක්ක රූප සටහනක්: පිටතින්ම අවලංගු states තියෙන රතු වළල්ලක්, ඇතුළේ කොළ පාට වලංගු states, නිල් පාට පටන් ගන්නා state එක, වලංගු states අතරේ කොළ ඊතල සහ අවලංගු එකකට එළියට යන කඩ ඉරි රතු ඊතලයක්.
+<<139>>
+හොඳ operations ඔයාව කොළ පාට කොටස ඇතුළෙම තියාගන්නවා; වැරදි operation එකකින් රතු කොටසට පනිනවා.
+<<140>>
+Slide එකේ තියෙන සම්පූර්ණ අදහස: පිටත වළල්ලේ තියෙන්නේ **අවලංගු states** (රතු, invariant එක කඩන ඒවා), ඒක ඇතුළේ **වලංගු states** (කොළ), සහ ඒවා ඇතුළේ **පටන් ගන්නා states** (නිල්). හොඳ operations කොළ → කොළ වලට මාරු වෙනවා; වැරදි operation එකක් කොළ → රතු වලට පනිනවා.
+<<141>>
+මුළු අරමුණම මේකයි: **(1)** ඔයා වලංගු state එකකින් පටන් ගන්නවා නම් සහ **(2)** හැම operation එකකින්ම ඒ වලංගු බව රැකගන්නවා නම්, එතකොට system එක **හැමවෙලේම** වලංගුයි. මේ module එකේදී පටන් ගන්නා state එකක් (initial state) තියෙන්නේ එකයි.
+<<142>>
+චිත්‍ර කතාවක්: තුන්වෙනි කැටය භාරගන්න බටයක් (ඉඩ දෙනවා), හතරවෙනි එක ප්‍රතික්ෂේප කරන පිරුණු බටයක් (නවත්තනවා), ගන්න කිසිම දෙයක් නැති හිස් බටයක් (නවත්තනවා).
+<<143>>
+උපරිම ප්‍රමාණය 3 නම්, push කරන්න ඉඩ තියෙන්න ඕනේ වගේම pop කරන්න අඩුම ගානේ එක දෙයක්වත් තියෙන්න ඕනේ.
+<<144>>
+උපරිම ප්‍රමාණයක් තියෙන stack එකක්. Invariant එක: «0 ≤ items ගාණ ≤ maxSize». පටන් ගන්නා state එක තමයි හිස් stack එක (වලංගුයි). **Push** කරන්න දෙන්නේ පිරිලා නැති වෙලාවට විතරයි, ඒ වගේම **pop** කරන්න දෙන්නේ හිස් නැති වෙලාවට විතරයි; නැත්නම් ඔයා අවලංගු state එකකට යනවා. අන්න ඒ කොන්දේසි තමයි operations වල [[preconditions]] වෙන්නේ.
+<<145>>
+"හැමවෙලේම හොඳ state එකක තියෙනවා" කියන එක [[safety property]] එකක්. තව ඒවා තියෙනවා: **liveness** (අපි *කොයි වෙලාවක හරි* අරමුණට ළඟා වෙනවා) සහ **responsiveness** (X වෙන හැම වෙලාවකම, system එක කොයි වෙලාවක හරි ප්‍රතිචාර දක්වනවා). ඒවාට [[temporal logic]] ඕන වෙනවා.
+<<146>>
+උපරිම ප්‍රමාණය 3 ක් වුණු stack එකක items 3 ක් තියෙනවා. ඇයි push එකට precondition එකක් තියෙන්නම ඕනේ?
+<<147>>
+තව එකක් push කළොත් items 4 ක් වෙලා «items ≤ maxSize» කියන නීතිය කැඩෙනවා (අවලංගු state එකක්). "Stack එක පිරිලා නෑ" කියන precondition එකෙන් ඒ state එකේදී operation එක ක්‍රියාත්මක වෙන එක නවත්තනවා.
+<<148>>
+Operations ලියන හැටි: PRE, THEN, outputs, IF
+<<149>>
+Operation එකකට නමක්, අවශ්‍ය නම් inputs, අවශ්‍ය නම් outputs (out <-- name(in)), රැකෙන්න ඕන precondition එකක් (PRE), සහ := පාවිච්චි කරලා state එක වෙනස් කරන body එකක් (THEN) තියෙනවා.
+<<150>>
+Operation එකක් කියන්නේ ආරක්ෂක අගුලක් දාපු බොත්තමක් කියලා හිතන්න. **Precondition** එක තමයි ඒ අගුල ("මේ වෙලාවට විතරක් ඔබන්න…"). **Body** එකෙන් කියන්නේ ඔයා ඒක එබුවම මොකද වෙන්නේ කියලයි.
+<<151>>
+Operation එකක් ලියද්දී අහන්න ඕන ප්‍රශ්න. **Pre-condition පැත්තෙන්:** inputs මොනවද, ඒ වගේම ඒ inputs සහ state එක ගැන සත්‍ය වෙන්න ඕන දේවල් මොනවද? **Post-condition පැත්තෙන්:** state එකේ මොන කොටසද කොහොමද වෙනස් වෙන්නේ, වෙනස් නොවී තියෙන්නේ මොනවද, සහ outputs මොනවද?
+<<152>>
+හැඩය: «out <-- name(in) = PRE condition THEN body END». Inputs නැත්නම් වරහන් සම්පූර්ණයෙන්ම අයින් කරනවා. Outputs එන්නේ «<--» ට කලින්, ඒ වගේම body එක ඇතුළේ «:=» පාවිච්චි කරලා ඒවාට අගයන් දෙනවා.
+<<153>>
+[[AMN]] වල ප්‍රධාන කොටස් තුනක් තියෙනවා: **predicate logic** (ගුණාංග, උදා: invariants සහ preconditions), **expressions** (දත්ත අගයන්) සහ **substitutions** («:=» වගේ state වෙනස් කිරීම්).
+<<154>>
+මූලික අංග: එක පාර අගයන් කිහිපයක් දීම «xx,yy,zz := yy,zz,0» («xx:=yy || yy:=zz || zz:=0» එකටම සමානයි), «IF-THEN-ELSE-END», «SKIP» (මුකුත් කරන්න එපා), «BEGIN … END» (කොටසක්/block එකක්), සහ «||» (සමාන්තරව එක පාර කරන්න).
+<<155>>
+«IF C1 THEN S1 ELSIF C2 THEN S2 … ELSE S END» මගින් කොන්දේසි පිළිවෙළට චෙක් කරලා, කොන්දේසිය සත්‍ය (true) වෙන **පළවෙනි** කොටස ක්‍රියාත්මක කරනවා. එකක්වත් සත්‍ය නැත්නම්, ELSE කොටස ක්‍රියාත්මක කරනවා (එහෙම එකක් තියෙනවා නම්).
+<<156>>
+PaperRound එකෙන්: «addNewHouse(newHouse) = PRE newHouse : NAT1 & newHouse /: houseNumbers THEN houseNumbers := houseNumbers \/ {newHouse} END». Output එකක් විතරක් දෙන operation එක තමයි «numbHouses <-- howManyHouses = BEGIN numbHouses := card(houseNumbers) END».
+<<157>>
+වම් පැත්තේ: ආවරණයකින් ලොක් කරපු බොත්තමක් (PRE අසමත් වෙනවා). දකුණු පැත්තේ: එබුවට පස්සේ error රිසිට් එකක් ප්‍රින්ට් කරන බොත්තමක් (IF අසමත් වෙනවා).
+<<158>>
+PRE වැරදි (false) නම්: ඔයාට ඒක ක්‍රියාත්මක කරන්න (call කරන්න) බෑ. IF වැරදි (false) නම්: ඒක ක්‍රියාත්මක වෙලා error එක පෙන්නනවා.

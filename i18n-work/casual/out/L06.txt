@@ -1,0 +1,46 @@
+<<122>>
+උපරිම ප්‍රමාණයක් තියෙන stack එකක්. Invariant එක: «0 ≤ number of items ≤ maxSize». ආරම්භක state එක වෙන්නේ හිස් stack එක (ඒක valid). **Push** කරන්න පුළුවන් stack එක full වෙලා නැති වෙලාවට විතරයි, **pop** කරන්න පුළුවන් හිස් වෙලා නැති වෙලාවට විතරයි; එහෙම නැත්නම් invalid state එකකට යනවා. ඔය කොන්දේසි ටික තමයි operations වල [[preconditions]] බවට පත්වෙන්නේ.
+<<123>>
+"හැමවෙලේම හොඳ state එකක තියෙන එක" කියන්නේ [[safety property]] එකක්. තව ඒවා තියෙනවා: **liveness** (අපි *කොහොමහරි අන්තිමේදී* goal එකකට ළඟා වෙනවා) සහ **responsiveness** (X කියන දේ වෙන හැමවෙලේම, system එක අන්තිමේදී ඒකට ප්‍රතිචාර දක්වනවා). ඒවට [[temporal logic]] ඕන වෙනවා.
+<<124>>
+උපරිම ප්‍රමාණය 3 ක් වෙන stack එකක දැනට items 3 ක් තියෙනවා. ඇයි push එකට precondition එකක් තියෙන්නම ඕනේ?
+<<125>>
+Push කළොත් items 4 ක් වෙනවා, එතකොට «items ≤ maxSize» කියන එක කැඩෙනවා (ඒක invalid state එකක්). "stack එක full වෙලා නෑ" කියන precondition එකෙන් ඒ state එකේදී operation එක block කරනවා.
+<<126>>
+Operations ලියන විදිහ: PRE, THEN, outputs, IF
+<<127>>
+Operation එකක් කියන්නේ ආරක්ෂක කවරයක් තියෙන switch එකක් වගේ: safety cover එක තමයි precondition එක, ඒක ඔබනකොට body එක run වෙනවා, display එකෙන් output එක පෙන්නනවා.
+<<128>>
+Operation එකකට නමක්, තිබුණොත් inputs, තිබුණොත් outputs (out <-- name(in)), අනිවාර්යයෙන්ම සත්‍ය වෙන්න ඕන precondition (PRE) එකක්, සහ := පාවිච්චි කරලා state එක වෙනස් කරන body (THEN) එකක් තියෙනවා.
+<<129>>
+Operation එකක් කියන්නේ safety catch එකක් තියෙන button එකක් කියලා හිතන්න. **Precondition** එක තමයි catch එක ("ඔබන්න පුළුවන් මේ වෙලාවට විතරයි…"). **Body** එකෙන් කියන්නේ ඒක එබුවම මොකද වෙන්නේ කියලා.
+<<130>>
+Operation එකක් specify කරද්දී අහන්න ඕන ප්‍රශ්න. **Pre-condition පැත්ත:** inputs මොනවද, සහ ඒවා ගැනයි state එක ගැනයි සත්‍ය වෙන්න ඕන මොනවද? **Post-condition පැත්ත:** state එකේ මොන කොටසද වෙනස් වෙන්නේ සහ කොහොමද වෙනස් වෙන්නේ, වෙනස් නොවී තියෙන්නේ මොනවද, සහ outputs මොනවද?
+<<131>>
+හැඩය: «out <-- name(in) = PRE condition THEN body END». Inputs නැත්නම් brackets සම්පූර්ණයෙන්ම අයින් කරනවා. Outputs යන්නේ «<--» එකට ඉස්සරහින්, body එකෙන් ඒවට අගයන් දෙන්නේ «:=» පාවිච්චි කරලා.
+<<132>>
+[[AMN]] වලට ප්‍රධාන කොටස් තුනක් තියෙනවා: **predicate logic** (properties, උදාහරණයක් විදිහට invariants සහ preconditions), **expressions** (data values) සහ **substitutions** (state එකේ වෙනස්කම්, «:=» වගේ).
+<<133>>
+මූලික කොටස්: එකපාර අගයන් කිහිපයක් දෙන multiple assignment «xx,yy,zz := yy,zz,0» (මේක «xx:=yy || yy:=zz || zz:=0» වලට සමානයි), «IF-THEN-ELSE-END», «SKIP» (මුකුත් නොකර ඉන්න එක), «BEGIN … END» (block එකක්), සහ «||» (සමාන්තරව කරන එක).
+<<134>>
+Flowchart එක: C1 false වුණාම C2 වෙත යනවා, C2 true වුණාම S2 (highlight කරලා තියෙන එක) වෙත යනවා; S1 සහ ELSE: S කියන්නේ අනිත් branches දෙක, ඒ වගේම මේ තුනම එක කෙළවරකදී එකතු වෙනවා.
+<<135>>
+C1 false වෙලා C2 true වෙලා තියෙන නිසා run වෙන්නේ S2 විතරයි.
+<<136>>
+«IF C1 THEN S1 ELSIF C2 THEN S2 … ELSE S END» කියන එකෙන් පිළිවෙළට conditions check කරලා, condition එක true වෙන **පළවෙනි** branch එක run කරනවා. එකක්වත් true වුණේ නැත්නම්, ELSE එක (තියෙනවා නම්) run කරනවා.
+<<137>>
+PaperRound එකෙන්: «addNewHouse(newHouse) = PRE newHouse : NAT1 & newHouse /: houseNumbers THEN houseNumbers := houseNumbers \/ {newHouse} END». Output එකක් විතරක් තියෙන operation එක තමයි «numbHouses <-- howManyHouses = BEGIN numbHouses := card(houseNumbers) END».
+<<138>>
+වම් පැත්ත: කවරයකින් lock කරලා තියෙන button එකක් (PRE fail වෙනවා). දකුණු පැත්ත: ඔබපු button එකකින් error receipt එකක් print වෙනවා (IF fail වෙනවා).
+<<139>>
+PRE false වුණොත්: ඔයාට ඒක call කරන්න බෑ. IF false වුණොත්: ඒක run වෙලා error එක report කරනවා.
+<<140>>
+**PRE vs IF:** PRE එක fail වුණොත්, operation එක සරලවම **call කරන්න බැරි වෙනවා** (ProB එකෙන් ඒක grey out කරනවා). Body එක ඇතුළේ තියෙන IF එකකින් වෙන්නේ operation එක run වෙන්න දීලා ඒ වෙනුවට error එකක් **report** කරන එක (උදාහරණයක් විදිහට Family.mch එකේ «report := Error_NotAFamilyMember»).
+<<141>>
+«res» විදිහට උඩින්ම තියෙන item එක return කරන «pop» කියන operation එකේ header එක ලියන්න.
+<<142>>
+«res <-- pop = PRE stack /= [] THEN … END». Output එක යන්නේ «<--» එකට ඉස්සරහින්, ඒ වගේම input brackets නෑ.
+<<143>>
+Relations: යුගල (pairs) වල sets
+<<144>>
+Favourites : People <-> Colours (L3 slide 5 එකෙන්)

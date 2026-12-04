@@ -1,0 +1,152 @@
+<<593>>
+Here «dom = {Alex, Bob, Charles, Ethan}» and «ran = {Susan, Janeeta, Lauren, Shelshia}». It is **not a function** (Alex has two), and its inverse isn't either (Shelshia has two).
+<<594>>
+Your answer to the Week 4 lecture activity. It is mostly right, but there is one bug worth knowing about for the test.
+<<595>>
+A relation, because a person may have several favourite colours or none.
+<<596>>
+Adding a pair uses union. The precondition stops adding a pair that's already there.
+<<597>>
+Removing one pair uses set difference. Relations are sets, so set operators work.
+<<598>>
+Domain anti-restriction drops **every** pair whose left side is the person.
+<<599>>
+**Bug:** «favColor({person})» uses round brackets (function application) with a set argument. You want the **relational image** with square brackets: «output := favColor[{person}]», which gives the set of that person's colours.
+<<600>>
+Noughts and crosses, using pairs for squares and sets of pairs for each player's marks.
+<<601>>
+Two enumerated sets. Tutorial 4 adds an outcome set (Noughts win, Crosses win, Draw, Ongoing) and a «turn» variable.
+<<602>>
+The board is a **Cartesian product**: 9 squares written as pairs (row, column).
+<<603>>
+Winning lines are **sets of squares**, so winningSubsets is a set of sets (inside POW(Grid)). Rows are «{r}*(1..3)», columns are «(1..3)*{c}», the main diagonal is «id(1..3)» and the other diagonal is listed by hand.
+<<604>>
+Each player owns a set of squares, and **no square belongs to both**.
+<<605>>
+PRE only checks the type. The IF **reports** Failure for a taken square instead of blocking the call. Checking "has someone won?" would be «#(w).(w : winningSubsets & w <: noughts)».
+<<606>>
+Tutorial 5: functions in B. Each family member has an age and a sex, stored as partial functions whose domain is exactly the family.
+<<607>>
+PEOPLE is every possible person (family or not). REPORT holds the messages operations can return.
+<<608>>
+Key idea: «age» is a **partial** function from PEOPLE, but «dom(age) = family» makes it total *on the family*. Every member has exactly one age; outsiders have none.
+<<609>>
+Each function is given as a set of maplets. Check: both have exactly the 6 family members as domain.
+<<610>>
+The L4 birthday pattern: override one maplet. PRE only types the input; the IF reports an error for non-members instead of blocking.
+<<611>>
+One possible answer to the TO DO (not in the original file). Remove the person from the family **and** from the domains of age and sex, otherwise «dom(age) = family» breaks.
+<<612>>
+One possible answer (not in the original file). ELSIF checks the error cases in order. Union is safe here because the baby isn't in the domain yet.
+<<613>>
+One possible answer (not in the original file). «ran(sex)» is the set of sexes that actually occur in the family.
+<<614>>
+The lecture's sequence example: a stack of natural numbers, with the back of the sequence as the top.
+<<615>>
+The state is one sequence, starting empty.
+<<616>>
+Compare with the empty sequence «[]».
+<<617>>
+Append at the back, which is the top.
+<<618>>
+Only when non-empty. Both sides of «||» read the **old** stack, so res gets the item being removed.
+<<619>>
+Chess tournament B specification
+<<620>>
+Weighting
+<<621>>
+50% of the module
+<<622>>
+Qualifying mark
+<<623>>
+Deliver
+<<624>>
+one .mch file on Blackboard
+<<625>>
+Must
+<<626>>
+type-check in Atelier B and animate in ProB
+<<627>>
+Viva
+<<628>>
+marks depend mainly on explaining your own work
+<<629>>
+Sets and constants
+<<630>>
+Variables, invariant, initialisation
+<<631>>
+Enumerated sets and constants with PROPERTIES
+<<632>>
+Sets & constants
+<<633>>
+Typing variables in the INVARIANT, separators «& , ; ||», INITIALISATION
+<<634>>
+Variables & invariant
+<<635>>
+Operations with outputs: «report <-- op(x) = PRE … THEN IF … ELSIF … ELSE … END END»
+<<636>>
+All 7 operations
+<<637>>
+Total and partial functions, bijections («-->», «+->», «>->>»)
+<<638>>
+Ability ranking, team membership, scores
+<<639>>
+dom, ran, inverse «~», relational image «R[S]», restriction «<|»
+<<640>>
+Team members, checks, playerScores
+<<641>>
+Override «<+» to update one value (the birthday pattern)
+<<642>>
+nextGame scores, setPlayers
+<<643>>
+Sequences: «[]», «<-», «first», «tail», «front», «ran(s)»
+<<644>>
+Match order: setupMatch, undo, nextGame
+<<645>>
+Cartesian product «*» and set comprehension «{x | …}» with «card»
+<<646>>
+Counting matches, zero scores
+<<647>>
+Quantifiers «!(x).(x:S => P)» and DEFINITIONS
+<<648>>
+proceed's conditions, helper counts
+<<649>>
+Test tables and animating in ProB (Eval window)
+<<650>>
+Proving every operation works
+<<651>>
+Equivalence relations and partial orders
+<<652>>
+Only to talk about 'stronger than' in the viva
+<<653>>
+Truth tables, SAT/DPLL, why formal methods
+<<654>>
+Not needed for the coursework (in-class test material)
+<<655>>
+Three glowing platforms, red, blue and green, each with small figures, joined by arrows in a loop.
+<<656>>
+Three teams of four, and the three phases running in a loop.
+<<657>>
+Understand the tournament before writing any B
+<<658>>
+12 players ranked Alice (strongest) to Louis (weakest). Three teams of 4: red, blue, green. Three phases: team selection → match setup → game play, then back to team selection.
+<<659>>
+Do the arithmetic first; it tells you what a finished schedule looks like. Each pair of teams plays **12** matches, and there are 3 pairs of teams, so **36 matches** in total. Each player plays **6**: 12 players × 6 ÷ 2 players per match = 36 ✓. Between two teams of 4 there are 4 × 4 = 16 possible pairings; you pick 12 of them.
+<<660>>
+Draw the phase cycle (below) and note which operation moves between phases: «setPlayers» (when the second team completes) → match setup, «proceed» → game play, «restart» → team selection.
+<<661>>
+Open boxes holding figurines, flags and envelopes, next to a staircase.
+<<662>>
+Fixed things become sets and constants: the boxes are the enumerated sets, the staircase is the ability ranking.
+<<663>>
+SETS and CONSTANTS
+<<664>>
+Represent the players, their relative ability, the team names, the phases, and the messages operations report.
+<<665>>
+Everything with a fixed list of names becomes an **enumerated set**. "Ability" is fixed too, so it is a **constant** described in PROPERTIES.
+<<666>>
+**Ability, option A (recommended):** a constant ranking function from players to 1..12, where 1 = strongest. It is a **bijection**: every player has exactly one rank and every rank belongs to exactly one player. "p beats q" then means "rank of p < rank of q".
+<<667>>
+**Ability, option B:** a constant relation «stronger : PLAYERS <-> PLAYERS» listing every (stronger, weaker) pair. That's 66 pairs to write, so build it from the ranking with a set comprehension if you choose this.
+<<668>>
+**REPORT set:** one message per failure reason, plus «success» and «teamsCompleted» (both named in the brief). Separate messages make your test table and your viva much clearer.

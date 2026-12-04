@@ -1,0 +1,80 @@
+<<532>>
+✗ «(2,1)» is missing
+<<533>>
+✓ no two-way pair
+<<534>>
+✓ loops are their own flip
+<<535>>
+✓ there are only loops
+<<536>>
+✗ «(3,2)» is missing
+<<537>>
+✗ 1 and 2 point both ways
+<<538>>
+Diagram of 1, 2, 3, 4, 6 ordered by divides: 1 at the bottom, 2 and 3 above it, 4 above 2, 6 above 2 and 3.
+<<539>>
+x ≤ y means x divides y; 2 and 3 can't be compared, so the order is partial.
+<<540>>
+Examples of partial orders. The usual ≤ on numbers: every pair can be compared (3 ≤ 7), so it is even a **total** order. "x divides y" on {1,2,3,4,6}: 2 divides 4, but 2 and 3 don't divide each other, so they can't be compared and the order is only **partial**. Dictionary (lexicographic) order on sequences: find the first place they differ. So «(1,3,2,5,7) < (1,3,3,1,8)», because 2 < 3 in position 3.
+<<541>>
+Tasks t1, t2, t3 map by f to times 09:00, 10:30, 09:00, ordered by ≤. The pullback f ; R ; f~ on tasks gives t1 |-> t2 and t3 |-> t2 (09:00 ≤ 10:30), t1 |-> t3 and t3 |-> t1 (same time), and each task to itself.
+<<542>>
+Go along f, compare with R, come back with f~: tasks inherit the order of their times.
+<<543>>
+[[Pullback]] means **borrowing** a structure from another set. Tasks have times, «f : TASK --> TIME», and times are ordered by ≤ (call it R). Then «f ; R ; f~» orders the **tasks**. Read it as a path: start at task t1, go along f to its time, along R to a time that is the same or later, then back along «f~» to a task t2 with that time. So t1 comes before t2 exactly when t1's time ≤ t2's time.
+<<544>>
+Four cards: reflexive id(A) <: R (every x has a loop), symmetric R~ = R (every arrow has its way back), anti-symmetric R /\ R~ <: id(A) (no two-way arrow between different x, y), transitive (R ; R) <: R (x→y→z gives a shortcut x→z).
+<<545>>
+Each property is one short formula; equivalence is R S T, partial order is R A T.
+<<546>>
+props
+<<547>>
+refl
+<<548>>
+sym
+<<549>>
+anti
+<<550>>
+trans
+<<551>>
+In B you can also write each property **without x and y**, as one formula about the whole relation R on set A.
+<<552>>
+Property
+<<553>>
+B formula
+<<554>>
+Read it as
+<<555>>
+[[Reflexive]]
+<<556>>
+«id(A) <: R»
+<<557>>
+all the loops «(x,x)» are inside R
+<<558>>
+[[Symmetric]]
+<<559>>
+flip every arrow and you get R back
+<<560>>
+[[Anti-symmetric|anti-symmetric]]
+<<561>>
+«R /\ R~ <: id(A)»
+<<562>>
+arrows that go both ways can only be loops
+<<563>>
+[[Transitive]]
+<<564>>
+every two-step path already has a one-step shortcut
+<<565>>
+Slide check: slides 22–23 print transitivity with "(y,x)" (should be (y,z)) and anti-symmetry with «R / R~» (should be «R /\ R~»).
+<<566>>
+A DEFINITIONS block with even(nn) == ((nn mod 2) = 0) and partialOrder(RR, AA) defined by four conditions. It is used as INVARIANT partialOrder(myOrder, NAT) and PRE even(n). A note: the slide's last line uses R instead of the parameter RR.
+<<567>>
+== gives a long condition a short name, used in PRE, INVARIANT or PROPERTIES; the slide's (R ; R) <: R should read (RR ; RR) <: RR.
+<<568>>
+[[DEFINITIONS]] give names to long conditions: «even(nn) == ((nn mod 2) = 0)», then use «partialOrder(myOrder, NAT)» in an invariant.
+<<569>>
+A = {1,2,3}, R = {(1,1),(2,2),(3,3),(1,2)}. Equivalence?
+<<570>>
+No. It is reflexive and transitive, but **not symmetric**: (1,2) is there without (2,1). (In fact it is a partial order.)
+<<571>>
+A = {1,2,3}, R = {(1,2),(2,1)}. Which of the four tests does it pass?

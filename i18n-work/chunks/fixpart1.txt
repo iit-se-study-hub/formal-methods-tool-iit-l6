@@ -1,0 +1,114 @@
+<<106>>
+Number sets: «INTEGER» (ℤ, all whole numbers), «NAT» (ℕ, 0,1,2,…), «NAT1» (ℕ₁, 1,2,3,…). Arithmetic: «+ - * / mod **» (division «/» rounds down for naturals). «pred(x)» and «succ(x)» are x−1 and x+1; «/=» means ≠.
+<<378>>
+C = {3,4,5,6}. How many elements does POW(C) have? List a few.
+<<393>>
+«borrowBook(bb) = PRE bb : BOOKS & bb : availableBooks THEN availableBooks := availableBooks - {bb} || borrowedBooks := borrowedBooks \/ {bb} END». It needs a parameter, and the precondition stops you borrowing a book that's already out.
+<<396>>
+PaperRound Exercise 1.6: add «ans <-- getsPapers(houseNumber)» that outputs 1 if the house gets papers.
+<<403>>
+«magazines <: houseNumbers». Then operations like cancelPapers must also remove the house from magazines, or they would break it.
+<<497>>
+The clause that states facts about the constants, joined by &.
+<<513>>
+"Something good eventually happens", i.e. a goal state is eventually reached.
+<<534>>
+A function that may leave some source elements without a value.
+<<548>>
+Logic whose basic statements are about data (x < y, x : S) instead of plain true/false variables.
+<<553>>
+True for at least one valuation.
+<<555>>
+Conjunctive normal form: an AND of clauses, where each clause is an OR of variables or their negations.
+<<572>>
+Your week-1 warm-up: one student with a name and a mark, plus two yes/no questions.
+<<573>>
+The machine's name. The file must be called Student.mch.
+<<596>>
+Adding a pair uses union. The precondition stops adding a pair that's already there.
+<<602>>
+The board is a **Cartesian product**: 9 squares written as pairs (row, column).
+<<623>>
+Deliver
+<<657>>
+Understand the tournament before writing any B
+<<659>>
+Do the arithmetic first; it tells you what a finished schedule looks like. Each pair of teams plays **12** matches, and there are 3 pairs of teams, so **36 matches** in total. Each player plays **6**: 12 players × 6 ÷ 2 players per match = 36 ✓. Between two teams of 4 there are 4 × 4 = 16 possible pairings; you pick 12 of them.
+<<660>>
+Draw the phase cycle (below) and note which operation moves between phases: «setPlayers» (when the second team completes) → match setup, «proceed» → game play, «restart» → team selection.
+<<664>>
+Represent the players, their relative ability, the team names, the phases, and the messages operations report.
+<<665>>
+Everything with a fixed list of names becomes an **enumerated set**. "Ability" is fixed too, so it is a **constant** described in PROPERTIES.
+<<674>>
+Three empty benches, red, blue and green, with two blank panels under a glowing protective dome.
+<<675>>
+Everything starts empty, and the invariant (the dome) must hold in every state.
+<<677>>
+Current phase; members of each team (up to 4 each, initially none); scheduled matches (two players from different teams, up to 6 per player, up to 12 between each pair of teams, initially none, **order matters**); scores for each player and each team (initially 0).
+<<678>>
+Pick a type for each piece of data. The invariant should hold in **every** state, including halfway through team selection, so it holds the **limits** ("at most 4", "at most 6"), not the finishing targets ("exactly 6").
+<<685>>
+Invariant ideas: each team has at most 4 members; every scheduled match is between players of different teams; no player has more than 6 matches; no pair of teams has more than 12. Count with «card» of a set comprehension, and give the counts names in DEFINITIONS so operations can reuse them.
+<<709>>
+Add a match between the given pair if: they haven't been scheduled against each other yet; they're in different teams; neither already has 6 matches; fewer than 12 matches are scheduled between their two teams.
+<<711>>
+"Not yet scheduled against each other" must check **both orders**: «p1 |-> p2» and «p2 |-> p1».
+<<712>>
+Also require the match-setup phase, even though the brief doesn't say so (see "Unclear parts" below), and say so in a comment.
+<<715>>
+The scheduled pairs are «ran(matches)». "Different teams" compares teamOf of each player. The counts come from your definitions. Success appends the pair.
+<<716>>
+Pieces: «players : PLAYERS * PLAYERS» in PRE; «prj1»/«prj2» need types in Atelier B: «prj1(PLAYERS, PLAYERS)(players)»; «(p2 |-> p1) /: ran(matches)»; «matches := matches <- players».
+<<717>>
+A valid pair → success
+<<718>>
+The same pair again, or reversed → error: already scheduled
+<<719>>
+Two players from the same team → error: same team
+<<720>>
+A 7th match for one player → error: player full
+<<721>>
+A 13th match between two teams → error: teams full (tip: use the schedule below)
+<<722>>
+A row of five glowing cards with the last card flipping back along a curved arrow.
+<<723>>
+undo takes the newest match off the end of the sequence.
+<<724>>
+report <-- undo
+<<725>>
+Undo the most recently scheduled match, if any. Succeeds if at least one match is scheduled.
+<<726>>
+The newest match is the **last** element of the sequence. Removing it is one sequence operator.
+<<727>>
+Decide whether undo is allowed outside match setup. Undoing during game play would change a schedule that is already being played, so restrict it to match setup and say so in a comment.
+<<728>>
+Revise «front» and «last» (L7 slide 9).
+<<729>>
+If the sequence isn't empty, replace it with itself minus its last element; otherwise report failure.
+<<730>>
+Pieces: «matches /= []», «front(matches)».
+<<731>>
+undo with no matches → failure
+<<732>>
+schedule A, then B, then undo → only A remains
+<<733>>
+Two rows of lit lamps leading to an open, glowing gateway.
+<<734>>
+Every player's schedule is full, so the gate to game play opens.
+<<735>>
+proceed
+<<736>>
+Enter game play if every player has 6 scheduled matches and there are 12 between each pair of teams. Report success or failure.
+<<737>>
+These are "for every…" conditions, so they're **universal quantifiers**. This is the only place the "exactly 6" and "exactly 12" targets belong.
+<<738>>
+The brief's heading shows no output, but its text says the operation "reports success or failure". Giving it «report <--» is the safest reading (see "Unclear parts").
+<<739>>
+Revise quantifiers (L5 slides 11–12): «!(x).(x:S => P)».
+<<740>>
+Condition: phase is matchSetup, and for all players p, games(p) = 6, and for all teams t1 ≠ t2, gamesBetween(t1, t2) = 12. Then set the phase to gamePlay.
+<<741>>
+Pieces: «!(pp).(pp : PLAYERS => …)», «!(t1, t2).(t1 : TEAMS & t2 : TEAMS & t1 /= t2 => …)».
+<<742>>
+proceed before the schedule is full → failure

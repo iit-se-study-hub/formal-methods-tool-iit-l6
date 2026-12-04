@@ -1,0 +1,50 @@
+<<75>>
+{x | x : NAT & x < 4} = {0, 1, 2, 3} වෙන්නේ NAT පටන් ගන්නේ 0 න් නිසයි (slide එකේ තියෙන්නේ {1,2,3} කියලා).
+<<76>>
+[[Set comprehension]] «{x | x:A & condition}» කියන එක කියවන්නේ "A එකේ තියෙන, condition එක pass වෙන x ඔක්කොම" කියලයි. උදාහරණයක් විදිහට «{x | x:NAT & x < 4}».
+<<77>>
+Slide check: slide එකේ දීලා තියෙන්නේ «{x | x : NAT & x < 4} = {1,2,3}» කියලා. හැබැයි «NAT» වලට 0 ත් අයිති නිසා හරි උත්තරේ වෙන්න ඕනේ «{0,1,2,3}».
+<<78>>
+-3 ඉඳන් 5 වෙනකන් number line එකක්, ඒකේ INTEGER, 0 න් පටන් ගන්න NAT සහ 1 න් පටන් ගන්න NAT1 වලට brackets දාලා, 3 ගාව pred සහ succ පනින විදිහ පෙන්නලා තියෙනවා.
+<<79>>
+INTEGER, NAT (0 න් පටන් ගන්න) සහ NAT1 (1 න් පටන් ගන්න); pred සහ succ වලින් එකක් වමට හරි දකුණට හරි යනවා.
+<<80>>
+Number sets: «INTEGER» (ℤ, ඔක්කොම පූර්ණ සංඛ්‍යා), «NAT» (ℕ, 0,1,2,…), «NAT1» (ℕ₁, 1,2,3,…). ගණිත කර්ම: «+ - * / mod **» (natural numbers වලදී බෙදීම «/» පහළට round වෙනවා). «pred(x)» සහ «succ(x)» කියන්නේ x−1 සහ x+1; «/=» කියන්නේ ≠.
+<<81>>
+20 ට අඩු ඉරට්ටේ සංඛ්‍යා ටික set comprehension එකක් විදිහට ලියන්න.
+<<82>>
+«{x | x : NAT & x < 20 & x mod 2 = 0}», මේකෙන් එන්නේ «{0,2,4,…,18}».
+<<83>>
+set වර්ග: enumerated, deferred, derived
+<<84>>
+enumerated set එකක් කියන්නේ ඇරලා තියෙන filing cabinet එකක් වගේ: හැම item එකක්ම list කරලා තියෙන්නේ. deferred set එකක් කියන්නේ seal කරපු cabinet එකක් වගේ: නමක් තියෙනවා, හැබැයි ඇතුළේ තියෙන දේවල් එන්නේ පස්සේ.
+<<85>>
+enumerated set වල ඒකේ තියෙන element ටික list කරනවා ({yes, no}). deferred set වල element ටික දැනට නොදන්නා විදිහට තියනවා. derived set හදන්නේ CONSTANTS/PROPERTIES ඇතුළේ වෙනත් set වලින්.
+<<86>>
+B machine වලට base set වර්ග තුනක් පාවිච්චි කරන්න පුළුවන්: **built-in** (INTEGER, NAT, NAT1), **enumerated** ("මෙන්න සම්පූර්ණ list එක") සහ **deferred** ("ටිකක් තියෙයි, විස්තර පස්සේ").
+<<87>>
+[[enumerated set]] එකකින් අලුත්ම නම් කරපු values ටිකක් list කරනවා, හරියට Java වල [[enum]] එකක් වගේ: «ANSWER = {yes, no}», «CURSOR_KEY = {Up_Key, Down_Key, Left_Key, Right_Key}».
+<<88>>
+[[deferred set]] එකක් කියන්නේ නිකම්ම නමක් විතරයි, උදාහරණයක් විදිහට «SETS Members». ඇතුළේ මොනවද තියෙන්නේ කියලා අපි තාම කියන්නේ නෑ. මේකෙන් specification එක abstract විදිහට තියාගන්න පුළුවන්; විස්තර පස්සේ එකතු කරනවා.
+<<89>>
+Comic: ANSWER = {yes, no} කියලා list කරපු card එකක්, සහ Treasurer සහ Publicist කියන tag දෙකම එකම කෙනාට point වෙන විදිහට තියෙන seal කරපු Members box එකක්.
+<<90>>
+enumerated set වල හැම value එකක්ම list කරනවා; deferred set වල එහෙම කරන්නේ නෑ, ඒ වගේම ඒවායේ constant පවා එකම කෙනා වෙන්න පුළුවන්.
+<<91>>
+deferred set ගොඩක් වෙලාවට constant වලින් ටිකක් fix කරගන්නවා: «CONSTANTS TechLead, Treasurer, Publicist» සහ «PROPERTIES TechLead : Members & …». **පරිස්සමෙන්:** enumerated set එකක තියෙන element වගේ නෙවෙයි, ඔයා «TechLead /= Treasurer & …» කියලා දැම්මේ නැත්නම් constant **සමාන වෙන්න පුළුවන්** (Treasurer සහ Publicist දෙන්නම එකම කෙනා වෙන්න පුළුවන්).
+<<92>>
+1 ඉඳන් 8 වෙනකන් අංක කරපු 8 by 8 board එකක (5,1) වල සුදු king කෙනෙක්, row 7 දිගට කළු pawns ලා අට දෙනෙක්, සහ ChessBoard = 1..8 * 1..8, WhiteKingStart = (5,1), BlackPawnStart = 1..8 * {7} කියන label ටික තියෙනවා.
+<<93>>
+chessboard එකක derived set: board එක 1..8 * 1..8, king පටන් ගන්නේ (5,1) වලින්, pawns ලා row 7 එක පුරවනවා.
+<<94>>
+[[Derived sets]] හදන්නේ «CONSTANTS»/«PROPERTIES» ඇතුළේ වෙනත් set වලින් ∪ ∩ − × POW පාවිච්චි කරලා. Chess උදාහරණය: «ChessBoard = 1..8 * 1..8», «WhiteKingStart = (5,1)», «BlackPawnStart = 1..8 * {7}».
+<<95>>
+FamilyGatherings: «Conflict = {Beth, Carl}» සහ «PossibleMeetings = {S | S <: Family & Conflict /<: S}», ඒ කියන්නේ Beth සහ Carl දෙන්නම ඉන්න group **ඇරෙන්න** පවුලේ අයගේ ඕනෑම group එකක්.
+<<96>>
+Slide check: CONSTANTS වල «PossibleGatherings» කියලා තිබුණට PROPERTIES වල පාවිච්චි කරන්නේ «PossibleMeetings». ඇත්ත machine එකකදී මේ නම් දෙක සමාන වෙන්න ඕනේ.
+<<97>>
+ඔයාගෙම **Sets.mch** එකේ මේ වර්ග දෙකම පෙන්නනවා: «DAYS={Mon,…,Sun}» කියන්නේ enumerated එකක් සහ «COURSE» කියන්නේ deferred එකක්, ඒකේ «SE : COURSE & CS : COURSE» කියන constant ටික තියෙනවා.
+<<98>>
+«SETS Members» වලදී, members ලා කී දෙනෙක් ඉන්නවද කියලා අපිට කියන්න පුළුවන්ද?
+<<99>>
+බෑ. ඒක **deferred** set එකක්; ඒකේ element ටික හිතාමතාම open තියලා තියෙන්නේ.

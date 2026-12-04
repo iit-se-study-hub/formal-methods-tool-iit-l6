@@ -1,0 +1,100 @@
+<title>Q44–Q50 Study Timer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* one column: big clock on top, block list below */
+:root{--bg:#F6F6FA;--card:#FFFFFF;--fg:#1D1B2E;--mut:#6B6880;--line:#E2E0EC;--acc:#5B4BC4;--accs:#ECE9FB;--warn:#C2410C;--ok:#15803D;
+--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14131C;--card:#1E1C2A;--fg:#ECEAF6;--mut:#A09CB8;--line:#33304A;--acc:#A99BFF;--accs:#2B2648;--warn:#FB923C;--ok:#4ADE80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14131C;--card:#1E1C2A;--fg:#ECEAF6;--mut:#A09CB8;--line:#33304A;--acc:#A99BFF;--accs:#2B2648;--warn:#FB923C;--ok:#4ADE80;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0}
+h1{font-size:20px;font-weight:600;margin:4px 0 0;text-wrap:balance}
+.clock{font-family:var(--mono);font-size:64px;font-variant-numeric:tabular-nums;margin:12px 0 8px;line-height:1}
+.bar{height:8px;background:var(--accs);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button{font:inherit;font-size:15px;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.end{margin-left:auto;font-size:14px;color:var(--mut)}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+li:first-child{border-top:0}li.now{color:var(--fg);font-weight:600}li.done{text-decoration:line-through}
+li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.brk{color:var(--ok)}
+.mut{font-size:14px;color:var(--mut)}.adj{padding-top:16px;border-top:1px solid var(--line)}
+input[type=time]{font:inherit;font-size:15px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}.note.w{color:var(--warn)}
+</style>
+<div class="wrap">
+  <div class="card">
+    <p class="lbl" id="sub">Block 1 of 15</p>
+    <h1 id="cur">Functions</h1>
+    <div class="clock" id="clock">15:00</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="row">
+      <button class="p" id="go">Start</button>
+      <button id="nx">Next block</button>
+      <button id="rs">Reset</button>
+      <span class="end" id="end"></span>
+    </div>
+    <div class="row adj">
+      <span class="mut">This block</span>
+      <button id="m5">−5 min</button>
+      <button id="p5">+5 min</button>
+      <label class="mut" for="dl" style="margin-left:auto">Finish by</label>
+      <input id="dl" type="time" value="20:00">
+    </div>
+    <p class="note" id="note">Add time to this block and the blocks after it shrink to keep the same finish time.</p>
+  </div>
+  <div class="card"><ol id="list"></ol></div>
+</div>
+<script>
+const B=[["Functions: total, injective, surjective",15],["Q44: surjective in B",10],["Pairs: prj1, prj2",10],["Q45: adjacent",10],["Break",5],["Relations: inverse ~ and union",10],["Q46: symmetric",5],["Sequences basics",20],["Q47: colSequence",10],["Break",5],["Cutting: /|\\ and \\|/",10],["Q48: insert",10],["Q49: why not \\/",5],["Q50: pop",15],["Buffer",10]];
+const $=id=>document.getElementById(id);
+const fresh=()=>({i:0,left:B[0][1]*60,run:false,at:0,d:B.map(b=>b[1]*60),dl:"20:00"});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem("fmtimer2"));if(s&&s.d)S=s;}catch(e){}
+$("dl").value=S.dl;
+const MIN=120;
+function deadlineSecs(){const[h,m]=S.dl.split(":").map(Number);const t=new Date();t.setHours(h,m,0,0);return Math.round((t-Date.now())/1000);}
+function fit(){
+  const later=[];for(let k=S.i+1;k<B.length;k++)later.push(k);
+  if(!later.length)return true;
+  const avail=deadlineSecs()-Math.max(S.left,0);
+  const base=later.reduce((a,k)=>a+B[k][1]*60,0);
+  let ok=true,sc=avail/base;
+  later.forEach(k=>{let v=Math.round(B[k][1]*60*sc/30)*30;if(v<MIN){v=MIN;ok=false;}S.d[k]=v;});
+  return ok;
+}
+function adjust(sec){if(S.i>=B.length)return;S.left=Math.max(30,S.left+sec);S.d[S.i]=Math.max(30,S.d[S.i]+sec);const ok=fit();msg(ok);save();draw();}
+function msg(ok){$("note").className="note"+(ok?"":" w");$("note").textContent=ok?"Add time to this block and the blocks after it shrink to keep the same finish time.":"Not enough time left: later blocks are at their 2-minute minimum, so you'll finish after "+S.dl+".";}
+if(S.run){S.left-=Math.floor((Date.now()-S.at)/1000);}
+function save(){S.at=Date.now();try{localStorage.setItem("fmtimer2",JSON.stringify(S));}catch(e){}}
+const fm=s=>{const m=Math.round(s/60*2)/2;return (m%1?m.toFixed(1):m)+" min";};
+const f=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function settle(){while(S.i<B.length&&S.left<=0){S.i++;if(S.i<B.length)S.left+=S.d[S.i];}if(S.i>=B.length){S.left=0;S.run=false;}}
+function draw(){
+  settle();const d=S.i>=B.length;
+  $("cur").textContent=d?"All done":B[S.i][0];
+  $("cur").className=!d&&B[S.i][0]==="Break"?"brk":"";
+  $("sub").textContent=d?"Finished":"Block "+(S.i+1)+" of "+B.length;
+  $("clock").textContent=f(Math.max(S.left,0));
+  $("clock").style.color=!d&&S.left<=60?"var(--warn)":"var(--fg)";
+  $("bar").style.width=d?"100%":Math.min(100,100*(1-S.left/S.d[S.i]))+"%";
+  let r=Math.max(S.left,0);for(let k=S.i+1;k<B.length;k++)r+=S.d[k];
+  $("end").textContent="Finish at "+new Date(Date.now()+r*1000).toTimeString().slice(0,5);
+  $("go").textContent=S.run?"Pause":"Start";
+  $("list").innerHTML=B.map((b,k)=>`<li class="${k<S.i?"done":k===S.i?"now":""}"><span>${b[0]}</span><span>${fm(S.d[k])}</span></li>`).join("");
+}
+setInterval(()=>{if(S.run){S.left--;save();}draw();},1000);
+$("go").onclick=()=>{if(S.i>=B.length)return;S.run=!S.run;save();draw();};
+$("nx").onclick=()=>{if(S.i<B.length){S.i++;S.left=S.i<B.length?S.d[S.i]:0;msg(fit());save();draw();}};
+$("rs").onclick=()=>{S=fresh();$("dl").value=S.dl;msg(true);save();draw();};
+$("p5").onclick=()=>adjust(300);
+$("m5").onclick=()=>adjust(-300);
+$("dl").onchange=()=>{if(!$("dl").value)return;S.dl=$("dl").value;msg(fit());save();draw();};
+draw();
+</script>

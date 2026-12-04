@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinhala Comparison</title>
+<!-- Local-only review page (i18n-work/ is in .vercelignore): the Animation guide's English, the previous Sinhala, and Gemini's Sinhala side by side. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root { --bg: #F3F5F9; --surface: #FFFFFF; --sunk: #E8ECF3; --line: #D5DCE8; --fg: #0B1220; --muted: #586378; --accent: #1D4ED8; --accent-soft: #DCE6FD; --warn: #B45309; --warn-soft: #FDEBD3; --same: #047857 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #070A12; --surface: #0E1420; --sunk: #0A0F19; --line: #1E293B; --fg: #EEF2F8; --muted: #94A0B6; --accent: #60A5FA; --accent-soft: #13233F; --warn: #F5A524; --warn-soft: #2E2210; --same: #34D399 } }
+:root[data-theme="dark"] { --bg: #070A12; --surface: #0E1420; --sunk: #0A0F19; --line: #1E293B; --fg: #EEF2F8; --muted: #94A0B6; --accent: #60A5FA; --accent-soft: #13233F; --warn: #F5A524; --warn-soft: #2E2210; --same: #34D399 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 "Archivo", "Noto Sans Sinhala", system-ui, sans-serif }
+header { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center }
+h1 { font-size: 18px; margin: 0; margin-right: auto }
+header p { margin: 0; font-size: 13px; color: var(--muted); flex-basis: 100% }
+.ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13.5px }
+.ctl button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 4px 12px; cursor: pointer }
+.ctl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+.ctl input { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 5px 10px; min-width: 0; width: 220px; max-width: 100% }
+main { padding: 16px; max-width: 1500px; margin: 0 auto }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line) }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line) }
+th { position: sticky; top: var(--hh, 96px); background: var(--sunk); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); z-index: 1 }
+td.n { width: 44px; font: 12px "JetBrains Mono", monospace; color: var(--muted) }
+td.en { width: 28%; color: var(--muted) }
+td.si { width: 34%; font-family: "Noto Sans Sinhala", "Archivo", sans-serif; line-height: 1.7 }
+td.new { background: color-mix(in srgb, var(--accent-soft) 45%, transparent) }
+tr.same td.si { color: var(--same) }
+code { font: 12.5px "JetBrains Mono", monospace; background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px }
+.tag { display: inline-block; font: 600 10.5px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em; padding: 1px 6px; border-radius: 4px; margin-top: 6px }
+.tag.fix { background: var(--warn-soft); color: var(--warn) }
+.tag.same { background: var(--sunk); color: var(--same) }
+.count { font-size: 13px; color: var(--muted) }
+/* Phones: stack each row as a card */
+@media (max-width: 760px) {
+  table, tbody, tr, td { display: block; width: 100% !important }
+  thead { display: none }
+  tr { border-bottom: 2px solid var(--line); padding: 6px 0 }
+  td { border: 0; padding: 6px 12px }
+  td.si::before, td.en::before { display: block; font: 600 10.5px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px }
+  td.en::before { content: "English" } td.old::before { content: "Previous (now in use)" } td.new::before { content: "Gemini (not used)" }
+  .ctl input { width: 100% }
+}
+</style>
+</head>
+<body>
+<header id="hd">
+  <h1>Animation guide · Sinhala: previous vs Gemini</h1>
+  <div class="ctl" role="group" aria-label="Filter">
+    <button id="f-all" aria-pressed="true">All</button>
+    <button id="f-diff" aria-pressed="false">Only different</button>
+    <input id="q" type="search" placeholder="Search English or Sinhala" aria-label="Search">
+    <span class="count" id="count"></span>
+  </div>
+  <p>Shown as the site renders it (code in boxes). Previous = the translation the site uses (restored). Gemini = the version that was tried and set aside. "Fixed" marks the two lines corrected by hand after Gemini.</p>
+</header>
+<main>
+  <table>
+    <thead><tr><th>#</th><th>English</th><th>Previous (now in use)</th><th>Gemini (not used)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script src="anim-si-previous.js"></script>
+<script src="anim-si-gemini.js"></script>
+<script src="../data-anim-si.js"></script>
+<script>
+const FIXED = new Set([23, 71]);
+const keys = Object.keys(ANIM_SI);   /* ANIM_SI = what the site uses (the previous translation, restored) */
+let mode = "all";
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let shown = 0, diff = 0;
+  const html = keys.map((k, i) => {
+    const n = i + 1, old = ANIM_SI_OLD[k] || "", now = ANIM_SI_GEMINI[k] || "", same = old === now;
+    if (!same) diff++;
+    if (mode === "diff" && same) return "";
+    if (q && ![k, old, now].some((s) => s.toLowerCase().includes(q))) return "";
+    shown++;
+    return `<tr class="${same ? "same" : ""}"><td class="n">${n}</td><td class="en">${k}</td><td class="si old">${old || "<i>(none)</i>"}</td>`
+      + `<td class="si new">${now}${FIXED.has(n) ? '<br><span class="tag fix">Fixed by hand</span>' : ""}${same ? '<br><span class="tag same">Same as previous</span>' : ""}</td></tr>`;
+  }).join("");
+  document.getElementById("rows").innerHTML = html;
+  document.getElementById("count").textContent = `${shown} shown · ${diff} of ${keys.length} differ`;
+}
+const setMode = (m) => { mode = m; document.getElementById("f-all").setAttribute("aria-pressed", m === "all"); document.getElementById("f-diff").setAttribute("aria-pressed", m === "diff"); render(); };
+document.getElementById("f-all").onclick = () => setMode("all");
+document.getElementById("f-diff").onclick = () => setMode("diff");
+document.getElementById("q").oninput = render;
+const fitHead = () => document.documentElement.style.setProperty("--hh", document.getElementById("hd").offsetHeight + "px");
+addEventListener("resize", fitHead); fitHead();
+if (window.ResizeObserver) new ResizeObserver(fitHead).observe(document.getElementById("hd"));
+document.fonts && document.fonts.ready.then(fitHead);
+render();
+</script>
+</body>
+</html>

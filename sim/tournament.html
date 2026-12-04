@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B-Method Formal Model: Chess Tournament Simulator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            chess: {
+              bg: '#0b0e14',
+              panel: '#131822',
+              border: '#252e3f',
+              gold: '#e2b714',
+              lightSq: '#334155',
+              darkSq: '#1e293b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0e14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f141c;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Chessboard Pattern */
+    .chess-grid {
+      background-image: 
+        linear-gradient(45deg, #1e293b 25%, transparent 25%), 
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #1e293b 75%), 
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+      background-color: #0f172a;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0.4; }
+      70% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes clashLeft {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(28px) scale(1.12); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes clashRight {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(-28px) scale(1.12); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    .clash-left {
+      animation: clashLeft 0.35s ease-in-out;
+    }
+    .clash-right {
+      animation: clashRight 0.35s ease-in-out;
+    }
+    .token-selected {
+      box-shadow: 0 0 0 2px #e2b714, 0 0 15px rgba(226, 183, 20, 0.45);
+    }
+    .drag-over-zone {
+      border-color: #e2b714 !important;
+      background-color: rgba(226, 183, 20, 0.08) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- TOP HEADER & PHASE STEPPER -->
+  <header class="sticky top-0 z-30 bg-[#0f141d]/95 backdrop-blur-md border-b border-slate-800 px-4 py-2.5 shadow-xl">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-bold text-2xl shadow-lg shadow-amber-500/20">
+          ♞
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-lg md:text-xl font-bold tracking-wider text-white">B-METHOD CHESS TOURNAMENT</h1>
+            <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">Formal Specification</span>
+          </div>
+          <p class="text-xs text-slate-400">Interactive State Machine, Guard Priority &amp; Invariant Verifier</p>
+        </div>
+      </div>
+
+      <!-- Phase Banner / Stepper -->
+      <div class="flex items-center bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 gap-1 sm:gap-2">
+        <div id="step-teamSelection" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-slate-800">1</span>
+          <div>
+            <div class="font-bold">teamSelection</div>
+            <div class="text-[10px] opacity-75 hidden sm:block">Assign 3×4 Teams</div>
+          </div>
+        </div>
+        <span class="text-slate-600 font-mono">→</span>
+        <div id="step-matchSetup" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-slate-800">2</span>
+          <div>
+            <div class="font-bold">matchSetup</div>
+            <div class="text-[10px] opacity-75 hidden sm:block">Schedule 36 Matches</div>
+          </div>
+        </div>
+        <span class="text-slate-600 font-mono">→</span>
+        <div id="step-gamePlay" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold bg-slate-800">3</span>
+          <div>
+            <div class="font-bold">gamePlay</div>
+            <div class="text-[10px] opacity-75 hidden sm:block">Execute FIFO Queue</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Demo Quick Controls -->
+      <div class="flex items-center gap-2 bg-indigo-950/60 border border-indigo-500/40 px-3 py-1.5 rounded-xl">
+        <div class="text-xs">
+          <span class="font-semibold text-indigo-300">Guided Demo</span>
+          <span id="demoCounterBadge" class="ml-1.5 font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-900/80 text-indigo-200">Not Started</span>
+        </div>
+        <button id="btnDemoStart" onclick="startOrResetDemo()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition shadow">
+          Start Demo
+        </button>
+        <button id="btnDemoNext" onclick="stepGuidedDemo()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow flex items-center gap-1">
+          <span>Next Step</span> <span>▶</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- GUIDED DEMO DESCRIPTION BAR (Shown during demo or always accessible) -->
+  <div class="bg-indigo-950/30 border-b border-indigo-900/40 px-4 py-2">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-semibold">TEST SCRIPT</span>
+        <span id="demoStepPreview" class="text-slate-200 font-mono">Click "Next Step ▶" to step through the 16-step test sequence (tests all guards, auto-fill, undo, proceed, 36 matches, and restart).</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-slate-400">Next call:</span>
+        <code id="demoNextCallCode" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-300 font-mono">Step 1: setPlayers(red, {Bob, Eloise})</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+
+    <!-- LEFT COLUMN: 12 PLAYERS, 3 TEAM ZONES & MATCH QUEUE (5 cols) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- 12 Player Tokens Roster -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+              <span>♟ 12 Player Tokens</span>
+              <span class="text-[11px] font-mono font-normal text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">Lower Rank # = Stronger</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Click tokens to stage for <code class="text-amber-300">setPlayers</code> (or drag onto a team zone), or click any 2 tokens for <code class="text-amber-300">setupMatch(p1,p2)</code>.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="clearStagedPlayers()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              Clear Selection (<span id="stagedCountLabel">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- 12 Tokens Grid -->
+        <div id="playerRosterGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Three Team Zones (Red, Blue, Green) -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">🛡️ Three Team Zones (<code class="font-mono text-xs text-amber-400">teamOf</code>)</h2>
+            <p class="text-xs text-slate-400">Drop a player token onto a team zone to stage &amp; select that team, or use the operation controls.</p>
+          </div>
+          <span id="unassignedCountBadge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Unassigned: 12</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- RED TEAM ZONE -->
+          <div id="zone-red" ondragover="handleDragOver(event, 'red')" ondragleave="handleDragLeave(event, 'red')" ondrop="handleDrop(event, 'red')"
+               onclick="selectTeamForSetPlayers('red')"
+               class="cursor-pointer rounded-xl border-2 border-rose-500/40 bg-rose-950/20 p-3 transition flex flex-col justify-between min-h-[175px]">
+            <div>
+              <div class="flex items-center justify-between border-b border-rose-500/30 pb-1.5 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                  <span class="font-serif font-bold text-sm text-rose-300">RED TEAM</span>
+                </div>
+                <span id="count-red" class="text-xs font-mono px-1.5 py-0.5 rounded bg-rose-900/60 text-rose-200">0/4</span>
+              </div>
+              <div id="members-red" class="space-y-1.5 text-xs"></div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-rose-500/20 flex items-center justify-between text-xs">
+              <span class="text-rose-300/80 font-mono">teamScore(red)</span>
+              <span id="score-red" class="font-mono font-bold text-sm text-rose-300">0 / 24</span>
+            </div>
+          </div>
+
+          <!-- BLUE TEAM ZONE -->
+          <div id="zone-blue" ondragover="handleDragOver(event, 'blue')" ondragleave="handleDragLeave(event, 'blue')" ondrop="handleDrop(event, 'blue')"
+               onclick="selectTeamForSetPlayers('blue')"
+               class="cursor-pointer rounded-xl border-2 border-sky-500/40 bg-sky-950/20 p-3 transition flex flex-col justify-between min-h-[175px]">
+            <div>
+              <div class="flex items-center justify-between border-b border-sky-500/30 pb-1.5 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span>
+                  <span class="font-serif font-bold text-sm text-sky-300">BLUE TEAM</span>
+                </div>
+                <span id="count-blue" class="text-xs font-mono px-1.5 py-0.5 rounded bg-sky-900/60 text-sky-200">0/4</span>
+              </div>
+              <div id="members-blue" class="space-y-1.5 text-xs"></div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-sky-500/20 flex items-center justify-between text-xs">
+              <span class="text-sky-300/80 font-mono">teamScore(blue)</span>
+              <span id="score-blue" class="font-mono font-bold text-sm text-sky-300">0 / 24</span>
+            </div>
+          </div>
+
+          <!-- GREEN TEAM ZONE -->
+          <div id="zone-green" ondragover="handleDragOver(event, 'green')" ondragleave="handleDragLeave(event, 'green')" ondrop="handleDrop(event, 'green')"
+               onclick="selectTeamForSetPlayers('green')"
+               class="cursor-pointer rounded-xl border-2 border-emerald-500/40 bg-emerald-950/20 p-3 transition flex flex-col justify-between min-h-[175px]">
+            <div>
+              <div class="flex items-center justify-between border-b border-emerald-500/30 pb-1.5 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                  <span class="font-serif font-bold text-sm text-emerald-300">GREEN TEAM</span>
+                </div>
+                <span id="count-green" class="text-xs font-mono px-1.5 py-0.5 rounded bg-emerald-900/60 text-emerald-200">0/4</span>
+              </div>
+              <div id="members-green" class="space-y-1.5 text-xs"></div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-emerald-500/20 flex items-center justify-between text-xs">
+              <span class="text-emerald-300/80 font-mono">teamScore(green)</span>
+              <span id="score-green" class="font-mono font-bold text-sm text-emerald-300">0 / 24</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inter-Team Match Counters (x/12) -->
+        <div class="mt-3 pt-3 border-t border-slate-800">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+            <span class="font-mono uppercase tracking-wider text-[11px]">Inter-Team Match Counters (Target: 12 each, Total: 36)</span>
+            <span id="totalScheduledCounter" class="font-mono text-amber-400 font-bold">Total Scheduled: 0 / 36</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold"><span class="text-rose-400">Red</span> vs <span class="text-sky-400">Blue</span></span>
+                <span id="pair-red-blue-text" class="font-mono font-bold text-slate-200">0/12</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="pair-red-blue-bar" class="h-full bg-gradient-to-r from-rose-500 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold"><span class="text-rose-400">Red</span> vs <span class="text-emerald-400">Green</span></span>
+                <span id="pair-red-green-text" class="font-mono font-bold text-slate-200">0/12</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="pair-red-green-bar" class="h-full bg-gradient-to-r from-rose-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-semibold"><span class="text-sky-400">Blue</span> vs <span class="text-emerald-400">Green</span></span>
+                <span id="pair-blue-green-text" class="font-mono font-bold text-slate-200">0/12</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="pair-blue-green-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Match Queue (matches: seq(PLAYER * PLAYER)) -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">📜 Match Queue (<code class="font-mono text-amber-400">matches</code>)</h2>
+            <span id="queueLengthBadge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">size: 0</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">⬅ FRONT (nextGame pops)</span>
+            <span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/30">BACK (setupMatch appends / undo pops) ➡</span>
+          </div>
+        </div>
+
+        <div id="matchQueueContainer" class="flex items-center gap-2 overflow-x-auto py-2 px-1 min-h-[90px] bg-slate-950/60 rounded-xl border border-slate-800/80">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CENTER COLUMN: REPORT BADGE, B-METHOD OPERATIONS & CHESSBOARD ARENA (4 cols) -->
+    <section class="lg:col-span-4 flex flex-col gap-4">
+
+      <!-- Large Report Badge -->
+      <div id="reportCardContainer" class="bg-chess-panel border-2 border-slate-700 rounded-2xl p-4 shadow-xl transition-all duration-200">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+          <span class="font-mono uppercase tracking-wider">Latest B-Operation Report Output</span>
+          <span id="reportOpSignature" class="font-mono text-amber-300">System Initialised</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 my-1">
+          <div id="reportBadgeValue" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-400">
+            READY
+          </div>
+          <span id="reportStatusPill" class="text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            INITIAL STATE
+          </span>
+        </div>
+        <p id="reportExplanationText" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-800">
+          Select players or click any operation button below. All 7 operations are always clickable so you can test guard priority in any phase!
+        </p>
+      </div>
+
+      <!-- All 7 B-Method Operations Console (All Always Clickable) -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">⚙️ B-Method Machine Operations</h2>
+            <p class="text-[11px] text-slate-400">Every button is always enabled to test <code class="text-rose-400">wrongPhase</code> and guard evaluation order.</p>
+          </div>
+        </div>
+
+        <!-- OP 1: setPlayers(team, members) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-bold text-amber-400">(1) setPlayers(team, members)</span>
+            <span class="text-[11px] font-mono text-slate-400">Guard order: phase → empty → card=4 → disjoint</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <label class="text-xs text-slate-400">Team:</label>
+            <select id="selectSetTeam" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+              <option value="red">red</option>
+              <option value="blue">blue</option>
+              <option value="green">green</option>
+            </select>
+            <div class="text-xs text-slate-300 font-mono flex-1 truncate">
+              members: <span id="stagedMembersPreview" class="text-amber-300">{ }</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-2">
+            <button onclick="quickStagePreset('red4')" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              Preset Red {Alice,Dennis,Gabrielle,John}
+            </button>
+            <button onclick="quickStagePreset('blue4')" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              Preset Blue {Bob,Eloise,Hugo,Kate}
+            </button>
+          </div>
+          <button onclick="handleSetPlayersClick()" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-mono font-bold text-xs shadow transition">
+            Execute setPlayers(team, members)
+          </button>
+        </div>
+
+        <!-- OP 2: setupMatch(p1, p2) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-bold text-amber-400">(2) setupMatch(p1, p2)</span>
+            <span class="text-[11px] font-mono text-slate-400">Appends p1 ↦ p2 to queue end</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-0.5">Player 1 (p1):</label>
+              <select id="selectMatchP1" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white"></select>
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-0.5">Player 2 (p2):</label>
+              <select id="selectMatchP2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="handleSetupMatchClick()" class="py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-mono font-bold text-xs shadow transition">
+              Execute setupMatch(p1, p2)
+            </button>
+            <button onclick="autoFillRemainingMatches()" class="py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-mono font-semibold text-xs shadow transition">
+              ✨ Auto-Fill Valid Matches
+            </button>
+          </div>
+        </div>
+
+        <!-- OP 3 & OP 4: undo & proceed -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="font-mono text-xs font-bold text-amber-400 mb-1">(3) undo</div>
+            <p class="text-[11px] text-slate-400 mb-2">Removes last match from queue back.</p>
+            <button onclick="opUndo()" class="w-full py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-mono font-bold text-xs transition">
+              Execute undo()
+            </button>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="font-mono text-xs font-bold text-amber-400 mb-1">(4) proceed</div>
+            <p class="text-[11px] text-slate-400 mb-2">Requires 12/pair &amp; 6/player (36 total).</p>
+            <button onclick="opProceed()" class="w-full py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs shadow transition">
+              Execute proceed()
+            </button>
+          </div>
+        </div>
+
+        <!-- OP 5: nextGame + Play All Games with Speed Slider -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-bold text-amber-400">(5) nextGame</span>
+            <span class="text-[11px] font-mono text-slate-400">ability(p1) &lt; ability(p2) ⇒ p1 wins</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-2.5">
+            <button onclick="opNextGame()" class="py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono font-bold text-xs shadow transition">
+              ▶ Execute nextGame()
+            </button>
+            <button id="btnPlayAllGames" onclick="togglePlayAllGames()" class="py-2 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-mono font-bold text-xs shadow transition">
+              ⏩ Play All Games
+            </button>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span class="font-mono text-[11px]">Speed:</span>
+            <input id="speedSlider" type="range" min="40" max="800" step="20" value="180" class="w-full accent-amber-400 cursor-pointer" oninput="updateSpeedLabel(this.value)">
+            <span id="speedValueLabel" class="font-mono text-[11px] text-slate-300 w-14 text-right">180ms</span>
+          </div>
+        </div>
+
+        <!-- OP 6 & OP 7: restart & playerScores(team) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs font-bold text-amber-400">(6) restart</span>
+              <span id="restartGuardHint" class="text-[10px] font-mono text-rose-400">Guard: FALSE</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mb-2">Enabled when <code class="text-slate-300">gamePlay ∧ matches = []</code> (no report).</p>
+            <button id="btnRestartOp" onclick="opRestart()" class="w-full py-2 px-2 rounded-lg bg-rose-900/60 hover:bg-rose-800 border border-rose-500/40 text-rose-200 font-mono font-bold text-xs transition">
+              Execute restart()
+            </button>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="font-mono text-xs font-bold text-amber-400 mb-1">(7) playerScores(team)</div>
+            <div class="flex items-center gap-1.5 mb-2">
+              <select id="selectQueryScoreTeam" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white flex-1">
+                <option value="red">red</option>
+                <option value="blue">blue</option>
+                <option value="green">green</option>
+              </select>
+              <button onclick="opPlayerScores()" class="py-1 px-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-mono font-bold text-xs transition">
+                Query
+              </button>
+            </div>
+            <div id="playerScoresQueryOutput" class="text-[11px] font-mono text-teal-300 bg-slate-950/90 p-1.5 rounded border border-slate-800 truncate">
+              Returns team member scores
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Chessboard Arena (Animates Current Game in nextGame) -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">♛ Live Chessboard Match Arena</h2>
+          <span id="arenaMatchNumber" class="text-xs font-mono text-slate-400">Awaiting gamePlay</span>
+        </div>
+
+        <div class="chess-grid rounded-xl border-2 border-slate-700 p-4 relative overflow-hidden min-h-[155px] flex flex-col justify-between">
+          <div id="arenaContent" class="my-auto flex items-center justify-around gap-2 z-10">
+            <!-- Player 1 Side -->
+            <div id="arenaP1Card" class="flex-1 bg-slate-900/90 backdrop-blur border border-slate-700 rounded-xl p-3 text-center transition-all">
+              <div id="arenaP1Piece" class="text-3xl mb-1">♔</div>
+              <div id="arenaP1Name" class="font-bold text-sm text-slate-200">Player 1</div>
+              <div id="arenaP1Meta" class="text-xs font-mono text-slate-400">Rank: -</div>
+            </div>
+
+            <!-- VS Center -->
+            <div class="flex flex-col items-center px-2">
+              <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">VS</span>
+              <span id="arenaRuleFormula" class="text-[11px] font-mono text-slate-400 mt-1">ability(p1) &lt; ability(p2)</span>
+            </div>
+
+            <!-- Player 2 Side -->
+            <div id="arenaP2Card" class="flex-1 bg-slate-900/90 backdrop-blur border border-slate-700 rounded-xl p-3 text-center transition-all">
+              <div id="arenaP2Piece" class="text-3xl mb-1">♚</div>
+              <div id="arenaP2Name" class="font-bold text-sm text-slate-200">Player 2</div>
+              <div id="arenaP2Meta" class="text-xs font-mono text-slate-400">Rank: -</div>
+            </div>
+          </div>
+
+          <div id="arenaResultBanner" class="mt-3 text-center text-xs font-mono py-1.5 px-3 rounded-lg bg-slate-900/95 border border-slate-800 text-slate-300">
+            No game played yet. Run <code class="text-amber-300">nextGame()</code> during <code class="text-amber-300">gamePlay</code> phase.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: INVARIANTS, SCOREBOARD, PHASE GUIDE & LOG (3 cols) -->
+    <section class="lg:col-span-3 flex flex-col gap-4">
+
+      <!-- Live B-Method Invariants Checklist -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">✅ Live Machine Invariants</h2>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">INVARIANTS</span>
+        </div>
+        <ul id="invariantsChecklist" class="space-y-2 text-xs">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Scoreboard of Player & Team Scores -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">🏆 Tournament Scoreboard</h2>
+          <span class="text-[11px] font-mono text-slate-400">playerScore (0..6)</span>
+        </div>
+
+        <!-- Team Totals Summary Bar -->
+        <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div class="bg-rose-950/40 border border-rose-500/40 rounded-lg p-1.5">
+            <div class="text-[10px] font-mono text-rose-300 uppercase">Red Team</div>
+            <div id="sb-team-red" class="font-mono font-extrabold text-lg text-rose-400">0</div>
+          </div>
+          <div class="bg-sky-950/40 border border-sky-500/40 rounded-lg p-1.5">
+            <div class="text-[10px] font-mono text-sky-300 uppercase">Blue Team</div>
+            <div id="sb-team-blue" class="font-mono font-extrabold text-lg text-sky-400">0</div>
+          </div>
+          <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-lg p-1.5">
+            <div class="text-[10px] font-mono text-emerald-300 uppercase">Green Team</div>
+            <div id="sb-team-green" class="font-mono font-extrabold text-lg text-emerald-400">0</div>
+          </div>
+        </div>
+
+        <!-- 12 Players Table -->
+        <div class="overflow-hidden rounded-xl border border-slate-800">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900/90 text-[11px] font-mono text-slate-400 border-b border-slate-800">
+                <th class="py-1.5 px-2">Player (Rank)</th>
+                <th class="py-1.5 px-2">Team</th>
+                <th class="py-1.5 px-2 text-center">Matches</th>
+                <th class="py-1.5 px-2 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="scoreboardTableBody" class="divide-y divide-slate-800/70 font-mono">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Plain-English Phase Guide Side Panel -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200 mb-2">📖 Plain-English Phase Guide</h2>
+        <div class="space-y-2.5 text-xs">
+          <div id="guide-teamSelection" class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 transition">
+            <div class="font-bold text-amber-400 font-mono mb-0.5">1. teamSelection Phase</div>
+            <p class="text-slate-300 leading-relaxed">
+              We divide the 12 players into 3 teams of 4 (<code class="text-rose-300">red</code>, <code class="text-sky-300">blue</code>, <code class="text-emerald-300">green</code>). Calling <code class="text-amber-300">setPlayers</code> on the first team assigns those 4 players and reports <code class="text-emerald-300">success</code>. Calling <code class="text-amber-300">setPlayers</code> on a second valid team assigns those 4, <strong>automatically assigns the remaining 4 unassigned players to the 3rd empty team</strong>, advances the phase to <code class="text-amber-300">matchSetup</code>, and reports <code class="text-emerald-300">teamsCompleted</code>.
+            </p>
+          </div>
+          <div id="guide-matchSetup" class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 transition">
+            <div class="font-bold text-amber-400 font-mono mb-0.5">2. matchSetup Phase</div>
+            <p class="text-slate-300 leading-relaxed">
+              Schedule matches into the ordered FIFO queue (<code class="text-amber-300">matches</code>). Players must belong to different teams, cannot play the same opponent twice (in either order <code class="text-slate-200">p1↦p2</code> or <code class="text-slate-200">p2↦p1</code>), max 6 matches per player, and max 12 matches between any two teams. <code class="text-amber-300">undo</code> removes the last scheduled match. <code class="text-amber-300">proceed</code> transitions to <code class="text-amber-300">gamePlay</code> only when all 36 matches (6 per player, 12 per team pair) are scheduled.
+            </p>
+          </div>
+          <div id="guide-gamePlay" class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/50 transition">
+            <div class="font-bold text-amber-400 font-mono mb-0.5">3. gamePlay Phase</div>
+            <p class="text-slate-300 leading-relaxed">
+              <code class="text-amber-300">nextGame</code> pops the first match from the front of the queue. Because lower ability rank means a stronger player (<code class="text-slate-200">ability(p1) &lt; ability(p2)</code>), the stronger player wins +1 <code class="text-slate-200">playerScore</code> and +1 <code class="text-slate-200">teamScore</code>. Once all 36 games finish and the queue is empty, <code class="text-amber-300">restart</code> resets the machine back to <code class="text-amber-300">teamSelection</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operation History Log -->
+      <div class="bg-chess-panel border border-chess-border rounded-2xl p-4 shadow-lg flex-1 flex flex-col min-h-[220px]">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200">🧾 Operation History Log</h2>
+          <button onclick="clearHistoryLog()" class="text-[11px] font-mono text-slate-400 hover:text-slate-200">Clear Log</button>
+        </div>
+        <div id="operationHistoryLog" class="flex-1 overflow-y-auto space-y-1.5 max-h-[260px] pr-1 font-mono text-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /*************************************************************************
+     * 1. B-METHOD CONSTANTS & FIXED DATA
+     *************************************************************************/
+    const PLAYERS = [
+      { name: 'Alice',     ability: 1,  piece: '♔' },
+      { name: 'Bob',       ability: 2,  piece: '♕' },
+      { name: 'Christine', ability: 3,  piece: '♖' },
+      { name: 'Dennis',    ability: 4,  piece: '♗' },
+      { name: 'Eloise',    ability: 5,  piece: '♘' },
+      { name: 'Frank',     ability: 6,  piece: '♙' },
+      { name: 'Gabrielle', ability: 7,  piece: '♚' },
+      { name: 'Hugo',      ability: 8,  piece: '♛' },
+      { name: 'Ida',       ability: 9,  piece: '♜' },
+      { name: 'John',      ability: 10, piece: '♝' },
+      { name: 'Kate',      ability: 11, piece: '♞' },
+      { name: 'Louis',     ability: 12, piece: '♟' }
+    ];
+
+    const ABILITY_MAP = {};
+    const PIECE_MAP = {};
+    PLAYERS.forEach(p => {
+      ABILITY_MAP[p.name] = p.ability;
+      PIECE_MAP[p.name] = p.piece;
+    });
+
+    const TEAMS = ['red', 'blue', 'green'];
+
+    /*************************************************************************
+     * 2. B-METHOD MACHINE STATE VARIABLES
+     *************************************************************************/
+    const state = {
+      phase: 'teamSelection', // 'teamSelection' | 'matchSetup' | 'gamePlay'
+      teamOf: {},             // partial map: playerName -> 'red' | 'blue' | 'green'
+      matches: [],            // ordered sequence of { p1, p2 }
+      playerScore: {},        // total map: playerName -> 0..6
+      teamScore: {            // total map: team -> 0..24
+        red: 0,
+        blue: 0,
+        green: 0
+      },
+      // Track total matches a player has ever been scheduled into or played in current tournament
+      // Note: In matchSetup, player match count is occurrences in `matches`.
+      // In gamePlay, matches are popped as games are played; we also keep `playedMatchesCount` so invariant & counters stay crystal-clear.
+      playedMatches: []       // history of matches already popped by nextGame in current tournament
+    };
+
+    // UI Helper State
+    let stagedPlayers = new Set(); // Players clicked for setPlayers(team, members)
+    let matchSelectionOrder = [];  // Last 2 clicked players in matchSetup for setupMatch(p1, p2)
+    let playAllInterval = null;
+    let playSpeedMs = 180;
+    let historyCounter = 0;
+    let lastArenaMatch = null;     // { p1, p2, winner, teamWinner }
+
+    // Initialise scores to 0
+    function initMachineState() {
+      state.phase = 'teamSelection';
+      state.teamOf = {};
+      state.matches = [];
+      state.playedMatches = [];
+      PLAYERS.forEach(p => { state.playerScore[p.name] = 0; });
+      state.teamScore = { red: 0, blue: 0, green: 0 };
+      lastArenaMatch = null;
+    }
+    initMachineState();
+
+    /*************************************************************************
+     * 3. HELPER QUERIES ON STATE
+     *************************************************************************/
+    function getTeamMembers(team) {
+      return PLAYERS.map(p => p.name).filter(name => state.teamOf[name] === team);
+    }
+
+    // Count how many matches in `state.matches` involve `playerName`
+    function getPlayerQueueMatchCount(playerName) {
+      let count = 0;
+      for (const m of state.matches) {
+        if (m.p1 === playerName || m.p2 === playerName) count++;
+      }
+      return count;
+    }
+
+    // Count how many matches between teamA and teamB exist in `state.matches`
+    function getTeamPairQueueMatchCount(teamA, teamB) {
+      let count = 0;
+      for (const m of state.matches) {
+        const t1 = state.teamOf[m.p1];
+        const t2 = state.teamOf[m.p2];
+        if ((t1 === teamA && t2 === teamB) || (t1 === teamB && t2 === teamA)) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    function isAlreadyScheduled(p1, p2) {
+      return state.matches.some(m =>
+        (m.p1 === p1 && m.p2 === p2) || (m.p1 === p2 && m.p2 === p1)
+      );
+    }
+
+    /*************************************************************************
+     * 4. EXACT B-METHOD OPERATIONS (WITH STRICT GUARD ORDER)
+     *************************************************************************/
+
+    /**
+     * (1) setPlayers(team, members)
+     * Guard order:
+     * 1. if phase is not teamSelection -> wrongPhase
+     * 2. else if the team already has members -> teamNotEmpty
+     * 3. else if members is not exactly 4 players -> notFourPlayers
+     * 4. else if any member is already in a team -> playerAlreadyInTeam
+     * 5. else if no team has been filled yet -> assign the 4 to the team, report success
+     * 6. else (second team) -> assign the 4 AND automatically put the remaining 4 unassigned players into the remaining empty team, set phase to matchSetup, report teamsCompleted
+     */
+    function opSetPlayers(team, membersArray) {
+      // Ensure unique set of player names
+      const uniqueMembers = Array.from(new Set(membersArray));
+      const sig = `setPlayers(${team}, {${uniqueMembers.join(', ')}})`;
+
+      // Guard 1: phase /= teamSelection
+      if (state.phase !== 'teamSelection') {
+        return recordReport(sig, 'wrongPhase', false,
+          `Guard 1 fired: phase is '${state.phase}', but setPlayers requires phase = teamSelection.`);
+      }
+
+      // Guard 2: team already has members (team ∈ ran(teamOf))
+      const existingInTeam = getTeamMembers(team);
+      if (existingInTeam.length > 0) {
+        return recordReport(sig, 'teamNotEmpty', false,
+          `Guard 2 fired: Team '${team}' already has members (${existingInTeam.join(', ')}).`);
+      }
+
+      // Guard 3: card(members) /= 4
+      if (uniqueMembers.length !== 4) {
+        return recordReport(sig, 'notFourPlayers', false,
+          `Guard 3 fired: Passed ${uniqueMembers.length} player(s), but setPlayers requires card(members) = 4.`);
+      }
+
+      // Guard 4: members /\ dom(teamOf) /= {}
+      const alreadyAssigned = uniqueMembers.filter(p => state.teamOf[p] !== undefined);
+      if (alreadyAssigned.length > 0) {
+        return recordReport(sig, 'playerAlreadyInTeam', false,
+          `Guard 4 fired: Player(s) ${alreadyAssigned.map(p => `${p} (${state.teamOf[p]})`).join(', ')} already belong to a team.`);
+      }
+
+      // Check how many teams are filled BEFORE this assignment
+      const filledTeamsBefore = TEAMS.filter(t => getTeamMembers(t).length > 0);
+
+      if (filledTeamsBefore.length === 0) {
+        // First team filled
+        uniqueMembers.forEach(p => { state.teamOf[p] = team; });
+        stagedPlayers.clear();
+        renderAll();
+        return recordReport(sig, 'success', true,
+          `Assigned {${uniqueMembers.join(', ')}} to ${team}. First team filled; stay in teamSelection.`);
+      } else {
+        // Second team filled -> assign the 4 AND auto-assign remaining 4 unassigned players to the remaining empty team, phase := matchSetup
+        uniqueMembers.forEach(p => { state.teamOf[p] = team; });
+        const remainingEmptyTeam = TEAMS.find(t => getTeamMembers(t).length === 0);
+        const unassignedPlayers = PLAYERS.map(p => p.name).filter(p => state.teamOf[p] === undefined);
+        unassignedPlayers.forEach(p => { state.teamOf[p] = remainingEmptyTeam; });
+        state.phase = 'matchSetup';
+        stagedPlayers.clear();
+        renderAll();
+        return recordReport(sig, 'teamsCompleted', true,
+          `Assigned {${uniqueMembers.join(', ')}} to ${team}, auto-filled ${remainingEmptyTeam} with {${unassignedPlayers.join(', ')}}, and advanced phase to matchSetup.`);
+      }
+    }
+
+    /**
+     * (2) setupMatch(p1, p2)
+     * Guard order:
+     * 1. if phase is not matchSetup -> wrongPhase
+     * 2. else if same team -> sameTeam
+     * 3. else if p1|->p2 or p2|->p1 is already in the queue -> alreadyScheduled
+     * 4. else if p1 or p2 already has 6 matches -> playerHasSixMatches
+     * 5. else if the two teams already have 12 matches between them -> teamsHaveTwelveMatches
+     * 6. else append p1|->p2 to the END of the queue, success.
+     */
+    function opSetupMatch(p1, p2, silentRender = false) {
+      const sig = `setupMatch(${p1}, ${p2})`;
+
+      // Guard 1: phase /= matchSetup
+      if (state.phase !== 'matchSetup') {
+        return recordReport(sig, 'wrongPhase', false,
+          `Guard 1 fired: phase is '${state.phase}', but setupMatch requires phase = matchSetup.`);
+      }
+
+      const t1 = state.teamOf[p1];
+      const t2 = state.teamOf[p2];
+
+      // Guard 2: teamOf(p1) = teamOf(p2) (also catches p1 = p2 since they share the same team)
+      if (t1 === t2) {
+        return recordReport(sig, 'sameTeam', false,
+          `Guard 2 fired: ${p1} and ${p2} are both on team '${t1}' (teamOf(p1) = teamOf(p2)).`);
+      }
+
+      // Guard 3: p1|->p2 or p2|->p1 is already in the queue
+      if (isAlreadyScheduled(p1, p2)) {
+        return recordReport(sig, 'alreadyScheduled', false,
+          `Guard 3 fired: Match between ${p1} and ${p2} (${p1}↦${p2} or ${p2}↦${p1}) is already in the queue.`);
+      }
+
+      // Guard 4: p1 or p2 already has 6 matches
+      const c1 = getPlayerQueueMatchCount(p1);
+      const c2 = getPlayerQueueMatchCount(p2);
+      if (c1 >= 6 || c2 >= 6) {
+        const who = c1 >= 6 ? `${p1} (${c1}/6)` : `${p2} (${c2}/6)`;
+        return recordReport(sig, 'playerHasSixMatches', false,
+          `Guard 4 fired: Player ${who} already has the maximum of 6 scheduled matches.`);
+      }
+
+      // Guard 5: the two teams already have 12 matches between them
+      const pairCount = getTeamPairQueueMatchCount(t1, t2);
+      if (pairCount >= 12) {
+        return recordReport(sig, 'teamsHaveTwelveMatches', false,
+          `Guard 5 fired: Teams '${t1}' and '${t2}' already have ${pairCount}/12 matches scheduled between them.`);
+      }
+
+      // All guards passed: append p1|->p2 to the END of the queue
+      state.matches.push({ p1, p2 });
+      if (!silentRender) renderAll();
+      return recordReport(sig, 'success', true,
+        `Appended ${p1} ↦ ${p2} (${t1} vs ${t2}) to the back of the match queue (queue size: ${state.matches.length}/36).`, silentRender);
+    }
+
+    /**
+     * (3) undo
+     * Guard order:
+     * No phase check (the brief only asks for at least one scheduled match):
+     * 1. if queue empty -> failure
+     * 2. else remove the LAST match, success.
+     */
+    function opUndo() {
+      const sig = `undo()`;
+
+      if (state.matches.length === 0) {
+        return recordReport(sig, 'failure', false,
+          `Guard 1 fired: The match queue is empty (matches = []), so there is no match to undo.`);
+      }
+
+      const removed = state.matches.pop();
+      renderAll();
+      return recordReport(sig, 'success', true,
+        `Removed the last match (${removed.p1} ↦ ${removed.p2}) from the back of the queue (remaining: ${state.matches.length}).`);
+    }
+
+    /**
+     * (4) proceed
+     * Guard order:
+     * 1. if phase is not matchSetup -> wrongPhase
+     * 2. else if every pair of different teams has exactly 12 matches AND every player has exactly 6 matches -> phase becomes gamePlay, success
+     * 3. otherwise -> failure
+     */
+    function opProceed() {
+      const sig = `proceed()`;
+
+      if (state.phase !== 'matchSetup') {
+        return recordReport(sig, 'wrongPhase', false,
+          `Guard 1 fired: phase is '${state.phase}', but proceed requires phase = matchSetup.`);
+      }
+
+      const rb = getTeamPairQueueMatchCount('red', 'blue');
+      const rg = getTeamPairQueueMatchCount('red', 'green');
+      const bg = getTeamPairQueueMatchCount('blue', 'green');
+      const allPairsHave12 = (rb === 12 && rg === 12 && bg === 12);
+      const allPlayersHave6 = PLAYERS.every(p => getPlayerQueueMatchCount(p.name) === 6);
+
+      if (allPairsHave12 && allPlayersHave6) {
+        state.phase = 'gamePlay';
+        renderAll();
+        return recordReport(sig, 'success', true,
+          `All 3 team pairs have 12 matches and all 12 players have 6 matches (36 total). Phase transitioned to gamePlay!`);
+      } else {
+        const incompletePlayers = PLAYERS.filter(p => getPlayerQueueMatchCount(p.name) !== 6).map(p => `${p.name}:${getPlayerQueueMatchCount(p.name)}/6`);
+        return recordReport(sig, 'failure', false,
+          `Guard 2 failed: Schedule incomplete. Team pairs (R-B:${rb}/12, R-G:${rg}/12, B-G:${bg}/12). Players not at 6/6: ${incompletePlayers.slice(0, 4).join(', ') || 'none'}.`);
+      }
+    }
+
+    /**
+     * (5) nextGame
+     * Guard order:
+     * 1. if phase is not gamePlay or the queue is empty -> failure
+     * 2. else take the FIRST match p1|->p2;
+     *    if ability(p1) < ability(p2) then p1 wins else p2 wins;
+     *    winner's playerScore +1 and winner's teamScore +1;
+     *    remove that match from the front of the queue;
+     *    success.
+     */
+    function opNextGame(silentLog = false) {
+      const sig = `nextGame()`;
+
+      if (state.phase !== 'gamePlay' || state.matches.length === 0) {
+        stopPlayAllGames();
+        const reason = state.phase !== 'gamePlay'
+          ? `phase is '${state.phase}' (must be gamePlay)`
+          : `the match queue is empty (matches = [])`;
+        return recordReport(sig, 'failure', false,
+          `Guard 1 fired: Cannot run nextGame because ${reason}.`);
+      }
+
+      // Take FIRST match from front of queue
+      const match = state.matches.shift();
+      const { p1, p2 } = match;
+      const ab1 = ABILITY_MAP[p1];
+      const ab2 = ABILITY_MAP[p2];
+
+      const winner = ab1 < ab2 ? p1 : p2;
+      const loser  = ab1 < ab2 ? p2 : p1;
+      const winningTeam = state.teamOf[winner];
+
+      state.playerScore[winner] += 1;
+      state.teamScore[winningTeam] += 1;
+      state.playedMatches.push({ p1, p2, winner, winningTeam });
+
+      lastArenaMatch = {
+        p1, p2, ab1, ab2,
+        t1: state.teamOf[p1],
+        t2: state.teamOf[p2],
+        winner, loser, winningTeam,
+        gameNumber: state.playedMatches.length
+      };
+
+      renderAll(true);
+      return recordReport(sig, 'success', true,
+        `Popped front match ${p1} (#${ab1}) vs ${p2} (#${ab2}): ability(${winner})=${ABILITY_MAP[winner]} < ability(${loser})=${ABILITY_MAP[loser]} ⇒ ${winner} (${winningTeam}) wins! (+1 score, ${state.matches.length} left)`,
+        silentLog
+      );
+    }
+
+    /**
+     * (6) restart
+     * Only enabled when phase is gamePlay and the queue is empty;
+     * sets phase to teamSelection, clears all teams, resets all scores to 0 (no report).
+     */
+    function opRestart() {
+      const sig = `restart()`;
+      if (state.phase !== 'gamePlay' || state.matches.length !== 0) {
+        // restart has a PRE, not an IF: in ProB the operation is simply not enabled, and it has no report output.
+        return recordReport(sig, 'NOT ENABLED (PRE false)', false,
+          `restart has no report. Its PRE needs phase = gamePlay ∧ matches = [], so ProB would not offer it here. Currently phase = ${state.phase} and queue size = ${state.matches.length}. Nothing changed.`);
+      }
+
+      stopPlayAllGames();
+      initMachineState();
+      stagedPlayers.clear();
+      renderAll();
+      return recordReport(sig, 'NO REPORT (State Reset)', true,
+        `restart executed: phase reset to teamSelection, teamOf cleared to ∅, and all playerScore & teamScore reset to 0.`);
+    }
+
+    /**
+     * (7) playerScores(team)
+     * Returns the score of each member of that team.
+     */
+    function opPlayerScores(teamOverride) {
+      const team = teamOverride || document.getElementById('selectQueryScoreTeam').value;
+      const sig = `playerScores(${team})`;
+      const members = getTeamMembers(team);
+
+      const outEl = document.getElementById('playerScoresQueryOutput');
+      if (members.length === 0) {
+        outEl.textContent = `{ } (No members in ${team})`;
+        return recordReport(sig, `{ } (Empty Set)`, true,
+          `Queried playerScores(${team}): Team '${team}' currently has no assigned members.`);
+      }
+
+      const pairs = members.map(m => `${m} ↦ ${state.playerScore[m]}`);
+      const formatted = `{ ${pairs.join(', ')} }`;
+      outEl.textContent = formatted;
+      return recordReport(sig, formatted, true,
+        `Queried playerScores(${team}): Returned partial map ${formatted}.`);
+    }
+
+    /*************************************************************************
+     * 5. INVARIANTS VERIFICATION (LIVE CHECKLIST)
+     *************************************************************************/
+    function evaluateInvariants() {
+      // 1. max 4 players per team
+      const redCount = getTeamMembers('red').length;
+      const blueCount = getTeamMembers('blue').length;
+      const greenCount = getTeamMembers('green').length;
+      const inv1 = redCount <= 4 && blueCount <= 4 && greenCount <= 4;
+
+      // 2. every scheduled match is between players on different teams
+      const inv2 = state.matches.every(m =>
+        state.teamOf[m.p1] && state.teamOf[m.p2] && state.teamOf[m.p1] !== state.teamOf[m.p2]
+      );
+
+      // 3. no player has more than 6 matches
+      const maxPlayerMatches = Math.max(...PLAYERS.map(p => getPlayerQueueMatchCount(p.name)));
+      const inv3 = maxPlayerMatches <= 6;
+
+      // 4. no pair of teams has more than 12 matches
+      const rb = getTeamPairQueueMatchCount('red', 'blue');
+      const rg = getTeamPairQueueMatchCount('red', 'green');
+      const bg = getTeamPairQueueMatchCount('blue', 'green');
+      const inv4 = rb <= 12 && rg <= 12 && bg <= 12;
+
+      // 5. outside teamSelection every player has a team
+      const assignedCount = Object.keys(state.teamOf).length;
+      const inv5 = (state.phase === 'teamSelection') || (assignedCount === 12);
+
+      // 6. typing invariants on the scores: playerScore : PLAYERS --> 0..6, teamScore : TEAMS --> 0..24
+      const maxPS = Math.max(...PLAYERS.map(p => state.playerScore[p.name]));
+      const maxTS = Math.max(state.teamScore.red, state.teamScore.blue, state.teamScore.green);
+      const inv6 = maxPS <= 6 && maxTS <= 24;
+
+      return [
+        {
+          label: 'Scores stay in range',
+          formula: 'playerScore : PLAYERS --> 0..6 ∧ teamScore : TEAMS --> 0..24',
+          detail: `max playerScore ${maxPS}/6, max teamScore ${maxTS}/24`,
+          ok: inv6
+        },
+        {
+          label: 'Max 4 players per team',
+          formula: '∀t∈TEAMS · card(teamOf⁻¹[{t}]) ≤ 4',
+          detail: `R:${redCount}/4, B:${blueCount}/4, G:${greenCount}/4`,
+          ok: inv1
+        },
+        {
+          label: 'Every scheduled match is between different teams',
+          formula: '∀(p1↦p2)∈ran(matches) · teamOf(p1) ≠ teamOf(p2)',
+          detail: `${state.matches.length} queued matches verified`,
+          ok: inv2
+        },
+        {
+          label: 'No player has more than 6 matches',
+          formula: '∀p∈PLAYERS · count(p, matches) ≤ 6',
+          detail: `Max player load: ${maxPlayerMatches}/6`,
+          ok: inv3
+        },
+        {
+          label: 'No pair of teams has more than 12 matches',
+          formula: '∀t1≠t2 · pairMatches(t1,t2) ≤ 12',
+          detail: `R-B:${rb}/12, R-G:${rg}/12, B-G:${bg}/12`,
+          ok: inv4
+        },
+        {
+          label: 'Outside teamSelection every player has a team',
+          formula: 'phase ≠ teamSelection ⇒ dom(teamOf) = PLAYERS',
+          detail: `phase=${state.phase}, assigned=${assignedCount}/12`,
+          ok: inv5
+        }
+      ];
+    }
+
+    /*************************************************************************
+     * 6. REPORT BADGE & OPERATION LOGGING
+     *************************************************************************/
+    const ERROR_REPORTS = new Set([
+      'failure', 'wrongPhase', 'teamNotEmpty', 'notFourPlayers',
+      'playerAlreadyInTeam', 'alreadyScheduled', 'sameTeam',
+      'playerHasSixMatches', 'teamsHaveTwelveMatches', 'NOT ENABLED (PRE false)'
+    ]);
+
+    function recordReport(signature, reportName, isSuccess, explanation, skipIndividualLog = false) {
+      const card = document.getElementById('reportCardContainer');
+      const sigEl = document.getElementById('reportOpSignature');
+      const valEl = document.getElementById('reportBadgeValue');
+      const pillEl = document.getElementById('reportStatusPill');
+      const expEl = document.getElementById('reportExplanationText');
+
+      sigEl.textContent = signature;
+      valEl.textContent = reportName;
+      expEl.textContent = explanation;
+
+      // Retrigger pop animation
+      valEl.classList.remove('animate-pop');
+      void valEl.offsetWidth;
+      valEl.classList.add('animate-pop');
+
+      if (isSuccess) {
+        card.className = 'bg-chess-panel border-2 border-emerald-500/70 rounded-2xl p-4 shadow-xl shadow-emerald-950/30 transition-all duration-200';
+        valEl.className = 'font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-400 animate-pop';
+        pillEl.className = 'text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        pillEl.textContent = reportName === 'teamsCompleted' ? 'PHASE TRANSITION' : 'GUARD PASSED';
+      } else {
+        card.className = 'bg-chess-panel border-2 border-rose-500/80 rounded-2xl p-4 shadow-xl shadow-rose-950/30 transition-all duration-200';
+        valEl.className = 'font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-rose-400 animate-pop';
+        pillEl.className = 'text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        pillEl.textContent = 'GUARD REJECTED';
+      }
+
+      if (!skipIndividualLog) {
+        appendLogEntry(signature, reportName, isSuccess, explanation);
+      }
+      return reportName;
+    }
+
+    function appendLogEntry(signature, reportName, isSuccess, explanation) {
+      historyCounter++;
+      const logContainer = document.getElementById('operationHistoryLog');
+      const item = document.createElement('div');
+      item.className = `p-2 rounded-lg border ${
+        isSuccess
+          ? 'bg-emerald-950/20 border-emerald-500/30 text-slate-200'
+          : 'bg-rose-950/25 border-rose-500/30 text-slate-200'
+      }`;
+      item.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-400">#${historyCounter} <span class="text-slate-200 font-semibold">${signature}</span></span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+            isSuccess ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+          }">${reportName}</span>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1 leading-snug">${explanation}</div>
+      `;
+      logContainer.prepend(item);
+    }
+
+    function clearHistoryLog() {
+      historyCounter = 0;
+      document.getElementById('operationHistoryLog').innerHTML = '';
+    }
+
+    /*************************************************************************
+     * 7. INTERACTIVE UI HANDLERS (CLICK, DRAG-AND-DROP, AUTO-FILL, PLAY ALL)
+     *************************************************************************/
+    function populateMatchSelectDropdowns() {
+      const s1 = document.getElementById('selectMatchP1');
+      const s2 = document.getElementById('selectMatchP2');
+      s1.innerHTML = '';
+      s2.innerHTML = '';
+      PLAYERS.forEach((p, idx) => {
+        const opt1 = document.createElement('option');
+        opt1.value = p.name;
+        opt1.textContent = `${p.name} (Rank #${p.ability})`;
+        s1.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = p.name;
+        opt2.textContent = `${p.name} (Rank #${p.ability})`;
+        if (idx === 4) opt2.selected = true; // Default Eloise
+        s2.appendChild(opt2);
+      });
+    }
+
+    // Clicking a player token
+    function handlePlayerTokenClick(playerName) {
+      if (state.phase === 'teamSelection') {
+        if (stagedPlayers.has(playerName)) {
+          stagedPlayers.delete(playerName);
+        } else {
+          stagedPlayers.add(playerName);
+        }
+        renderAll();
+      } else {
+        // In matchSetup or gamePlay, clicking tokens selects p1 and p2 for setupMatch(p1, p2)
+        matchSelectionOrder.push(playerName);
+        if (matchSelectionOrder.length > 2) {
+          matchSelectionOrder.shift();
+        }
+        if (matchSelectionOrder.length === 1) {
+          document.getElementById('selectMatchP1').value = matchSelectionOrder[0];
+        } else if (matchSelectionOrder.length === 2) {
+          document.getElementById('selectMatchP1').value = matchSelectionOrder[0];
+          document.getElementById('selectMatchP2').value = matchSelectionOrder[1];
+        }
+        renderAll();
+      }
+    }
+
+    function clearStagedPlayers() {
+      stagedPlayers.clear();
+      matchSelectionOrder = [];
+      renderAll();
+    }
+
+    function quickStagePreset(preset) {
+      stagedPlayers.clear();
+      if (preset === 'red4') {
+        ['Alice', 'Dennis', 'Gabrielle', 'John'].forEach(p => stagedPlayers.add(p));
+        document.getElementById('selectSetTeam').value = 'red';
+      } else if (preset === 'blue4') {
+        ['Bob', 'Eloise', 'Hugo', 'Kate'].forEach(p => stagedPlayers.add(p));
+        document.getElementById('selectSetTeam').value = 'blue';
+      }
+      renderAll();
+    }
+
+    function selectTeamForSetPlayers(team) {
+      document.getElementById('selectSetTeam').value = team;
+      renderAll();
+    }
+
+    // Drag and Drop support for player tokens onto Team Zones
+    function handleDragStart(event, playerName) {
+      event.dataTransfer.setData('text/plain', playerName);
+    }
+
+    function handleDragOver(event, team) {
+      event.preventDefault();
+      document.getElementById(`zone-${team}`).classList.add('drag-over-zone');
+    }
+
+    function handleDragLeave(event, team) {
+      document.getElementById(`zone-${team}`).classList.remove('drag-over-zone');
+    }
+
+    function handleDrop(event, team) {
+      event.preventDefault();
+      document.getElementById(`zone-${team}`).classList.remove('drag-over-zone');
+      const playerName = event.dataTransfer.getData('text/plain');
+      if (!playerName) return;
+
+      document.getElementById('selectSetTeam').value = team;
+      stagedPlayers.add(playerName);
+      renderAll();
+
+      // If exactly 4 players are now staged, automatically invoke setPlayers(team, staged)
+      if (stagedPlayers.size === 4) {
+        opSetPlayers(team, Array.from(stagedPlayers));
+      }
+    }
+
+    function handleSetPlayersClick() {
+      const team = document.getElementById('selectSetTeam').value;
+      const members = Array.from(stagedPlayers);
+      opSetPlayers(team, members);
+    }
+
+    function handleSetupMatchClick() {
+      const p1 = document.getElementById('selectMatchP1').value;
+      const p2 = document.getElementById('selectMatchP2').value;
+      opSetupMatch(p1, p2);
+    }
+
+    /**
+     * Auto-fill all remaining valid matches in matchSetup
+     * Note: Because each team has 4 players and every pair of different teams has 4 * 4 = 16 possible pairs,
+     * and we need exactly 12 matches per team pair and 6 matches per player (3 matches against each of the other 2 teams),
+     * we find a valid 3-regular bipartite subgraph for each team pair that extends the already scheduled matches!
+     */
+    function autoFillRemainingMatches() {
+      if (state.phase !== 'matchSetup') {
+        // Let opSetupMatch trigger wrongPhase report for educational clarity
+        return opSetupMatch('Alice', 'Bob');
+      }
+
+      const targetMatches = computeValidRemainingSchedule();
+      if (!targetMatches) {
+        return recordReport('autoFillMatches()', 'failure', false,
+          'Current custom matches lock out a valid 3-regular completion. Click undo() a few times and try Auto-Fill again.');
+      }
+
+      let addedCount = 0;
+      for (const m of targetMatches) {
+        if (!isAlreadyScheduled(m.p1, m.p2)) {
+          const rep = opSetupMatch(m.p1, m.p2, true);
+          if (rep === 'success') addedCount++;
+        }
+      }
+      renderAll();
+      recordReport(`autoFillMatches(+${addedCount})`, 'success', true,
+        `Auto-filled ${addedCount} valid matches. Queue now has ${state.matches.length}/36 matches (12 per team pair, 6 per player).`);
+    }
+
+    // Backtracking solver for a single pair of 4-player teams (teamA, teamB) to achieve degree 3 per player (12 edges total)
+    function solveBipartite3Regular(teamAPlayers, teamBPlayers, existingEdges) {
+      const degA = {0: 0, 1: 0, 2: 0, 3: 0};
+      const degB = {0: 0, 1: 0, 2: 0, 3: 0};
+      const adj = Array.from({ length: 4 }, () => Array(4).fill(false));
+
+      for (const [aIdx, bIdx] of existingEdges) {
+        if (!adj[aIdx][bIdx]) {
+          adj[aIdx][bIdx] = true;
+          degA[aIdx]++;
+          degB[bIdx]++;
+          if (degA[aIdx] > 3 || degB[bIdx] > 3) return null;
+        }
+      }
+
+      const allPairs = [];
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          if (!adj[i][j]) allPairs.push([i, j]);
+        }
+      }
+
+      const added = [];
+      function backtrack(idx) {
+        if ( degA[0] === 3 && degA[1] === 3 && degA[2] === 3 && degA[3] === 3 &&
+             degB[0] === 3 && degB[1] === 3 && degB[2] === 3 && degB[3] === 3 ) {
+          return true;
+        }
+        if (idx >= allPairs.length) return false;
+
+        const [u, v] = allPairs[idx];
+        // Option 1: include edge (u, v) if both degrees < 3
+        if (degA[u] < 3 && degB[v] < 3) {
+          degA[u]++; degB[v]++;
+          added.push([u, v]);
+          if (backtrack(idx + 1)) return true;
+          added.pop();
+          degA[u]--; degB[v]--;
+        }
+        // Option 2: skip edge (u, v) if enough remaining edges exist for u and v
+        if (backtrack(idx + 1)) return true;
+
+        return false;
+      }
+
+      if (!backtrack(0)) return null;
+      return added.map(([u, v]) => ({ p1: teamAPlayers[u], p2: teamBPlayers[v] }));
+    }
+
+    function computeValidRemainingSchedule() {
+      const teamPairs = [
+        ['red', 'blue'],
+        ['red', 'green'],
+        ['blue', 'green']
+      ];
+
+      // First verify no player exceeds 3 matches against any single opposing team
+      const matchesToAdd = [];
+      for (const [tA, tB] of teamPairs) {
+        const pA = getTeamMembers(tA);
+        const pB = getTeamMembers(tB);
+        if (pA.length !== 4 || pB.length !== 4) return null;
+
+        const existing = [];
+        for (const m of state.matches) {
+          const mt1 = state.teamOf[m.p1];
+          const mt2 = state.teamOf[m.p2];
+          if (mt1 === tA && mt2 === tB) {
+            existing.push([pA.indexOf(m.p1), pB.indexOf(m.p2)]);
+          } else if (mt1 === tB && mt2 === tA) {
+            existing.push([pA.indexOf(m.p2), pB.indexOf(m.p1)]);
+          }
+        }
+
+        const solved = solveBipartite3Regular(pA, pB, existing);
+        if (!solved) return null;
+        matchesToAdd.push(...solved);
+      }
+      return matchesToAdd;
+    }
+
+    // Play All Games with speed slider
+    function updateSpeedLabel(val) {
+      playSpeedMs = Number(val);
+      document.getElementById('speedValueLabel').textContent = `${playSpeedMs}ms`;
+      if (playAllInterval) {
+        stopPlayAllGames();
+        startPlayAllGames();
+      }
+    }
+
+    function togglePlayAllGames() {
+      if (playAllInterval) {
+        stopPlayAllGames();
+      } else {
+        startPlayAllGames();
+      }
+    }
+
+    function startPlayAllGames() {
+      if (state.phase !== 'gamePlay' || state.matches.length === 0) {
+        opNextGame(); // Triggers failure report to show student why
+        return;
+      }
+      const btn = document.getElementById('btnPlayAllGames');
+      btn.textContent = '⏸ Pause Auto-Play';
+      btn.className = 'py-2 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-mono font-bold text-xs shadow transition';
+
+      playAllInterval = setInterval(() => {
+        if (state.phase !== 'gamePlay' || state.matches.length === 0) {
+          stopPlayAllGames();
+          return;
+        }
+        opNextGame();
+        if (state.matches.length === 0) {
+          stopPlayAllGames();
+        }
+      }, playSpeedMs);
+    }
+
+    function stopPlayAllGames() {
+      if (playAllInterval) {
+        clearInterval(playAllInterval);
+        playAllInterval = null;
+      }
+      const btn = document.getElementById('btnPlayAllGames');
+      if (btn) {
+        btn.textContent = '⏩ Play All Games';
+        btn.className = 'py-2 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-mono font-bold text-xs shadow transition';
+      }
+    }
+
+    /*************************************************************************
+     * 8. GUIDED DEMO MODE (EXACT REQUIRED TEST SEQUENCE)
+     *
+     * Exact canonical 36-match tournament construction that guarantees:
+     * - Alice(1), Dennis(4), Gabrielle(7), John(10) on Red -> scores 6, 4, 2, 0 (Total 12)
+     * - Bob(2), Eloise(5), Hugo(8), Kate(11) on Blue      -> scores 6, 4, 2, 0 (Total 12)
+     * - Christine(3), Frank(6), Ida(9), Louis(12) on Green -> scores 6, 4, 2, 0 (Total 12)
+     *
+     * How each player gets 6, 4, 2, 0:
+     * In each team, the 4 players have index 0 (strongest), 1, 2, 3 (weakest).
+     * If every match is between players of DIFFERENT indices (i !== j) across teams:
+     * - Index 0 (Alice 1, Bob 2, Christine 3) plays indices {1, 2, 3} of both other teams -> beats all 6! Score = 6.
+     * - Index 1 (Dennis 4, Eloise 5, Frank 6) plays indices {0, 2, 3} of both other teams -> loses to index 0 (2 games), beats indices 2 & 3 (4 games)! Score = 4.
+     * - Index 2 (Gabrielle 7, Hugo 8, Ida 9) plays indices {0, 1, 3} of both other teams -> loses to indices 0 & 1 (4 games), beats index 3 (2 games)! Score = 2.
+     * - Index 3 (John 10, Kate 11, Louis 12) plays indices {0, 1, 2} of both other teams -> loses to all 6! Score = 0.
+     * Every team scores 6 + 4 + 2 + 0 = 12!
+     *************************************************************************/
+    function getCanonical36Matches() {
+      const R = ['Alice', 'Dennis', 'Gabrielle', 'John'];
+      const B = ['Bob', 'Eloise', 'Hugo', 'Kate'];
+      const G = ['Christine', 'Frank', 'Ida', 'Louis'];
+      const pairs = [];
+
+      // Red vs Blue (12 matches where i !== j)
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          if (i !== j) pairs.push({ p1: R[i], p2: B[j] });
+        }
+      }
+      // Red vs Green (12 matches where i !== j)
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          if (i !== j) pairs.push({ p1: R[i], p2: G[j] });
+        }
+      }
+      // Blue vs Green (12 matches where i !== j)
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          if (i !== j) pairs.push({ p1: B[i], p2: G[j] });
+        }
+      }
+      return pairs;
+    }
+
+    let demoStepIndex = 0;
+
+    const GUIDED_DEMO_STEPS = [
+      {
+        title: 'Step 1/16: setPlayers(red, {Bob, Eloise}) → notFourPlayers',
+        nextCode: 'setPlayers(red, {Bob, Eloise})',
+        run: () => {
+          stopPlayAllGames();
+          initMachineState();
+          stagedPlayers = new Set(['Bob', 'Eloise']);
+          document.getElementById('selectSetTeam').value = 'red';
+          opSetPlayers('red', ['Bob', 'Eloise']);
+        }
+      },
+      {
+        title: 'Step 2/16: setPlayers(red, {Alice, Dennis, Gabrielle, John}) → success',
+        nextCode: 'setPlayers(red, {Alice, Dennis, Gabrielle, John})',
+        run: () => {
+          stagedPlayers = new Set(['Alice', 'Dennis', 'Gabrielle', 'John']);
+          document.getElementById('selectSetTeam').value = 'red';
+          opSetPlayers('red', ['Alice', 'Dennis', 'Gabrielle', 'John']);
+        }
+      },
+      {
+        title: 'Step 3/16: setPlayers(red, {Bob, Eloise, Hugo, Kate}) → teamNotEmpty',
+        nextCode: 'setPlayers(red, {Bob, Eloise, Hugo, Kate})',
+        run: () => {
+          stagedPlayers = new Set(['Bob', 'Eloise', 'Hugo', 'Kate']);
+          document.getElementById('selectSetTeam').value = 'red';
+          opSetPlayers('red', ['Bob', 'Eloise', 'Hugo', 'Kate']);
+        }
+      },
+      {
+        title: 'Step 4/16: setPlayers(blue, {Alice, Bob, Eloise, Hugo}) → playerAlreadyInTeam',
+        nextCode: 'setPlayers(blue, {Alice, Bob, Eloise, Hugo})',
+        run: () => {
+          stagedPlayers = new Set(['Alice', 'Bob', 'Eloise', 'Hugo']);
+          document.getElementById('selectSetTeam').value = 'blue';
+          opSetPlayers('blue', ['Alice', 'Bob', 'Eloise', 'Hugo']);
+        }
+      },
+      {
+        title: 'Step 5/16: setPlayers(blue, {Bob, Eloise, Hugo, Kate}) → teamsCompleted (green auto-filled)',
+        nextCode: 'setPlayers(blue, {Bob, Eloise, Hugo, Kate})',
+        run: () => {
+          stagedPlayers = new Set(['Bob', 'Eloise', 'Hugo', 'Kate']);
+          document.getElementById('selectSetTeam').value = 'blue';
+          opSetPlayers('blue', ['Bob', 'Eloise', 'Hugo', 'Kate']);
+        }
+      },
+      {
+        title: 'Step 6/16: setupMatch(Alice, Dennis) → sameTeam',
+        nextCode: 'setupMatch(Alice, Dennis)',
+        run: () => {
+          document.getElementById('selectMatchP1').value = 'Alice';
+          document.getElementById('selectMatchP2').value = 'Dennis';
+          opSetupMatch('Alice', 'Dennis');
+        }
+      },
+      {
+        title: 'Step 7/16: setupMatch(Alice, Eloise) → success',
+        nextCode: 'setupMatch(Alice, Eloise)',
+        run: () => {
+          document.getElementById('selectMatchP1').value = 'Alice';
+          document.getElementById('selectMatchP2').value = 'Eloise';
+          opSetupMatch('Alice', 'Eloise');
+        }
+      },
+      {
+        title: 'Step 8/16: setupMatch(Eloise, Alice) → alreadyScheduled (symmetric check)',
+        nextCode: 'setupMatch(Eloise, Alice)',
+        run: () => {
+          document.getElementById('selectMatchP1').value = 'Eloise';
+          document.getElementById('selectMatchP2').value = 'Alice';
+          opSetupMatch('Eloise', 'Alice');
+        }
+      },
+      {
+        title: 'Step 9/16: Fill all 12 Red-Blue matches, then test setupMatch(Alice, Bob) → teamsHaveTwelveMatches',
+        nextCode: 'Fill Red-Blue (12/12) + setupMatch(Alice, Bob)',
+        run: () => {
+          const canonical = getCanonical36Matches();
+          // First 12 are Red vs Blue
+          for (let i = 0; i < 12; i++) {
+            const { p1, p2 } = canonical[i];
+            if (!isAlreadyScheduled(p1, p2)) {
+              opSetupMatch(p1, p2, true);
+            }
+          }
+          renderAll();
+          appendLogEntry('Batch: Red vs Blue (12 matches)', 'success', true, 'Scheduled all 12 Red vs Blue matches (each player has 3 matches so far).');
+          // Now Alice (3/6) vs Bob (3/6) is not scheduled yet, so it passes alreadyScheduled & playerHasSixMatches and triggers teamsHaveTwelveMatches!
+          document.getElementById('selectMatchP1').value = 'Alice';
+          document.getElementById('selectMatchP2').value = 'Bob';
+          opSetupMatch('Alice', 'Bob');
+        }
+      },
+      {
+        title: 'Step 10/16: Fill Alice to 6 matches, then test setupMatch(Alice, Christine) → playerHasSixMatches',
+        nextCode: 'Fill Red-Green (12/12) + setupMatch(Alice, Christine)',
+        run: () => {
+          const canonical = getCanonical36Matches();
+          // Next 12 are Red vs Green (indices 12..23)
+          for (let i = 12; i < 24; i++) {
+            const { p1, p2 } = canonical[i];
+            if (!isAlreadyScheduled(p1, p2)) {
+              opSetupMatch(p1, p2, true);
+            }
+          }
+          renderAll();
+          appendLogEntry('Batch: Red vs Green (12 matches)', 'success', true, 'Scheduled all 12 Red vs Green matches. Alice now has 6/6 matches.');
+          // Alice now has 6 matches; Alice vs Christine is not scheduled -> triggers playerHasSixMatches!
+          document.getElementById('selectMatchP1').value = 'Alice';
+          document.getElementById('selectMatchP2').value = 'Christine';
+          opSetupMatch('Alice', 'Christine');
+        }
+      },
+      {
+        title: 'Step 11/16: Fill remaining Blue-Green matches to reach 36/36 total scheduled matches',
+        nextCode: 'Fill Blue-Green (36/36 matches)',
+        run: () => {
+          const canonical = getCanonical36Matches();
+          for (let i = 24; i < 36; i++) {
+            const { p1, p2 } = canonical[i];
+            if (!isAlreadyScheduled(p1, p2)) {
+              opSetupMatch(p1, p2, true);
+            }
+          }
+          renderAll();
+          recordReport('setupMatch (Blue-Green 12/12)', 'success', true,
+            'Completed all 36 matches! Every team pair has 12/12 matches and every player has 6/6 matches.');
+        }
+      },
+      {
+        title: 'Step 12/16: undo() removes the 36th match, then proceed() → failure',
+        nextCode: 'undo() then proceed()',
+        run: () => {
+          opUndo();
+          opProceed();
+        }
+      },
+      {
+        title: 'Step 13/16: Re-add the 36th match (Kate ↦ Ida) → success',
+        nextCode: 'setupMatch(Kate, Ida)',
+        run: () => {
+          document.getElementById('selectMatchP1').value = 'Kate';
+          document.getElementById('selectMatchP2').value = 'Ida';
+          opSetupMatch('Kate', 'Ida');
+        }
+      },
+      {
+        title: 'Step 14/16: proceed() with all 36 matches scheduled → success (phase becomes gamePlay)',
+        nextCode: 'proceed()',
+        run: () => {
+          opProceed();
+        }
+      },
+      {
+        title: 'Step 15/16: Play all 36 games → Red 12 (6,4,2,0), Blue 12 (6,4,2,0), Green 12 (6,4,2,0)',
+        nextCode: 'nextGame() × 36',
+        run: () => {
+          while (state.matches.length > 0) {
+            opNextGame(true);
+          }
+          renderAll(true);
+          recordReport('nextGame() × 36 (All Games Played)', 'success', true,
+            'All 36 games completed! Final scores — Red: Alice 6, Dennis 4, Gabrielle 2, John 0 (12); Blue: Bob 6, Eloise 4, Hugo 2, Kate 0 (12); Green: Christine 6, Frank 4, Ida 2, Louis 0 (12).');
+        }
+      },
+      {
+        title: 'Step 16/16: restart() when gamePlay & queue empty → resets to teamSelection',
+        nextCode: 'restart()',
+        run: () => {
+          opRestart();
+        }
+      }
+    ];
+
+    function startOrResetDemo() {
+      stopPlayAllGames();
+      demoStepIndex = 0;
+      initMachineState();
+      stagedPlayers.clear();
+      clearHistoryLog();
+      renderAll();
+      updateDemoBannerUI();
+      recordReport('Guided Demo Ready', 'READY', true,
+        'Machine reset to initial state. Click "Next Step ▶" in the top bar to execute Step 1 of the formal test sequence.');
+    }
+
+    function stepGuidedDemo() {
+      if (demoStepIndex >= GUIDED_DEMO_STEPS.length) {
+        demoStepIndex = 0;
+      }
+      const stepObj = GUIDED_DEMO_STEPS[demoStepIndex];
+      stepObj.run();
+      demoStepIndex++;
+      updateDemoBannerUI();
+    }
+
+    function updateDemoBannerUI() {
+      const badge = document.getElementById('demoCounterBadge');
+      const preview = document.getElementById('demoStepPreview');
+      const nextCode = document.getElementById('demoNextCallCode');
+      const nextBtn = document.getElementById('btnDemoNext');
+
+      if (demoStepIndex === 0) {
+        badge.textContent = `Step 0/${GUIDED_DEMO_STEPS.length}`;
+        preview.textContent = `Ready to start guided walkthrough. Click "Next Step ▶" to run Step 1.`;
+        nextCode.textContent = GUIDED_DEMO_STEPS[0].nextCode;
+        nextBtn.innerHTML = `<span>Next Step (1/${GUIDED_DEMO_STEPS.length})</span> <span>▶</span>`;
+      } else if (demoStepIndex < GUIDED_DEMO_STEPS.length) {
+        const prevStep = GUIDED_DEMO_STEPS[demoStepIndex - 1];
+        const upcoming = GUIDED_DEMO_STEPS[demoStepIndex];
+        badge.textContent = `Step ${demoStepIndex}/${GUIDED_DEMO_STEPS.length}`;
+        preview.textContent = `Completed: ${prevStep.title}`;
+        nextCode.textContent = upcoming.nextCode;
+        nextBtn.innerHTML = `<span>Next Step (${demoStepIndex + 1}/${GUIDED_DEMO_STEPS.length})</span> <span>▶</span>`;
+      } else {
+        badge.textContent = `Completed 16/16`;
+        preview.textContent = `All 16 guided steps completed! Click "Next Step" to replay from Step 1.`;
+        nextCode.textContent = `Replay from Step 1`;
+        nextBtn.innerHTML = `<span>Replay Demo</span> <span>↺</span>`;
+      }
+    }
+
+    /*************************************************************************
+     * 9. RENDERING ENGINE
+     *************************************************************************/
+    function getTeamBadgeClasses(team) {
+      if (team === 'red') return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+      if (team === 'blue') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+      if (team === 'green') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      return 'bg-slate-800 text-slate-400 border-slate-700';
+    }
+
+    function getTokenCardClasses(team, isSelected) {
+      let base = 'cursor-pointer select-none rounded-xl p-2.5 border transition-all duration-150 flex items-center justify-between gap-2 ';
+      if (team === 'red') {
+        base += 'bg-rose-950/40 border-rose-500/50 hover:bg-rose-900/40 ';
+      } else if (team === 'blue') {
+        base += 'bg-sky-950/40 border-sky-500/50 hover:bg-sky-900/40 ';
+      } else if (team === 'green') {
+        base += 'bg-emerald-950/40 border-emerald-500/50 hover:bg-emerald-900/40 ';
+      } else {
+        base += 'bg-slate-900/90 border-slate-700/80 hover:border-slate-500 ';
+      }
+      if (isSelected) {
+        base += 'token-selected ';
+      }
+      return base;
+    }
+
+    function renderPhaseStepper() {
+      const phases = ['teamSelection', 'matchSetup', 'gamePlay'];
+      phases.forEach(ph => {
+        const el = document.getElementById(`step-${ph}`);
+        const guideEl = document.getElementById(`guide-${ph}`);
+        if (state.phase === ph) {
+          el.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-500/20 transition-all duration-200';
+          guideEl.className = 'p-2.5 rounded-xl border-2 border-amber-500/60 bg-amber-500/10 transition';
+        } else {
+          el.className = 'flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 bg-slate-950/40 border border-slate-800/80 transition-all duration-200';
+          guideEl.className = 'p-2.5 rounded-xl border border-slate-800 bg-slate-900/40 opacity-75 transition';
+        }
+      });
+    }
+
+    function renderPlayerRoster() {
+      const grid = document.getElementById('playerRosterGrid');
+      grid.innerHTML = '';
+
+      const p1Sel = document.getElementById('selectMatchP1')?.value;
+      const p2Sel = document.getElementById('selectMatchP2')?.value;
+
+      PLAYERS.forEach(p => {
+        const team = state.teamOf[p.name];
+        const isStaged = state.phase === 'teamSelection'
+          ? stagedPlayers.has(p.name)
+          : (p.name === p1Sel || p.name === p2Sel);
+
+        const matchCount = getPlayerQueueMatchCount(p.name);
+
+        const card = document.createElement('div');
+        card.className = getTokenCardClasses(team, isStaged);
+        card.draggable = true;
+        card.ondragstart = (e) => handleDragStart(e, p.name);
+        card.onclick = () => handlePlayerTokenClick(p.name);
+
+        const teamDot = team === 'red' ? 'bg-rose-500'
+                      : team === 'blue' ? 'bg-sky-500'
+                      : team === 'green' ? 'bg-emerald-500'
+                      : 'bg-slate-600';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-2xl leading-none">${p.piece}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-xs text-white truncate flex items-center gap-1">
+                <span>${p.name}</span>
+              </div>
+              <div class="text-[11px] font-mono text-amber-400">Rank #${p.ability}</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span class="inline-flex items-center gap-1 text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border ${getTeamBadgeClasses(team)}">
+              <span class="w-1.5 h-1.5 rounded-full ${teamDot}"></span>
+              ${team || 'none'}
+            </span>
+            <span class="text-[10px] font-mono text-slate-400 mt-1">q:${matchCount}/6 · ★${state.playerScore[p.name]}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('stagedCountLabel').textContent = stagedPlayers.size;
+      const previewEl = document.getElementById('stagedMembersPreview');
+      const arr = Array.from(stagedPlayers);
+      previewEl.textContent = arr.length > 0 ? `{ ${arr.join(', ')} }` : '{ } (click tokens)';
+    }
+
+    function renderTeamZones() {
+      const selectedTargetTeam = document.getElementById('selectSetTeam')?.value;
+      TEAMS.forEach(team => {
+        const members = getTeamMembers(team);
+        document.getElementById(`count-${team}`).textContent = `${members.length}/4`;
+        document.getElementById(`score-${team}`).textContent = `${state.teamScore[team]} / 24`;
+
+        const zoneEl = document.getElementById(`zone-${team}`);
+        if (state.phase === 'teamSelection' && selectedTargetTeam === team) {
+          zoneEl.classList.add('ring-2', 'ring-amber-400/70');
+        } else {
+          zoneEl.classList.remove('ring-2', 'ring-amber-400/70');
+        }
+
+        const listEl = document.getElementById(`members-${team}`);
+        if (members.length === 0) {
+          listEl.innerHTML = `<div class="text-slate-500 italic py-4 text-center text-[11px]">Empty team zone<br/>(Click or drop 4 tokens)</div>`;
+        } else {
+          listEl.innerHTML = members.map(name => {
+            const qCount = getPlayerQueueMatchCount(name);
+            return `
+              <div class="flex items-center justify-between bg-slate-950/60 px-2 py-1 rounded border border-slate-800/80">
+                <span class="font-medium text-slate-200">${PIECE_MAP[name]} ${name} <span class="text-amber-400 font-mono text-[10px]">#${ABILITY_MAP[name]}</span></span>
+                <span class="font-mono text-[10px] text-slate-300">${qCount}/6 · <b class="text-amber-300">${state.playerScore[name]}pt</b></span>
+              </div>
+            `;
+          }).join('');
+        }
+      });
+
+      const unassignedCount = 12 - Object.keys(state.teamOf).length;
+      document.getElementById('unassignedCountBadge').textContent = `Unassigned: ${unassignedCount}`;
+
+      // Inter-Team Match Counters
+      const rb = getTeamPairQueueMatchCount('red', 'blue');
+      const rg = getTeamPairQueueMatchCount('red', 'green');
+      const bg = getTeamPairQueueMatchCount('blue', 'green');
+
+      document.getElementById('pair-red-blue-text').textContent = `${rb}/12`;
+      document.getElementById('pair-red-green-text').textContent = `${rg}/12`;
+      document.getElementById('pair-blue-green-text').textContent = `${bg}/12`;
+
+      document.getElementById('pair-red-blue-bar').style.width = `${Math.min(100, (rb / 12) * 100)}%`;
+      document.getElementById('pair-red-green-bar').style.width = `${Math.min(100, (rg / 12) * 100)}%`;
+      document.getElementById('pair-blue-green-bar').style.width = `${Math.min(100, (bg / 12) * 100)}%`;
+
+      document.getElementById('totalScheduledCounter').textContent = `Queue Scheduled: ${state.matches.length} / 36`;
+    }
+
+    function renderMatchQueue() {
+      const container = document.getElementById('matchQueueContainer');
+      document.getElementById('queueLengthBadge').textContent = `size: ${state.matches.length}`;
+
+      if (state.matches.length === 0) {
+        container.innerHTML = `
+          <div class="w-full text-center text-xs font-mono text-slate-500 py-4">
+            matches = [ ] (Queue is empty)
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.matches.map((m, idx) => {
+        const t1 = state.teamOf[m.p1];
+        const t2 = state.teamOf[m.p2];
+        const isFront = idx === 0;
+        const isBack = idx === state.matches.length - 1;
+
+        return `
+          <div class="shrink-0 w-36 rounded-xl p-2.5 border ${
+            isFront
+              ? 'bg-amber-500/10 border-amber-500/60'
+              : isBack
+              ? 'bg-sky-500/10 border-sky-500/50'
+              : 'bg-slate-900 border-slate-800'
+          } flex flex-col justify-between">
+            <div class="flex items-center justify-between text-[10px] font-mono mb-1">
+              <span class="text-slate-400">#${idx + 1}</span>
+              ${isFront ? '<span class="px-1.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">FRONT</span>' : ''}
+              ${!isFront && isBack ? '<span class="px-1.5 rounded bg-sky-500/20 text-sky-300 font-bold">BACK</span>' : ''}
+              ${isFront && isBack ? '<span class="px-1.5 rounded bg-amber-500/20 text-amber-300 font-bold">ONLY</span>' : ''}
+            </div>
+            <div class="text-xs font-mono font-semibold text-slate-200 truncate">
+              <span class="${t1 === 'red' ? 'text-rose-400' : t1 === 'blue' ? 'text-sky-400' : 'text-emerald-400'}">${m.p1}</span>
+              <span class="text-slate-500 text-[10px]">(#${ABILITY_MAP[m.p1]})</span>
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 text-center my-0.5">↦ vs ↦</div>
+            <div class="text-xs font-mono font-semibold text-slate-200 truncate">
+              <span class="${t2 === 'red' ? 'text-rose-400' : t2 === 'blue' ? 'text-sky-400' : 'text-emerald-400'}">${m.p2}</span>
+              <span class="text-slate-500 text-[10px]">(#${ABILITY_MAP[m.p2]})</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChessboardArena(animateClash = false) {
+      const numEl = document.getElementById('arenaMatchNumber');
+      const p1Card = document.getElementById('arenaP1Card');
+      const p2Card = document.getElementById('arenaP2Card');
+      const p1Piece = document.getElementById('arenaP1Piece');
+      const p1Name = document.getElementById('arenaP1Name');
+      const p1Meta = document.getElementById('arenaP1Meta');
+      const p2Piece = document.getElementById('arenaP2Piece');
+      const p2Name = document.getElementById('arenaP2Name');
+      const p2Meta = document.getElementById('arenaP2Meta');
+      const formula = document.getElementById('arenaRuleFormula');
+      const banner = document.getElementById('arenaResultBanner');
+
+      if (!lastArenaMatch) {
+        // Preview front of queue if available
+        if (state.matches.length > 0) {
+          const front = state.matches[0];
+          numEl.textContent = `Next Up: Match #1 of ${state.matches.length}`;
+          p1Piece.textContent = PIECE_MAP[front.p1];
+          p1Name.textContent = front.p1;
+          p1Meta.textContent = `Rank #${ABILITY_MAP[front.p1]} (${state.teamOf[front.p1]})`;
+          p2Piece.textContent = PIECE_MAP[front.p2];
+          p2Name.textContent = front.p2;
+          p2Meta.textContent = `Rank #${ABILITY_MAP[front.p2]} (${state.teamOf[front.p2]})`;
+          p1Card.className = 'flex-1 bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center transition-all';
+          p2Card.className = 'flex-1 bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center transition-all';
+          formula.textContent = `${ABILITY_MAP[front.p1]} vs ${ABILITY_MAP[front.p2]}`;
+          banner.innerHTML = `Front of queue ready: <b>${front.p1}</b> vs <b>${front.p2}</b>.`;
+        } else {
+          numEl.textContent = 'Awaiting gamePlay';
+          p1Piece.textContent = '♔';
+          p1Name.textContent = 'Player 1';
+          p1Meta.textContent = 'Rank: -';
+          p2Piece.textContent = '♚';
+          p2Name.textContent = 'Player 2';
+          p2Meta.textContent = 'Rank: -';
+          p1Card.className = 'flex-1 bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center transition-all';
+          p2Card.className = 'flex-1 bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center transition-all';
+          formula.textContent = 'ability(p1) < ability(p2)';
+          banner.innerHTML = 'No game played yet. Run <code class="text-amber-300">nextGame()</code> during <code class="text-amber-300">gamePlay</code>.';
+        }
+        return;
+      }
+
+      const { p1, p2, ab1, ab2, t1, t2, winner, winningTeam, gameNumber } = lastArenaMatch;
+      numEl.textContent = `Game #${gameNumber} (${state.matches.length} remaining)`;
+
+      p1Piece.textContent = PIECE_MAP[p1];
+      p1Name.textContent = p1;
+      p1Meta.textContent = `Rank #${ab1} (${t1})`;
+
+      p2Piece.textContent = PIECE_MAP[p2];
+      p2Name.textContent = p2;
+      p2Meta.textContent = `Rank #${ab2} (${t2})`;
+
+      const p1Won = winner === p1;
+      p1Card.className = `flex-1 rounded-xl p-3 text-center transition-all ${
+        p1Won
+          ? 'bg-amber-500/20 border-2 border-amber-400 shadow-lg shadow-amber-500/20 scale-105'
+          : 'bg-slate-900/70 border border-slate-800 opacity-65'
+      } ${animateClash ? 'clash-left' : ''}`;
+
+      p2Card.className = `flex-1 rounded-xl p-3 text-center transition-all ${
+        !p1Won
+          ? 'bg-amber-500/20 border-2 border-amber-400 shadow-lg shadow-amber-500/20 scale-105'
+          : 'bg-slate-900/70 border border-slate-800 opacity-65'
+      } ${animateClash ? 'clash-right' : ''}`;
+
+      formula.textContent = p1Won ? `${ab1} < ${ab2} (p1 wins)` : `${ab2} < ${ab1} (p2 wins)`;
+      banner.innerHTML = `<span class="text-amber-400 font-bold">👑 WINNER: ${winner}</span> (Rank #${ABILITY_MAP[winner]}, Team <span class="uppercase font-bold">${winningTeam}</span>) — playerScore +1, teamScore +1`;
+    }
+
+    function renderInvariants() {
+      const list = document.getElementById('invariantsChecklist');
+      const items = evaluateInvariants();
+      list.innerHTML = items.map(inv => `
+        <li class="p-2 rounded-xl border ${
+          inv.ok
+            ? 'bg-emerald-950/20 border-emerald-500/30'
+            : 'bg-rose-950/30 border-rose-500/50'
+        } flex items-start gap-2.5">
+          <span class="text-base leading-none mt-0.5">${inv.ok ? '✅' : '❌'}</span>
+          <div class="min-w-0 flex-1">
+            <div class="font-semibold text-slate-200">${inv.label}</div>
+            <div class="text-[10px] font-mono text-slate-400 truncate">${inv.formula}</div>
+            <div class="text-[10px] font-mono text-amber-300/90 mt-0.5">${inv.detail}</div>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function renderScoreboard() {
+      document.getElementById('sb-team-red').textContent = state.teamScore.red;
+      document.getElementById('sb-team-blue').textContent = state.teamScore.blue;
+      document.getElementById('sb-team-green').textContent = state.teamScore.green;
+
+      const tbody = document.getElementById('scoreboardTableBody');
+      tbody.innerHTML = PLAYERS.map(p => {
+        const team = state.teamOf[p.name];
+        const qCount = getPlayerQueueMatchCount(p.name);
+        const score = state.playerScore[p.name];
+        const badgeColor = team === 'red' ? 'text-rose-400'
+                         : team === 'blue' ? 'text-sky-400'
+                         : team === 'green' ? 'text-emerald-400'
+                         : 'text-slate-500';
+
+        return `
+          <tr class="hover:bg-slate-900/60">
+            <td class="py-1.5 px-2 text-slate-200">${p.piece} ${p.name} <span class="text-amber-400 text-[10px]">#${p.ability}</span></td>
+            <td class="py-1.5 px-2 uppercase font-bold ${badgeColor}">${team || '-'}</td>
+            <td class="py-1.5 px-2 text-center text-slate-400">${qCount}/6</td>
+            <td class="py-1.5 px-2 text-right font-bold text-amber-300">${score}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Update restart guard status indicator
+      const restartReady = state.phase === 'gamePlay' && state.matches.length === 0;
+      const hintEl = document.getElementById('restartGuardHint');
+      const restartBtn = document.getElementById('btnRestartOp');
+      if (restartReady) {
+        hintEl.textContent = 'Guard: TRUE (Enabled)';
+        hintEl.className = 'text-[10px] font-mono text-emerald-400 font-bold';
+        restartBtn.className = 'w-full py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs shadow-lg transition';
+      } else {
+        hintEl.textContent = 'Guard: FALSE';
+        hintEl.className = 'text-[10px] font-mono text-rose-400';
+        restartBtn.className = 'w-full py-2 px-2 rounded-lg bg-rose-900/50 hover:bg-rose-800/70 border border-rose-500/40 text-rose-200 font-mono font-bold text-xs transition';
+      }
+    }
+
+    function renderAll(animateClash = false) {
+      renderPhaseStepper();
+      renderPlayerRoster();
+      renderTeamZones();
+      renderMatchQueue();
+      renderChessboardArena(animateClash);
+      renderInvariants();
+      renderScoreboard();
+    }
+
+    // Initialize UI on page load
+    window.onload = function () {
+      populateMatchSelectDropdowns();
+      renderAll();
+      updateDemoBannerUI();
+    };
+  </script>
+</body>
+</html>

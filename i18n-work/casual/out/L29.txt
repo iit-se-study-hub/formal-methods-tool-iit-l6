@@ -1,0 +1,32 @@
+<<763>>
+Locks වල opendoor(dd1) එකෙන් Doors වල opening(dd1) call කරනවා. dd1 : DOOR කියන එක true ද කියලා බලන එක කාගේ වගකීමක්ද?
+<<764>>
+**call කරන කෙනාගේ**, ඒ කියන්නේ Locks වල. Include කරපු precondition එක «dd0» වෙනුවට «dd1» දාලා copy වෙලා තියෙනවා, ඒ වගේම opendoor එකේම තියෙන PRE «dd1 : DOOR & lock_status(dd1) = unlocked» එකෙන් ඒක guarantee කරනවා.
+<<765>>
+උදාහරණයක්: බැංකු සේප්පු (machine 4ක්)
+<<766>>
+සේප්පු තියෙන බැංකු vault එකක්: දොර unlock වෙන්න කලින් lock එකේ යතුර තියෙන්න ඕනේ, ඒ වගේම unlock කරපු දොරක් විතරයි අරින්න පුළුවන්.
+<<767>>
+Doors වලින් open/closed කියන එක record කරනවා, Keys වලින් මොන යතුරුද ඇතුළේ තියෙන්නේ කියලා record කරනවා, Locks («INCLUDES Doors») වලින් locked/unlocked කියන එක record කරනවා, ඒ වගේම Safes («INCLUDES Locks, Keys») වලින් key-to-door bijection එක වෙන unlocks එකතු කරනවා. Invariant ටික chain එකක් වගේ යන්නේ: open ⊆ unlocked ⊆ යතුර ඇතුළේ තියෙන දොරවල්.
+<<768>>
+Safes ඇතුළේ Keys (keys_in, හංගපු operation ටික තමයි insertkey සහ removekey) සහ Locks (lock_status, opendoor සහ lockdoor promote කරලා, unlockdoor හංගලා) තියෙනවා. Locks ඇතුළේ Doors (door_position, opening හංගලා, closedoor දෙපාරක් promote කරලා) තියෙනවා. Safes වලටම තියෙන operation ටික තමයි insert, extract, unlock සහ quicklock. Safes වල interface එකේ operation 7ක් තියෙනවා.
+<<769>>
+Safes වලින් Locks සහ Keys include කරනවා; Locks වලින් Doors include කරනවා. කොළ පාට operation ටික Safes වලට පිටින් call කරන්න පුළුවන්.
+<<770>>
+Machine හතරක් තියෙනවා: **Doors** (open/closed), **Keys** (දොරකට මොන යතුරුද දාලා තියෙන්නේ කියන එක), **Locks** (locked/unlocked, «INCLUDES Doors»), **Safes** («INCLUDES Locks, Keys», «PROMOTES opendoor, lockdoor, closedoor», ඒ එක්කම මොන යතුරෙන්ද මොන දොර අරින්නේ කියන එක).
+<<771>>
+**Doors**: «SETS DOOR; POSITION = {open, closed}», «door_position : DOOR --> POSITION», මුලින්ම තියෙන්නේ «DOOR * {closed}». Operation තමයි «opening(dd0)» සහ «closedoor(dd0)». **Keys**: «SETS KEY», «keys_in <: KEY», මුලින්ම තියෙන්නේ «{}». Operation තමයි «insertkey(kk0)» («\/» පාවිච්චි කරලා add කරනවා) සහ «removekey(kk0)» («-» පාවිච්චි කරලා remove කරනවා).
+<<772>>
+වම් පැත්තේ තියෙන්නේ valid state එකක්: d1 open වෙලා සහ unlock වෙලා, d2 closed සහ unlock වෙලා, d3 closed සහ lock වෙලා. Open වෙලා තියෙන දොරවල් {d1} කියන්නේ unlock වෙලා තියෙන දොරවල් {d1, d2} වල subset එකක්. දකුණු පැත්තේ තියෙන එකට ඉඩ දෙන්නේ නෑ: d3 open වෙලා හැබැයි lock වෙලා, ඒ නිසා open වෙලා තියෙන දොරවල් {d1, d3} කියන්නේ {d1, d2} වල subset එකක් නෙවෙයි.
+<<773>>
+door_position~[{open}] <: lock_status~[{unlocked}]: open වෙලා තියෙන හැම දොරක්ම unlock වෙලා තියෙන්නේ.
+<<774>>
+**Locks**: «STATUS = {locked, unlocked}», «lock_status : DOOR --> STATUS», පටන් ගද්දි ඔක්කොම lock වෙලා තියෙන්නේ. ඒකේ invariant එක වෙන «door_position~[{open}] <: lock_status~[{unlocked}]» එකෙන් කියන්නේ open වෙලා තියෙන දොරවල් තියෙන්නේ unlock වෙලා තියෙන දොරවල් අතරේ කියලයි: **unlock කරපු දොරක් විතරයි open වෙලා තියෙන්න පුළුවන්**. ඒකෙන් Doors include කරන නිසා Doors වල «DOOR» සහ «door_position» පාවිච්චි කරනවා.
+<<775>>
+Locks වල operation ටික: «opendoor(dd1)» වලට «lock_status(dd1) = unlocked» ඕන වෙනවා, ඊට පස්සේ «opening(dd1)» call කරනවා; «unlockdoor(dd1)» එකෙන් unlocked කියලා set කරනවා; «lockdoor(dd1)» වලට «door_position(dd1) = closed» ඕන වෙනවා, ඊට පස්සේ locked කියලා set කරනවා. «closedoor» කියන එක Doors වලින් promote කරලා තියෙන්නේ.
+<<776>>
+unlocks එකෙන් k1 ව d1 ට, k2 ව d2 ට සහ k3 ව d3 ට map කරනවා, ඒක bijection එකක්. keys_in = {k1, k2} එක්ක ගත්තම, unlocks[keys_in] = {d1, d2} වෙනවා. Unlock වෙලා තියෙන දොරවල් {d1}, ඒ වගේම {d1} කියන්නේ {d1, d2} වල subset එකක්. unlock(d3) කරන්න හැදුවොත් fail වෙනවා, මොකද ඒකේ precondition එකට unlocks~(d3) = k3 කියන එක keys_in ඇතුළේ තියෙන්න ඕනේ.
+<<777>>
+දොරක් unlock කරලා තියාගන්න පුළුවන් ඒකටම අදාළ යතුර ඇතුළේ තියෙනකම් විතරයි: lock_status~[{unlocked}] <: unlocks[keys_in].
+<<778>>
+**Safes**: «CONSTANTS unlocks», «PROPERTIES unlocks : KEY >->> DOOR» ([[bijection]] එකක්: එක දොරකට එක යතුර ගානේ). Invariant එක «lock_status~[{unlocked}] <: unlocks[keys_in]»: unlock වෙලා තියෙන හැම දොරකටම **ඒකේ යතුර දාලා තියෙන්නේ**.

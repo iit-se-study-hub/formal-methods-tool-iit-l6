@@ -1,0 +1,162 @@
+<<423>>
+If each car has one registered owner: a function. Partial if some cars have no owner, total if all do. **Not injective** (one person can own two cars). Not surjective (not everyone owns a car).
+<<424>>
+child : PERSON <-> PERSON (parent |-> child). Function?
+<<425>>
+**No.** One parent can have several children (one-to-many). Its inverse «child~» (child |-> parent) isn't a function either, since each child has two parents.
+<<426>>
+mother : PERSON <-> PERSON (person |-> their mother). Function? Which kind?
+<<427>>
+A **total** function in the real world (everyone has one mother). **Not injective** (siblings share a mother) and **not surjective** (not everyone is a mother). In a finite family model it is **partial**, because some mothers aren't recorded.
+<<428>>
+birthday : PERSON <-> DATE. Function? Which kind?
+<<429>>
+**Total** (everyone has exactly one birthday), **not injective** (people share birthdays), and surjective only if every date is somebody's birthday.
+<<430>>
+f;g is total, injective and surjective even though g isn't injective and f isn't surjective. What happens if you remove (d,7) from g?
+<<431>>
+f;g is **still total** even though g is no longer total, because f never reaches d.
+<<432>>
+Why is f <+ g different from g <+ f?
+<<433>>
+Where dom(f) and dom(g) overlap, the **right-hand** function wins. Swapping them swaps whose values survive.
+<<434>>
+A = {a,b,c}, R = all 9 pairs. Equivalence relation?
+<<435>>
+**Yes.** Every pair is there, so it is reflexive, symmetric and transitive (one big group).
+<<436>>
+A = {1,2,3}, R = {(1,1),(2,2),(1,2),(2,1),(1,3),(3,1)}. Equivalence?
+<<437>>
+**No.** Not reflexive, because (3,3) is missing. Not transitive either: (2,1) and (1,3) are there but (2,3) isn't.
+<<438>>
+A = {1,2,3}, R = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)}. Equivalence?
+<<439>>
+**No.** It is reflexive and symmetric, but **not transitive**: (2,1) and (1,3) are there, but (2,3) is not.
+<<440>>
+Give the truth value of P => Q for all four combinations.
+<<441>>
+Run DPLL on (A or not B or C) & (not A or D) & B & (C or not D).
+<<442>>
+B is a unit clause, so B = T. C is pure, so C = T. D is pure, so D = T. Nothing is left, so the formula is **satisfiable** (A can be anything).
+<<443>>
+!(x,y).(x:NAT1 & y:NAT1 & (x mod y)=0 => x>=y). Meaning? True?
+<<444>>
+"If y divides x (both ≥ 1) then x ≥ y." **True**: a divisor of a positive number is never bigger than it.
+<<445>>
+#(x,y).(x:NAT1 & y:NAT1 & (x+1) mod y = 0 & (y+1) mod x = 0). True?
+<<446>>
+**True.** For example x = 1, y = 1: 2 mod 1 = 0 both ways. (x = 2, y = 3 also works: 3 mod 3 = 0 and 4 mod 2 = 0.)
+<<447>>
+Write in B: "ff : AA +-> BB is surjective".
+<<448>>
+«!(yy).(yy:BB => #(xx).(xx:AA & (xx,yy):ff))».
+<<449>>
+Minefield: define adjacent(pp,qq). The x and y coordinates both differ by at most 1.
+<<450>>
+«adjacent(pp,qq) == (prj1(pp) - prj1(qq) <= 1 & prj1(qq) - prj1(pp) <= 1 & prj2(pp) - prj2(qq) <= 1 & prj2(qq) - prj2(pp) <= 1)». You might also add «pp /= qq».
+<<451>>
+Graph: define symmetric(RR), adding the reverse of every pair.
+<<452>>
+«symmetric(RR) == (RR \/ RR~)».
+<<453>>
+colSequence = [red,green,green,blue,red]. Give colSequence(4), first and last.
+<<454>>
+«blue», «red», «red».
+<<455>>
+Insert 3 at position 3 of s = [1,2,4,5].
+<<456>>
+Why can't you join two sequences with \/ ?
+<<457>>
+Sequences are sets of position|->value pairs. The union would map position 1 to two values, so it isn't a function and isn't a sequence.
+<<458>>
+Write pop for a stack stored in a sequence, with the back as the top.
+<<459>>
+«res <-- pop = PRE stack /= [] THEN stack := front(stack) || res := last(stack) END».
+<<460>>
+Using maths and logic to describe software exactly, so you can check it is correct before or instead of only testing it.
+<<461>>
+An exact, maths-based description of what a system must do (not how). More abstract than code, more precise than UML.
+<<462>>
+A description of what the system should do. In B it is written as abstract machines.
+<<463>>
+The formal method used on this module. Specs are built from abstract machines written in AMN.
+<<464>>
+Abstract Machine Notation: the B-Method's language of maths symbols, pseudo-code and machine clauses.
+<<465>>
+The editor and type checker for B machines. Ctrl+T forces a type check.
+<<466>>
+The B simulator ("animator"). It lets you run operations step by step and only offers operations whose precondition holds.
+<<467>>
+Run a B machine in ProB: initialise it, then click operations to see the state change.
+<<468>>
+Checking that every value is used with the right type, e.g. you don't add a colour to a number. Atelier B does it on save.
+<<469>>
+Can be read in more than one way. Natural-language requirements often are.
+<<470>>
+Leaving out implementation details and keeping only what matters.
+<<471>>
+Bundles data together with the operations that use it, hiding the inside from everyone else. Like a class.
+<<472>>
+A B "module" with a name, a hidden state (variables) and operations. Similar to a class.
+<<473>>
+Safety Integrity Level (SIL1–SIL4), a safety rating for railways, cars and similar. SIL4 is about 100,000 years mean time to failure.
+<<474>>
+Evaluation Assurance Level (EAL1–EAL7), a security rating, e.g. for banking systems.
+<<475>>
+An unordered bag of values with no duplicates. In B all elements must have the same type.
+<<476>>
+The things inside a set. Also called members.
+<<477>>
+The set with nothing in it.
+<<478>>
+Whether x is in A (or not).
+<<479>>
+Everything in A or B (or both).
+<<480>>
+Only what is in both A and B.
+<<481>>
+What is in A but not in B.
+<<482>>
+How many elements a set has.
+<<483>>
+Everything in A is also in B. A can equal B.
+<<484>>
+A subset that is smaller than B (not equal).
+<<485>>
+The set of all subsets of A. If A has n elements it has 2ⁿ.
+<<486>>
+The set of all pairs (a,b) with a from A and b from B.
+<<487>>
+A set described by a rule: all x in A for which P is true.
+<<488>>
+All whole numbers from m to n, both ends included.
+<<489>>
+Natural numbers starting at 0: 0, 1, 2, …
+<<490>>
+Natural numbers starting at 1: 1, 2, 3, …
+<<491>>
+All whole numbers, negatives included.
+<<492>>
+A set whose elements are listed by name when declared. Like an enum.
+<<493>>
+A programming type with a fixed list of named values, e.g. enum Day {MON, TUE…}.
+<<494>>
+A set given only a name; its elements are decided later.
+<<495>>
+Sets built from other sets in CONSTANTS/PROPERTIES using ∪, ∩, ×, POW and so on.
+<<496>>
+A named value that never changes. Its rules go in PROPERTIES.
+<<497>>
+The clause that states facts about the constants, joined by &.
+<<498>>
+Part of the machine's state that operations can change.
+<<499>>
+A snapshot of all the variables' values at one moment.
+<<500>>
+Rules the variables must satisfy in every valid state. It also gives each variable its type.
+<<501>>
+A state where the invariant is true.
+<<502>>
+The state the machine starts in. It must be valid.
+<<503>>
+Gives starting values to every variable, joined with ||.

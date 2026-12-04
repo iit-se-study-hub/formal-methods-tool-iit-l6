@@ -1,0 +1,36 @@
+<<727>>
+Why bother? **Modularity** gives separation of concerns, separate proof obligations, easier understanding and reuse. **Abstraction** gives information hiding and keeps specification apart from implementation.
+<<728>>
+A table with rows INCLUDES, INCLUDES + PROMOTES, EXTENDS, USES and SEES. All five can read M1's variables. Only the first three can change M1's state, through M1's own operations. M1's operations on M2's interface: none, the listed ones, all of them, none, none. M1's variables in M2's invariant: yes for all except SEES. How many machines may do this to M1: one for the first three, many for USES and SEES.
+<<729>>
+INCLUDES has the most access and control; SEES has the least.
+<<730>>
+Two families. **Control** (M2 may change M1's state, but only through M1's operations): [[INCLUDES|includes]], [[PROMOTES|promotes]], [[EXTENDS|extends]]. **Read only** (M2 may look and call enquiry operations, never change M1): [[USES|uses]], [[SEES|sees]].
+<<731>>
+Which structuring clauses let M2 change M1's state?
+<<732>>
+«INCLUDES» (with or without «PROMOTES») and «EXTENDS». «SEES» and «USES» are read only.
+<<733>>
+INCLUDES, PROMOTES and EXTENDS
+<<734>>
+M1 sits inside M2. The clause decides which of M1's buttons are wired to M2's outside.
+<<735>>
+M2 INCLUDES M1: M2 gets M1's data and can call M1's operations, but none of them appear on M2's interface. PROMOTES lists the ones that should. EXTENDS promotes them all. A machine can be included or extended by at most one machine.
+<<736>>
+Three panels, each with M1 inside M2 and M1 operations M1_Op1 to M1_Op4. INCLUDES: none of them reach M2's edge, so M2's interface is just M2_op. INCLUDES with PROMOTES M1_Op1, M1_Op2: those two are wired out. EXTENDS: all four are wired out.
+<<737>>
+M2 can call every M1 operation inside its own; the clause only decides which ones outsiders can call.
+<<738>>
+M1 is a part built into M2. With «INCLUDES», M1's operations are buttons **inside the case**: M2 can press them, users can't. «PROMOTES» wires chosen buttons to the outside. «EXTENDS» wires **all** of them out.
+<<739>>
+«M2 INCLUDES M1»: M1 is written **independently** and can't mention anything in M2. M2's invariant and operations can **read** M1's state and **call** M1's operations. M1's sets, constants and variables become the **included** ones of M2; M2's own are its **native** ones.
+<<740>>
+Code editor for Locks, which includes Doors. The line door_position(dd1) := open is crossed out as not allowed. The line opening(dd1) is marked allowed: it calls Doors' own operation, so Doors checks its own precondition.
+<<741>>
+M2 may read M1's variables but changes them only by calling M1's operations.
+<<742>>
+M2 **can't assign** to M1's variables. «M1_var := M2_var + 10» inside an M2 operation is **illegal**. In the Safes example, Locks can't write «door_position(dd1) := open»; it calls Doors' operation «opening(dd1)».
+<<743>>
+«PROMOTES op1, op2» (after «INCLUDES») adds just those included operations to M2's interface. Because they are now **M2's** operations, they must be shown to **preserve M2's invariant** too.
+<<744>>
+«EXTENDS» is a special case of «INCLUDES» where **every** operation of M1 is promoted. M1's invariant becomes part of M2's, M2 can read M1's variables directly, and still updates them only through M1's operations.

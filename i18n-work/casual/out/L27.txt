@@ -1,0 +1,36 @@
+<<727>>
+ඇයි මේවට මහන්සි වෙන්නේ? **Modularity** නිසා වගකීම් වෙන් කරලා තියාගන්න (separation of concerns), proof obligations වෙන වෙනම කරගන්න, ලේසියෙන් තේරුම් ගන්න සහ ආපහු පාවිච්චි කරන්න (reuse) පුළුවන් වෙනවා. **Abstraction** නිසා ඇතුළේ තොරතුරු හංගලා තියාගන්න (information hiding) සහ specification එක implementation එකෙන් වෙන් කරලා තියාගන්න පුළුවන් වෙනවා.
+<<728>>
+INCLUDES, INCLUDES + PROMOTES, EXTENDS, USES සහ SEES කියලා rows තියෙන table එකක්. මේ පහටම M1 ගේ variables කියවන්න පුළුවන්. හැබැයි M1 ගේ state එක වෙනස් කරන්න පුළුවන් මුල් තුනට විතරයි, ඒකත් M1 ගේම operations හරහා විතරයි. M2 ගේ interface එකේ පේන M1 ගේ operations: මුකුත් නෑ, list කරපු ඒවා විතරයි, ඒ ඔක්කොම, මුකුත් නෑ, මුකුත් නෑ. M2 ගේ invariant එකේ M1 ගේ variables පාවිච්චි කරන්න පුළුවන්ද: SEES ඇරෙන්න අනිත් ඔක්කොටම පුළුවන්. M1 ට මේ විදිහට සම්බන්ධ වෙන්න පුළුවන් machines කීයකටද: මුල් තුනට නම් එකකට විතරයි, USES සහ SEES වලට නම් ගොඩකට පුළුවන්.
+<<729>>
+INCLUDES වලට තමයි වැඩිම access සහ control එක තියෙන්නේ; SEES වලට තමයි අඩුම.
+<<730>>
+පවුල් දෙකක් තියෙනවා. **Control** (M2 ට M1 ගේ state එක වෙනස් කරන්න පුළුවන්, හැබැයි M1 ගේ operations හරහා විතරයි): [[INCLUDES|includes]], [[PROMOTES|promotes]], [[EXTENDS|extends]]. **Read only** (M2 ට බලන්න සහ enquiry operations call කරන්න විතරයි පුළුවන්, කවදාවත් M1 ව වෙනස් කරන්න බෑ): [[USES|uses]], [[SEES|sees]].
+<<731>>
+M2 ට M1 ගේ state එක වෙනස් කරන්න දෙන්නේ මොන structuring clauses වලින්ද?
+<<732>>
+«INCLUDES» («PROMOTES» එක්ක හෝ නැතුව) සහ «EXTENDS». «SEES» සහ «USES» නම් read only.
+<<733>>
+INCLUDES, PROMOTES සහ EXTENDS
+<<734>>
+M1 තියෙන්නේ M2 ඇතුළේ. M1 ගේ මොන buttons ද M2 ගේ එළියට wire කරලා තියෙන්නේ කියලා තීරණය කරන්නේ මේ clause එකෙන්.
+<<735>>
+M2 INCLUDES M1: M2 ට M1 ගේ data හම්බෙනවා වගේම M1 ගේ operations call කරන්නත් පුළුවන්, හැබැයි ඒ එකක්වත් M2 ගේ interface එකේ පේන්නේ නෑ. එළියට පේන්න ඕන ඒවා list කරන්නේ PROMOTES වලින්. EXTENDS වලින් ඒ ඔක්කොම promote කරනවා. එක machine එකක් include හෝ extend කරන්න පුළුවන් උපරිම එක machine එකකට විතරයි.
+<<736>>
+Panels තුනක් තියෙනවා, හැම එකකම M2 ඇතුළේ M1 ඉන්නවා, M1 ගේ operations විදිහට M1_Op1 ඉඳන් M1_Op4 වෙනකන් තියෙනවා. INCLUDES: ඒ එකක්වත් M2 ගේ අයිනට එන්නේ නෑ, ඒ නිසා M2 ගේ interface එකේ තියෙන්නේ M2_op විතරයි. INCLUDES එක්ක PROMOTES M1_Op1, M1_Op2: ඒ දෙක විතරක් එළියට wire කරලා තියෙනවා. EXTENDS: හතරම එළියට wire කරලා තියෙනවා.
+<<737>>
+M2 ට එයාගේ ඇතුළේ තියෙන M1 ගේ හැම operation එකක්ම call කරන්න පුළුවන්; එළියේ ඉන්න අයට call කරන්න පුළුවන් මොනවද කියලා විතරයි clause එකෙන් තීරණය වෙන්නේ.
+<<738>>
+M1 කියන්නේ M2 ඇතුළටම හදපු කොටසක්. «INCLUDES» එක්ක, M1 ගේ operations හරියට **case එක ඇතුළේ තියෙන** buttons වගේ: M2 ට ඒවා ඔබන්න පුළුවන්, users ලට බෑ. «PROMOTES» වලින් තෝරගත්ත buttons ටිකක් එළියට wire කරනවා. «EXTENDS» වලින් ඒ **ඔක්කොම** එළියට wire කරනවා.
+<<739>>
+«M2 INCLUDES M1»: M1 ව ලියලා තියෙන්නේ **ස්වාධීනව (independently)**, ඒ නිසා එයාට M2 ගේ කිසිම දෙයක් ගැන සඳහන් කරන්න බෑ. M2 ගේ invariant එකටයි operations වලටයි M1 ගේ state එක **කියවන්න (read)** සහ M1 ගේ operations **call** කරන්න පුළුවන්. M1 ගේ sets, constants සහ variables ටික M2 ගේ **included** ඒවා බවට පත් වෙනවා; M2 ගේම ඒවා එයාගේ **native** ඒවා වෙනවා.
+<<740>>
+Doors ව include කරගත්ත Locks වල code editor එක. door_position(dd1) := open කියන line එක allow නෑ කියලා කපලා දාලා තියෙනවා. opening(dd1) කියන line එක allow කියලා mark කරලා තියෙනවා: ඒකෙන් call කරන්නේ Doors ගේම operation එකක්, ඒ නිසා Doors එයාගේ precondition එක check කරගන්නවා.
+<<741>>
+M2 ට M1 ගේ variables කියවන්න පුළුවන්, හැබැයි ඒවා වෙනස් කරන්න පුළුවන් M1 ගේ operations call කරලා විතරයි.
+<<742>>
+M2 ට M1 ගේ variables වලට කෙළින්ම **assign කරන්න බෑ**. M2 operation එකක් ඇතුළේ «M1_var := M2_var + 10» කියලා ලියන එක **නීති විරෝධීයි (illegal)**. Safes උදාහරණයේදී, Locks වලට «door_position(dd1) := open» කියලා ලියන්න බෑ; ඒ වෙනුවට එයා call කරන්නේ Doors ගේ operation එකක් වෙන «opening(dd1)».
+<<743>>
+(«INCLUDES» වලට පස්සේ දාන) «PROMOTES op1, op2» වලින් M2 ගේ interface එකට එකතු වෙන්නේ අර include කරපු operations ටික විතරයි. දැන් ඒවා **M2 ගේ** operations වෙන නිසා, ඒවයින් **M2 ගේ invariant එකත් ආරක්ෂා වෙනවා (preserve)** කියලා පෙන්නන්න ඕනේ.
+<<744>>
+«EXTENDS» කියන්නේ M1 ගේ **හැම** operation එකක්ම promote කරන «INCLUDES» වල special case එකක්. M1 ගේ invariant එක M2 ගේ invariant එකේ කොටසක් වෙනවා, M2 ට M1 ගේ variables කෙළින්ම කියවන්න පුළුවන්, හැබැයි තාමත් ඒවා update කරන්න පුළුවන් M1 ගේ operations හරහා විතරයි.

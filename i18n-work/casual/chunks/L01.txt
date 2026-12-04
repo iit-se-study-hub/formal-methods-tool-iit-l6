@@ -1,0 +1,40 @@
+<<1>>
+Why formal methods?
+<<2>>
+Check the plan before you build: formal methods find mistakes in the specification, before any code exists.
+<<3>>
+Bugs usually start in vague requirements. Formal methods describe a system exactly, in maths, so mistakes are found before coding instead of after.
+<<4>>
+Imagine building a bridge from a drawing that says "make it strong enough". Everyone reads that differently. Software has the same problem: most bugs come from **vague or missing requirements**, not from typing mistakes.
+<<5>>
+Bad software can be a nuisance (a laptop crash), cost money (unauthorised transfers), destroy property (the **Ariane 5** rocket, 1996) or kill people (the **Therac-25** radiotherapy machine).
+<<6>>
+Six stages from Requirements to Maintenance: bug markers under the first three, magnifying glasses under the last three, and cost-to-fix bars rising steeply to the right.
+<<7>>
+Errors creep in early but are found late, and the later they're found the more they cost to fix.
+<<8>>
+Errors are usually **introduced early** (requirements, specification, design) but only **found late** (implementation, testing, maintenance). Late fixes are the expensive ones.
+<<9>>
+Three panels: one speech bubble branching to three different shapes (Natural language), a class diagram with a question mark (UML), and a torch lighting two bugs on a dark grid while others stay hidden (Testing).
+<<10>>
+Natural language is ambiguous, UML isn't formal, and testing only finds the bugs it happens to hit.
+<<11>>
+Earlier attempts each fall short. **Natural language** is [[ambiguous]]. **UML** is "non-formal structured" diagrams, so it still relies on testing. **Testing** can show bugs exist but cannot prove they are absent: a later formal analysis of Windows XP found 10,000s of null-pointer errors.
+<<12>>
+For the highest safety and security levels (**SIL4** for railways and cars, **EAL7** for banking security), formal methods are essential or legally required. SIL4 means a mean time to failure of about 100,000 years.
+<<13>>
+A [[formal specification]] is **more abstract than code** (it says *what* an operation does, not *how*), more precise than UML, and uses maths: sets for data, logic for the rules the data must always obey.
+<<14>>
+This module uses the **B-Method** with two tools: [[Atelier B]] (editor and type checker) and [[ProB]] (simulator, or "animator"). Both use an ASCII version of the maths, e.g. «A \/ B» for A ∪ B.
+<<15>>
+Why isn't thorough testing enough for a train signalling system?
+<<16>>
+Testing can only show that bugs **exist**; it can never show they are **absent**. Safety-critical standards (SIL4) need that stronger guarantee, which formal methods give.
+<<17>>
+Abstract machines: the shape of a B spec
+<<18>>
+An abstract machine is like a vending machine: it has a name, a hidden state inside, and buttons (operations) that read or change that state.
+<<19>>
+A B specification is a set of abstract machines. Each has a name, a state (VARIABLES), rules the state must always obey (INVARIANT), a starting state (INITIALISATION) and OPERATIONS.
+<<20>>
+Think of a vending machine. You can't see the wiring, but it has a **state** (which snacks are left, how much money it holds) and **buttons** that read or change that state. An [[abstract machine]] is the same idea written in maths.

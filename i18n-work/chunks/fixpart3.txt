@@ -1,0 +1,12 @@
+<<1001>>
+Building a set is like a sorting line: list the items yourself, take a consecutive range, or let a rule-checking gate decide what goes in.
+<<1002>>
+An enumerated set is an open filing cabinet: every item is listed. A deferred set is a sealed cabinet: it has a name, but its contents come later.
+<<1003>>
+A cockpit before take-off: the gauges are the variables, the red zones are the invariant's limits, and every needle at zero is the initialisation.
+<<1004>>
+An operation is a guarded switch: the safety cover is the precondition, pressing it runs the body, and the display shows the output.
+<<1005>>
+Functions as parcel routes: two hops chain into one direct route (composition), and re-routing one parcel leaves the rest unchanged (override).
+<<1006>>
+Sequences as a train: uncouple after a carriage («/|\» and «\|/»), slot a new carriage into the gap, and couple the parts back together («^»).

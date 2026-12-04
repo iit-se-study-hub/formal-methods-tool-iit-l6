@@ -1,0 +1,48 @@
+<<100>>
+Variables, invariant, initialisation
+<<101>>
+Take-off වෙන්න කලින් cockpit එකක් වගේ හිතන්නකෝ: ඒකේ තියෙන gauges ටික තමයි variables, රතු පාටින් තියෙන red zones ටික තමයි invariant එකේ limits, එතකොට හැම කටුවක්ම බිංදුවේ තියෙන එක තමයි initialisation එක.
+<<102>>
+VARIABLES කියන්නේ state එකට, INVARIANT එකෙන් කියන්නේ මොන states ද valid වෙන්නේ කියලා, INITIALISATION එකෙන් තමයි පටන් ගන්න state එක දෙන්නේ. Separators ටික: declarations අතරට ; දානවා, lists වලට commas දානවා, predicates වලට & දානවා, initialisation එකට || දානවා.
+<<103>>
+Clauses තුනකින් තමයි state එක විස්තර කරන්නේ. **VARIABLES** වලින් දැනට තියෙන state එක දෙනවා, **INVARIANT** එකෙන් valid states මොනවද කියලා define කරනවා, ඒ වගේම **INITIALISATION** එකෙන් පටන් ගන්න state එක define කරනවා.
+<<104>>
+ColourText උදාහරණය: «VARIABLES foreground, background», «INVARIANT foreground : Colours & background : Colours», «INITIALISATION foreground := black || background := white».
+<<105>>
+Slide check: මේ slide එකේ PROPERTIES ඉවර වෙන්නේ වැරදිලා වැටුණු «&» එකකින්, ඒ වගේම SETS clause එකට match වෙන්න නම් «black/white» කියන එක «Black/White» වෙන්න ඕනේ.
+<<106>>
+Machine එකක clauses ටිකයි, එක එක separator එක highlight කරලයි පෙන්නන code editor එකක්: semicolons කහ පාටින්, commas කොළ පාටින්, ampersands රෝස පාටින්, double bars cyan පාටින්.
+<<107>>
+Declarations අතරට ; දානවා, lists ඇතුළේ , දානවා, conditions අතරට & දානවා, initial assignments අතරට || දානවා.
+<<108>>
+**කොතනටද මොන separator එකද දාන්නේ** (නිතරම syntax-error එන තැනක් මේක):
+- «SETS» සහ «OPERATIONS»: සම්පූර්ණ declarations වෙන් කරන්නේ «;» වලින්
+- «CONSTANTS» සහ «VARIABLES»: සාමාන්‍ය lists වෙන් කරන්නේ «,» වලින්
+- «PROPERTIES» සහ «INVARIANT»: statements එකට සම්බන්ධ කරන්නේ «&» වලින්
+- «INITIALISATION»: assignments එකට සම්බන්ධ කරන්නේ «||» වලින් ([[parallel composition]])
+<<109>>
+හැම variable එකකටම INVARIANT එක ඇතුළේ **type** එකක් තියෙන්න ඕනේ (උදාහරණයක් විදිහට «x : NAT», «S <: PEOPLE», «r : A <-> B»). එහෙම එකක් නැති වුණොත්, Atelier B එකේ type checker එක complain කරනවා.
+<<110>>
+INVARIANT එකක තියෙන predicates එකට සම්බන්ධ කරන්නේ මොන separator එකෙන්ද?
+<<111>>
+«&» (logical and) වලින්. හැම පේළියක්ම එකපාර true වෙන්න ඕනේ.
+<<112>>
+Valid states සහ invariant එක
+<<113>>
+ප්ලේන් එකක invariant එකක්: altitude > 0 නම්, හැම දොරක්ම වහලා තියෙන්න ඕනේ. ඒ නීතිය කඩන ඕනෑම state එකක් invalid.
+<<114>>
+Invariant එකෙන් කරන්නේ වෙන්න පුළුවන් හැම state එකක්ම valid සහ invalid කියලා දෙකට බෙදන එකයි. Initial states අනිවාර්යයෙන්ම valid වෙන්න ඕනේ, ඒ වගේම හැම operation එකකින්ම valid state එකක් තවත් valid state එකකටම ගෙනියන්න ඕනේ.
+<<115>>
+System එකක [[state]] එකක් කියන්නේ ඒකේ තියෙන හැම variable එකකම snapshot එකක් වගේ දෙයක්. ප්ලේන් එකකට ගත්තොත්: altitude එක, cabin pressure එක, ඇරලා තියෙන්නේ මොන දොරවල්ද කියන එක. [[invariant]] එක කියන්නේ හැමතිස්සෙම වලංගු වෙලා තියෙන්න ඕන නීතියට, උදාහරණයක් විදිහට "altitude > 0 නම් හැම දොරක්ම වහලා තියෙන්න ඕනේ" වගේ.
+<<116>>
+Target diagram එක: පිටතින්ම තියෙන රතු පාට වළල්ල invalid states, ඇතුළේ තියෙන කොළ පාට valid states, නිල් පාට initial state එක, valid states අතර තියෙන කොළ පාට ඊතල සහ invalid state එකකට එළියට යන කඩඉරි රතු ඊතලයක්.
+<<117>>
+හොඳ operations ඔයාව කොළ පාට ඇතුළෙම තියාගන්නවා; error operation එකක් රතු පාටට පනිනවා.
+<<118>>
+Slide එකේ තියෙන සම්පූර්ණ චිත්‍රය: පිටතින්ම තියෙන වළල්ල **invalid states** (රතු පාට, invariant එක කඩනවා), ඒක ඇතුළේ **valid states** (කොළ පාට), ඒවත් ඇතුළේ **initial states** (නිල් පාට). හොඳ operations පනින්නේ green → green; error operation එකක් පනින්නේ green → red.
+<<119>>
+සම්පූර්ණ අරමුණ මේකයි: **(1)** ඔයා පටන් ගන්නේ valid state එකකින් නම් සහ **(2)** හැම operation එකකින්ම ඒ validity එක ආරක්ෂා වෙනවා නම්, එතකොට system එක **හැමතිස්සෙම** valid. මේ module එකේ තියෙන්නේ එක initial state එකක් විතරයි.
+<<120>>
+Comic එක: තුන්වෙනි block එකක් ඇතුළට ගන්න බටයක් (allowed), හතරවෙනි එකක් ගන්න බැහැ කියලා ප්‍රතික්ෂේප කරන පිරුණු බටයක් (blocked), එළියට ගන්න කිසිම දෙයක් නැති හිස් බටයක් (blocked).
+<<121>>
+Max size එක 3ක් වෙද්දී, push කරන්න නම් ඉඩ තියෙන්න ඕනේ, ඒ වගේම pop කරන්න නම් අඩුම තරමේ එක item එකක්වත් තියෙන්න ඕනේ.

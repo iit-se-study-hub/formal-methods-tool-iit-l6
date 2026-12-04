@@ -1,0 +1,100 @@
+<<260>>
+Slide example: f = {1→a, 2→e, 3→b, 4→c}, g = {a→6, b→5, c→7, d→7, e→8}. So «f;g» = {1→6, 2→8, 3→5, 4→7}. It is total, injective (although g isn't, since c and d both go to 7) and surjective onto {5,6,7,8} (although f isn't, since d is unused).
+<<261>>
+Override works on functions too. In «f <+ g», values in dom(g) come from g and all others come from f. **«g <+ f» is different**, because now f wins wherever they overlap.
+<<262>>
+Party-style cards: age before (Cindy 23), a cake for birthday(Cindy), and age after with Cindy 24 highlighted.
+<<263>>
+age := age <+ {Cindy |-> age(Cindy) + 1} replaces only Cindy's pair.
+<<264>>
+Birthday operation: «age := age <+ {fm |-> (age(fm) + 1)}». Starting from «{Alice|->21, Bob|->22, Cindy|->23}», «birthday(Cindy)» gives «{Alice|->21, Bob|->22, Cindy|->24}».
+<<265>>
+Family.mch's «HadBirthday» uses exactly this line, wrapped in «IF person : family THEN … ELSE report := Error_NotAFamilyMember END».
+<<266>>
+Why is age <+ {Cindy |-> 24} better than age \/ {Cindy |-> 24}?
+<<267>>
+Union would **keep** «Cindy|->23» as well, so Cindy would have two ages and age would no longer be a function, breaking the invariant. Override replaces it.
+<<268>>
+Equivalence relations and partial orders
+<<269>>
+Sorting socks by colour: socks in the same pile are 'equivalent'. That's what an equivalence relation does.
+<<270>>
+Equivalence = reflexive + symmetric + transitive (groups alike things). Partial order = reflexive + ANTI-symmetric + transitive (lets you sort).
+<<271>>
+An [[equivalence relation]] sorts things into piles of "alike" items, like socks by colour. A [[partial order]] is a "comes before or equal" rule that lets you **sort** things, like nesting dolls by size.
+<<272>>
+Four panels: self-loops (reflexive), arrows both ways (symmetric), a to b to c with a dashed a to c (transitive), and socks sorted into colour piles.
+<<273>>
+Reflexive, symmetric and transitive together sort a set into groups.
+<<274>>
+**Equivalence** «R : X<->X» needs three properties. [[Reflexive]]: every x relates to itself, (x,x):R. [[Symmetric]]: if (x,y):R then (y,x):R. [[Transitive]]: if (x,y) and (y,z) are in R then (x,z) is too.
+<<275>>
+A common way to make one: pick a characteristic with a total function «f : A --> B» and say «x ~ y» exactly when «f(x) = f(y)». Examples: same age bracket, same timestamp (equally urgent).
+<<276>>
+**Partial order** (written ≤) needs: reflexive, [[anti-symmetric]] (if (x,y) and (y,x) are both in R then x = y), and transitive.
+<<277>>
+Diagram of 1, 2, 3, 4, 6 ordered by divides: 1 at the bottom, 2 and 3 above it, 4 above 2, 6 above 2 and 3.
+<<278>>
+x ≤ y means x divides y; 2 and 3 can't be compared, so the order is partial.
+<<279>>
+Order examples: the usual ≤ on numbers; "x divides y" (coarser, since 2 and 3 can't be compared, which is why it's only *partial*); lexicographic order «(1,3,2,5,7) < (1,3,3,1,8)».
+<<280>>
+[[Pullback]]: given a structure R on B and a total «f : A-->B», «f ; R ; f~» copies that structure onto A.
+<<281>>
+In B, as relational algebra over set A. Reflexive: «id(A) <: R». Symmetric: «R~ = R». Anti-symmetric: «R /\ R~ <: id(A)». Transitive: «(R ; R) <: R».
+<<282>>
+Slide check: slides 22–23 print transitivity with "(y,x)" (should be (y,z)) and anti-symmetry with «R / R~» (should be «R /\ R~»).
+<<283>>
+[[DEFINITIONS]] give names to long conditions: «even(nn) == ((nn mod 2) = 0)», then use «partialOrder(myOrder, NAT)» in an invariant.
+<<284>>
+A = {1,2,3}, R = {(1,1),(2,2),(3,3),(1,2)}. Equivalence?
+<<285>>
+No. It is reflexive and transitive, but **not symmetric**: (1,2) is there without (2,1). (In fact it is a partial order.)
+<<286>>
+Propositional logic and truth tables
+<<287>>
+Switches are true/false values; the bulb is the formula. Logic tells you when the bulb lights.
+<<288>>
+Propositional logic: true/false variables joined by & (and), or, not, => (implies), <=> (iff). Truth tables give the value. P => Q is only false when P is true and Q is false.
+<<289>>
+Light switches are either on or off. A [[proposition]] is a statement that is either **true** or **false**, like "it is raining". Logic lets you combine them, as in "raining **and** cold".
+<<290>>
+Operators (maths / ASCII): ∧ «&» and · ∨ «or» or · ¬ «not» not · ⇒ «=>» [[implies]] · ⇔ «<=>» if and only if.
+<<291>>
+The [[truth table]] from the slide (P1, P2 →): **T,T** → not P1 = F, & = T, or = T, => = T, <=> = T · **T,F** → F, F, T, **F**, F · **F,T** → T, F, T, T, F · **F,F** → T, F, F, T, T.
+<<292>>
+Comic truth table for the promise if you pass, I buy cake: only the row pass = T, cake = F breaks the promise.
+<<293>>
+P => Q is only false when P is true and Q is false.
+<<294>>
+The one people get wrong is «=>». A promise "if you pass, I'll buy cake" is only **broken** when you pass and no cake appears. If you didn't pass, the promise isn't broken, so the result is true.
+<<295>>
+Evaluating is recursive: evaluate the parts, then apply the operator. «A & B or C» is ambiguous; [[precedence]] decides («&» before «or»). If in doubt, **use brackets**.
+<<296>>
+[[Satisfiable]]: at least one [[valuation]] makes F true. [[Valid]]: every valuation makes F true. Link between them: F is valid exactly when «not F» is unsatisfiable.
+<<297>>
+P is false, Q is false. What is P => Q?
+<<298>>
+**True.** An implication is only false when the left side is true and the right side is false.
+<<299>>
+Satisfiability: SAT, DPLL and SMT
+<<300>>
+SAT solving is cracking a combination lock: you could try every combination, or reason cleverly to rule most out.
+<<301>>
+Brute force tries 2^n combinations. SAT solvers like DPLL work on CNF: set forced values (unit clauses, pure literals), simplify, and only guess as a last resort. SMT adds theory solvers for maths like x<y.
+<<302>>
+Is there **any** way to make this formula true? With n switches there are 2ⁿ combinations, which is fine for 3 but impossible for the thousands of variables in a real CPU model. So tools reason cleverly instead.
+<<303>>
+[[CNF]] (conjunctive normal form) is a big AND of small ORs: «(A or not B or C) & (not A or D) & B & (C or not D)».
+<<304>>
+Flowchart from the full formula: B = T, then C = T, then D = T, ending in satisfied.
+<<305>>
+DPLL: set forced values, simplify, repeat.
+<<306>>
+[[DPLL]] steps on that formula: **B** stands alone, so B = true → «(A or C) & (not A or D) & (C or not D)». **C** only appears un-negated, so C = true → «(not A or D)». **D** only appears un-negated, so D = true → nothing left. **Satisfied!**
+<<307>>
+If neither rule applies, DPLL **guesses** a value and may have to **backtrack** if the guess fails.
+<<308>>
+Predicate formulas like «(x<y or x<z) & (y<x or y<z) & (z<x or z<y)» can be turned into Booleans P1…P6, but the atoms aren't independent (x<y and y<x can't both hold).
+<<309>>
+[[SMT]] solvers (Satisfiability Modulo Theories) combine a SAT solver with **theory solvers** (arithmetic, sets). When a theory says "impossible", they add a clause such as «(not P1 or not P3)» and retry.

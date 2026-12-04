@@ -1,0 +1,38 @@
+<<590>>
+Evaluate කරන එක වෙන්නේ recursive විදියට: මුලින්ම කොටස් ටික evaluate කරලා, ඊටපස්සේ operator එක apply කරනවා. තනි variable එකක් නම් එයාගේ value එක කෙලින්ම [[valuation]] එකෙන් ගන්නවා. «P1 op P2» වගේ එකකදි, මුලින්ම P1 සහ P2 evaluate කරලා, ඊටපස්සේ truth table එකේ op එක බලනවා. «A & B or C» කියන එක පැටලෙන සුළුයි (ambiguous): ඒක «(A & B) or C» වෙන්නත් පුළුවන්, «A & (B or C)» වෙන්නත් පුළුවන්. මොකක්ද ගන්නේ කියලා තීරණය වෙන්නේ [[Precedence]] එකෙන් («or» වලට කලින් «&»), ඒ නිසා B ඒක කියවන්නේ «(A & B) or C» විදියට. මේ විදි දෙකටම වෙනස් උත්තර එන්න පුළුවන්: «A = F, B = F, C = T» දාලා බලන්න. පළවෙනි එකෙන් T එනවා, දෙවෙනි එකෙන් F එනවා. සැකයක් තියෙනවා නම්, **brackets පාවිච්චි කරන්න**.
+<<591>>
+truth tables තුනක්: A & B වලට එක T row එකක් තියෙනවා (satisfiable, හැබැයි valid නෑ); A or not A හැම row එකකම T (valid); A & not A හැම row එකකම F (unsatisfiable). පහළින්: F valid වෙන්නේ හරියටම not F unsatisfiable වෙනකොටයි.
+<<592>>
+F ගේ column එකේ T කීපයක් තියෙනවා නම්: satisfiable. ඔක්කොම T නම්: valid. එක T එකක්වත් නැත්නම්: unsatisfiable. F valid වෙන්නේ හරියටම not F unsatisfiable වෙනකොටයි.
+<<593>>
+[[Satisfiable]]: අඩුම තරමේ එක [[valuation]] එකකින් හරි F true වෙනවා. [[Valid]]: හැම valuation එකකින්ම F true වෙනවා. **Unsatisfiable**: කිසිම valuation එකකින් F true වෙන්නේ නෑ. හැම valuation එකක්ම truth table එකේ එක row එකක්, ඉතින් F ගේ column එක පහළට බලන්න: T කීපයක් තියෙනවා නම් satisfiable, ඔක්කොම T නම් valid, T ඇත්තෙම නැත්නම් unsatisfiable. උදාහරණයක් විදියට, «A & B» කියන්නේ satisfiable (A = B = T) හැබැයි valid නෑ, «A or not A» කියන්නේ valid, සහ «A & not A» කියන්නේ unsatisfiable. මේවා අතර සම්බන්ධය: F valid වෙන්නේ හරියටම «not F» unsatisfiable වෙනකොටයි, මොකද ඔක්කොම T තියෙන column එකක් අනිත් පැත්ත හැරෙව්වම ඔක්කොම F තියෙන column එකක් එන නිසා. variables n ගාණක් තියෙනකොට table එකේ rows 2ⁿ ක් තියෙනවා, අන්න ඒ නිසයි ලොකු formulas වලට SAT solver එකක් ඕන වෙන්නේ.
+<<594>>
+P false, Q false. P => Q මොකක්ද?
+<<595>>
+**True.** implication එකක් false වෙන්නේ වම් පැත්ත true වෙලා දකුණු පැත්ත false වුණොත් විතරයි.
+<<596>>
+sat
+<<597>>
+Satisfiability: SAT, DPLL සහ SMT
+<<598>>
+SAT solving කියන්නේ හරියට combination lock එකක් කඩනවා වගේ වැඩක්: ඔයාට පුළුවන් හැම combination එකක්ම try කරලා බලන්න, එහෙම නැත්නම් මොළේ පාවිච්චි කරලා ගොඩක් ඒවා අයින් කරලා දාන්න.
+<<599>>
+Brute force වලින් combinations 2^n ම try කරලා බලනවා. DPLL වගේ SAT solvers වැඩ කරන්නේ CNF එක්ක: අනිවාර්යයෙන්ම එන values දානවා (unit clauses, pure literals), සුළු කරනවා, අන්තිම විකල්පය විදියට විතරක් guess කරනවා. SMT වලින් x<y වගේ maths වලට theory solvers එකතු කරනවා.
+<<600>>
+පොඩි රොබෝ කෙනෙක් ලොකු light switches බිත්තියක් ඉස්සරහා ඉන්නවා. Table එක: variables 3 කට rows 8 යි, 10 කට 1,024 යි, 20 කට මිලියනයක් විතර, 100 කට 10^30 ක් විතර, දහස් ගාණකට 10^301 ක් විතර.
+<<601>>
+හැම variable එකක් ගාණෙම rows දෙගුණ වෙනවා (2ⁿ), ඒ නිසා ඇත්ත systems වලදී ඒ ඔක්කොම try කරන එක කිසිම තේරුමක් නැති වැඩක්. ඒ වෙනුවට SAT tools තර්ක කරලා (reason) උත්තර හොයනවා.
+<<602>>
+මේ formula එක true කරන්න **මොකක් හරි** ක්‍රමයක් තියෙනවද? switches n ගාණක් එක්ක combinations 2ⁿ ක් තියෙනවා, 3 කට නම් ඒක අවුලක් නෑ හැබැයි ඇත්ත CPU model එකක තියෙන variables දහස් ගාණකට නම් ඒක කරන්නම බෑ. ඒ නිසා tools ඒ වෙනුවට මොළේ පාවිච්චි කරලා තර්ක කරනවා.
+<<603>>
+(A or not B or C) & (not A or D) & B & (C or not D) කියන formula එක & වලින් එකතු වුණු නිල් පාට clause boxes හතරක් විදියට ඇඳලා තියෙනවා. Panels වලින් literal, clause සහ CNF define කරනවා, ඒ වගේම හැම clause එකක්ම true වෙන්න ඕන කියලත්, එකකට එක true literal එක ගාණේ ඕන කියලත් කියනවා.
+<<604>>
+හැම නිල් පෙට්ටියක්ම clause එකක් (or වලින් එකතු වුණු literals); පෙට්ටි ටික එකතු වෙලා තියෙන්නේ & වලින්. formula එක true වෙන්නේ හැම පෙට්ටියකම අඩුම තරමේ එක true literal එකක්වත් තියෙනකොටයි.
+<<605>>
+[[CNF]] (conjunctive normal form) කියන්නේ පොඩි ORs ගොඩක ලොකු AND එකක්: «(A or not B or C) & (not A or D) & B & (C or not D)».
+<<606>>
+සම්පූර්ණ formula එකේ ඉඳන් Flowchart එක: B = T, ඊටපස්සේ C = T, ඊටපස්සේ D = T, අන්තිමට satisfied වෙලා ඉවර වෙනවා.
+<<607>>
+DPLL: අනිවාර්ය values දාන්න, සුළු කරන්න, ආයෙත් කරන්න.
+<<608>>
+අර formula එකට [[DPLL]] steps: **B** තනියම ඉන්නේ, ඒ නිසා B = true → «(A or C) & (not A or D) & (C or not D)». **C** තියෙන්නේ un-negated විදියට විතරයි, ඒ නිසා C = true → «(not A or D)». **D** තියෙන්නේ un-negated විදියට විතරයි, ඒ නිසා D = true → මුකුත් ඉතුරු නෑ. **Satisfied!**

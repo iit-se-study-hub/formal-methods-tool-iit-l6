@@ -1,0 +1,46 @@
+<<122>>
+Stack with a maximum size. Invariant: «0 ≤ number of items ≤ maxSize». The start state is the empty stack (valid). **Push** is only allowed when not full and **pop** only when not empty; otherwise you would reach an invalid state. Those conditions become the operations' [[preconditions]].
+<<123>>
+"Always in a good state" is a [[safety property]]. Others exist: **liveness** (we *eventually* reach a goal) and **responsiveness** (whenever X happens, the system eventually reacts). Those need [[temporal logic]].
+<<124>>
+A stack of max size 3 holds 3 items. Why must push have a precondition?
+<<125>>
+Pushing would give 4 items, breaking «items ≤ maxSize» (an invalid state). The precondition "stack not full" blocks the operation in that state.
+<<126>>
+Writing operations: PRE, THEN, outputs, IF
+<<127>>
+An operation is a guarded switch: the safety cover is the precondition, pressing it runs the body, and the display shows the output.
+<<128>>
+An operation has a name, optional inputs, optional outputs (out <-- name(in)), a precondition (PRE) that must hold, and a body (THEN) that changes state with :=.
+<<129>>
+Think of an operation as a button with a safety catch. The **precondition** is the catch ("only press when…"). The **body** says what happens when you press it.
+<<130>>
+Questions to ask when specifying an operation. **Pre-condition side:** what are the inputs, and what must be true of them and of the state? **Post-condition side:** what part of the state changes and how, what stays the same, and what are the outputs?
+<<131>>
+Shape: «out <-- name(in) = PRE condition THEN body END». No inputs means you drop the brackets entirely. Outputs go before «<--», and the body assigns them with «:=».
+<<132>>
+[[AMN]] has three ingredients: **predicate logic** (properties, e.g. invariants and preconditions), **expressions** (data values) and **substitutions** (state changes, like «:=»).
+<<133>>
+Building blocks: multiple assignment «xx,yy,zz := yy,zz,0» (same as «xx:=yy || yy:=zz || zz:=0»), «IF-THEN-ELSE-END», «SKIP» (do nothing), «BEGIN … END» (a block), and «||» (do in parallel).
+<<134>>
+Flowchart: C1 false leads to C2, C2 true leads to S2 (highlighted); S1 and ELSE: S are the other branches, and all three join at one end.
+<<135>>
+C1 is false and C2 is true, so only S2 runs.
+<<136>>
+«IF C1 THEN S1 ELSIF C2 THEN S2 … ELSE S END» checks the conditions in order and runs the **first** branch whose condition is true. If none are true, it runs ELSE (if there is one).
+<<137>>
+From PaperRound: «addNewHouse(newHouse) = PRE newHouse : NAT1 & newHouse /: houseNumbers THEN houseNumbers := houseNumbers \/ {newHouse} END». The output-only operation is «numbHouses <-- howManyHouses = BEGIN numbHouses := card(houseNumbers) END».
+<<138>>
+Left: a button locked under a cover (PRE fails). Right: a pressed button printing an error receipt (IF fails).
+<<139>>
+PRE false: you can't call it. IF false: it runs and reports the error.
+<<140>>
+**PRE vs IF:** if PRE fails, the operation simply **can't be called** (ProB greys it out). An IF inside the body lets the operation run and **report** an error instead (e.g. «report := Error_NotAFamilyMember» in Family.mch).
+<<141>>
+Write the header of an operation «pop» that returns the top item as «res».
+<<142>>
+«res <-- pop = PRE stack /= [] THEN … END». The output goes before «<--», and there are no input brackets.
+<<143>>
+Relations: sets of pairs
+<<144>>
+Favourites : People <-> Colours (from L3 slide 5)

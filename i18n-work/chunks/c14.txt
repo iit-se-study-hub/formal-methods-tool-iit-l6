@@ -1,0 +1,66 @@
+<<786>>
+The points for a win aren't stated, and neither is whether the team score is the sum of its players' wins. Assume 1 point per win and that the team gets the same point.
+<<787>>
+The data section says "up to 12" matches per pair of teams, while proceed needs exactly 12. These agree: the limit goes in the invariant and the exact number goes in proceed.
+<<788>>
+Naming a variable the same as a parameter (e.g. both «team»). Atelier B will reject it or behave confusingly.
+<<789>>
+Expecting one side of «||» to see the other side's new value. Both sides read the **old** state.
+<<790>>
+Putting "exactly 6 matches each" in the invariant: then the initial state (0 matches) is invalid and initialisation fails.
+<<791>>
+Calling «teamOf(p)» for a player not in a team. Check membership (or the phase) before applying a partial function.
+<<792>>
+Using «prj1(p)» without types: ProB accepts it but Atelier B needs «prj1(PLAYERS, PLAYERS)(p)».
+<<793>>
+Forgetting the reversed pair when checking "already scheduled".
+<<794>>
+Reusing an element name in two sets (e.g. «success» in REPORT and somewhere else). Enumerated names must be unique.
+<<795>>
+Only testing the happy path. The marks are per operation, so show that **every** error case reports correctly, in a test-table comment at the end of the file.
+<<796>>
+Submitting more than one file. The brief asks for a single .mch.
+<<797>>
+Why did you choose a function (or a relation) for team membership?
+<<798>>
+With «teamOf : PLAYERS +-> TEAMS», each player maps to **at most one** team, so "no player in two teams" holds by the type itself. It's partial because during team selection some players have no team yet.
+<<799>>
+Why is matches a sequence and not a set?
+<<800>>
+undo removes the **most recent** match and nextGame plays the **first** one, so order matters. A set has no order. The sequence's positions 1..n record the scheduling order.
+<<801>>
+Which part of your invariant stops a team having 5 players?
+<<802>>
+Point to your line, e.g. «card(teamOf~[{t}]) <= 4» for every team t, and explain «teamOf~[{t}]» as "all players whose team is t".
+<<803>>
+Why isn't "every player has 6 matches" in your invariant?
+<<804>>
+The invariant must hold in every state, including the start, where there are 0 matches. "Exactly 6" is only required to **enter** game play, so it's a condition of proceed.
+<<805>>
+What's the difference between your PRE and your IF conditions?
+<<806>>
+PRE only types the inputs. If it's false, the operation can't be called at all. IF conditions check the tournament rules and let the operation run and **report** which rule failed.
+<<807>>
+Walk me through setPlayers when the second team is completed.
+<<808>>
+Before the call, exactly one team has members. The four new players join the requested team, every player still without a team joins the one empty team, the phase becomes match setup, and the report is teamsCompleted. All of this happens in parallel using the old values.
+<<809>>
+How does nextGame know who wins?
+<<810>>
+It compares ranks: the constant ranking gives 1 to the strongest player, and the lower rank wins. Explain why the ranking is a bijection: every player has exactly one rank and every rank is used once.
+<<811>>
+What does «PLAYERS * {0}» mean?
+<<812>>
+The Cartesian product of the players with the one-element set {0}: every player paired with 0, which is a total function giving everyone a score of 0.
+<<813>>
+How did you test setupMatch?
+<<814>>
+Show your test table: one success case and one case per error report (already scheduled, including the reversed pair, same team, player full, teams full), with the state before and after.
+<<815>>
+Why do 36 matches give each player exactly 6?
+<<816>>
+3 pairs of teams × 12 matches = 36 matches, each with 2 players, so 72 player-slots ÷ 12 players = 6 each.
+<<817>>
+What would break if undo were allowed during game play?
+<<818>>
+It would delete a scheduled game from the end of the list while games are being played from the front, so the played schedule would no longer be the one proceed checked.

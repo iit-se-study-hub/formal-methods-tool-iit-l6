@@ -1,0 +1,96 @@
+<<212>>
+[[Composition]] is a journey with a change of train. You go from x to a middle stop y using R, then from y to z using S. «R;S» is the "direct ticket" from x to z.
+<<213>>
+If «R : A<->B» and «S : B<->C» then «R;S : A<->C». It contains «x|->z» exactly when there is **at least one** y with «x|->y» in R and «y|->z» in S.
+<<214>>
+Three columns Letter, N, Colour joined by R and Q lines, with the path e to 5 to purple highlighted.
+<<215>>
+R ; Q: follow R then Q. e reaches purple; d stops at 4.
+<<216>>
+On the slide's picture, follow arrows Letter → number → Colour. «e → 5 → purple», so «e|->purple : R;Q». Also «c → 3 → green».
+<<217>>
+Slide check: the slide text says c|->purple via 5, but the drawing has c → 3 and e → 5. Going by the picture, it is **e|->purple** (and c|->green).
+<<218>>
+[[Inverse]] «R~» contains y|->x for every x|->y in R. In a diagram, every arrow is **reversed**.
+<<219>>
+[[Identity]] «id(A)» = all pairs «x|->x». Applying it gives the set back: «id(A)[B] = B» for any «B <: A». E.g. «id({1,2,3,4,5}) = {1|->1, 2|->2, …, 5|->5}».
+<<220>>
+Family tree: Amy and Ben under Mum under Gran, with arrows parent, parent and parent~.
+<<221>>
+Two parent steps up give a grandparent; up then back down gives a sibling.
+<<222>>
+Family trees. If «parent» maps each person to their parent, then «grandparent = parent ; parent». And «sibling = parent ; parent~» (a|->b when a and b share a parent c). That is like an **inner join** in SQL.
+<<223>>
+Since relations are sets, set operators work on them. Lawsuit rule "no attorney represents both sides": «(plaintiffs ; attorney) /\ (defendants ; attorney) = {}».
+<<224>>
+R = {a|->1, b|->2}, S = {1|->x, 1|->y, 3|->z}. What is R;S?
+<<225>>
+«{a|->x, a|->y}». b goes to 2, but S has nothing leaving 2.
+<<226>>
+Functions: total and partial
+<<227>>
+A cloakroom: each hook holds exactly one coat. A function gives each input at most one output.
+<<228>>
+A function is a relation where each left value has at most ONE right value. Total (-->): every element of the source has one. Partial (+->): some may have none.
+<<229>>
+A [[function]] is a relation with a strict rule: **each input gets at most one output**. Your age is a function of you; "favourite colours" is not, because one person may have two.
+<<230>>
+«f : A --> B» maps each x in A to one value «f(x)» in B. Mathematically f is a set of pairs where **each x occurs exactly once**. Example: «square = {1|->1, 2|->4, 3|->9, …}». (That's where the «|->» notation comes from.)
+<<231>>
+Blueprint panels: 1 with two arrows (not a function), 4 with no arrow (partial), every input with one arrow (total).
+<<232>>
+Not a function, partial (+->) and total (-->) side by side.
+<<233>>
+[[Total function]] «-->»: **every** element of A has a value. [[Partial function]] «+->»: some elements may have **no** value. Examples: «age : People --> NAT1» (everyone has an age) and «owns : People +-> Vehicle» (not everyone owns one).
+<<234>>
+Partial functions turn up naturally: division by 0 and the minimum of an empty set are undefined. The sequence 2,3,5,7,11 is the finite map «{1|->2, 2|->3, 3|->5, 4|->7, 5|->11}» from NAT1, undefined above 5.
+<<235>>
+Every total function is also a partial function. "Partial" means unmapped elements are **allowed**, not **required**. So «A --> B» is inside «A +-> B».
+<<236>>
+Allowed patterns (from the notes): a function can be **one-to-one** or **many-to-one**. It can **never** be one-to-many (one input, two outputs).
+<<237>>
+Is {1|->a, 2|->a, 3|->b} a function from {1,2,3,4}? Total or partial?
+<<238>>
+Yes, a function: each input has one output, and two inputs sharing «a» is fine. It is **partial**, because 4 has no value.
+<<239>>
+Injective, surjective, bijective
+<<240>>
+Three people, six chairs: everyone has their own chair (injective), but some chairs stay empty (not surjective).
+<<241>>
+Injective (>->): no two inputs share an output. Surjective (-->>): every target value is used. Bijective (>->>): both, a perfect one-to-one pairing.
+<<242>>
+Cartoon: 3 people on 5 chairs (injective), 4 people on 3 chairs (surjective), 4 people on 4 chairs (bijective).
+<<243>>
+Injective: no shared chair. Surjective: no empty chair. Bijective: both.
+<<244>>
+People and chairs. **Injective:** nobody shares a chair. **Surjective:** no chair is left empty. **Bijective:** both, so every person has exactly one chair and every chair exactly one person.
+<<245>>
+[[Injective]]: no function value occurs more than once. For every y there is **at most one** x with f(x)=y. [[Surjective]]: every possible value occurs. For every y there is **at least one** x. [[Bijective]]: **exactly one**.
+<<246>>
+Cheat sheet: the arrow >+->> with its tail, bar and double head explained, and a table of all eight arrows.
+<<247>>
+Tail > = injective, bar + = partial, double head >> = surjective.
+<<248>>
+Reading the arrows: a «>» **before** the arrow (tail) means injective, a «>» **after** the arrow (double head) means surjective, and a bar «+» in the middle means partial. So «>+->» = injective partial, «-->>» = surjective total, «>->>» = bijective.
+<<249>>
+Full ASCII list: «<->» relation · «+->» partial · «-->» total · «>+->» partial injection · «>->» total injection · «+->>» partial surjection · «-->>» total surjection · «>->>» bijection.
+<<250>>
+From the slide: «f(x)=2*x» is total, injective, **not** surjective (you never get 1). «f(x)=x/2» (rounding down) is total, **not** injective (f(2)=f(3)=1), surjective. «min(S)» is **not** total (empty S), not injective, surjective.
+<<251>>
+Using dom and ran: f is **total** if «dom(f)» = the whole source, and **surjective** if «ran(f)» = the whole target. Any f can be seen as a total surjection «dom(f) -->> ran(f)».
+<<252>>
+Is PassportNo : PERSON <-> NAT1 a function? Which kind?
+<<253>>
+Usually a **partial injective** function «PERSON >+-> NAT1». Not everyone has a passport (partial); no two people share a number (injective); most numbers are unused (not surjective). (This is my own reading of the L4 exercise; the slides give no answer.)
+<<254>>
+Functions in action: inverse, composition, override
+<<255>>
+f~ is a function only if f is injective. f;g of functions is a function. f <+ {x |-> v} updates one value. The birthday operation: age := age <+ {fm |-> age(fm)+1}.
+<<256>>
+The inverse «f~» is usually **not** a function. If f(x)=x/2, then «f~» has both (1,2) and (1,3). It **is** a function when f is injective.
+<<257>>
+Composing functions «f;g» always gives a function. If both are total, injective or surjective, so is «f;g». The reverse is **not** guaranteed: f;g may be total even if g isn't.
+<<258>>
+Whiteboard: columns 1–4, a–e and 5–8 with blue f arrows and green g arrows; d is circled because f never reaches it.
+<<259>>
+f ; g = {1 |-> 6, 2 |-> 8, 3 |-> 5, 4 |-> 7}: total, injective and surjective.

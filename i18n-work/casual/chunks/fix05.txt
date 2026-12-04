@@ -1,0 +1,52 @@
+<<332>>
+Three diagrams with a count of arrows arriving at each output: injective has 0 or 1 at each (at most one x per y), surjective has 1 or more at each (at least one), bijective has exactly 1 at each.
+<<333>>
+Count arrows arriving at each y: at most one is injective, at least one is surjective, exactly one is bijective.
+<<334>>
+[[Injective]]: no function value occurs more than once. For every y there is **at most one** x with f(x)=y. [[Surjective]]: every possible value occurs. For every y there is **at least one** x. [[Bijective]]: **exactly one**.
+<<335>>
+Cheat sheet: the arrow >+->> with its tail, bar and double head explained, and a table of all eight arrows.
+<<336>>
+Tail > = injective, bar + = partial, double head >> = surjective.
+<<337>>
+Reading the arrows: a «>» **before** the arrow (tail) means injective, a «>» **after** the arrow (double head) means surjective, and a bar «+» in the middle means partial. So «>+->» = injective partial, «-->>» = surjective total, «>->>» = bijective.
+<<338>>
+The arrow >+->> coloured by spot: > at the start means injective, + in the middle means partial, >> at the end means surjective. Below: -->, +->, >->, -->>, >->> and <-> with their names.
+<<339>>
+IN at the start, ONTO at the end, + means some are skipped.
+<<340>>
+**Memory trick: build every arrow from «-->»**. The plain arrow is a total function: every input goes to exactly one output. Then add up to three pieces, one per spot. **Start:** a tail «>» means injective (**IN**jective goes at the **IN**put end). **Middle:** a bar «+» means partial (the + cuts across the line like a broken road, so some inputs don't get through). **End:** a double head «>>» means surjective ("onto": the extra head hits **every** target). A bijection is injective + surjective, so **both** ends are marked: «>->>». «<->» (arrows both ways) is a plain relation with no function rules. To read one, check the three spots. For example, all three are marked in «>+->>», so it is injective, partial and surjective. Say it: **IN at the start, ONTO at the end, + means some are skipped.**
+<<341>>
+You want
+<<342>>
+Start
+<<343>>
+Middle
+<<344>>
+End
+<<345>>
+Arrow
+<<346>>
+total function
+<<347>>
+partial function
+<<348>>
+total injection
+<<349>>
+partial injection
+<<350>>
+total surjection
+<<351>>
+partial surjection
+<<352>>
+**bijection**
+<<353>>
+Table of all eight arrows (<->, +->, -->, >+->, >->, +->>, -->>, >->>) with their names and whether each is a function, total, injective and surjective.
+<<354>>
+Each arrow promises a set of properties; a blank means not promised, not forbidden.
+<<355>>
+Full ASCII list: «<->» relation · «+->» partial · «-->» total · «>+->» partial injection · «>->» total injection · «+->>» partial surjection · «-->>» total surjection · «>->>» bijection.
+<<356>>
+Three arrow diagrams. f(x) = 2 * x: 0, 1, 2, 3 go to 0, 2, 4, 6, and the odd outputs 1, 3, 5 are never hit, so total and injective but not surjective. f(x) = x / 2 rounded down: 0 and 1 go to 0, 2 and 3 go to 1, 4 and 5 go to 2, so total and surjective but not injective. min(S): the empty set has no output, and the sets {1, 2} and {1, 3} both go to 1, so not total, not injective, but surjective.
+<<357>>
+Red marks what breaks a rule: odd numbers never hit (2 * x), two inputs landing on 1 (x / 2), and the empty set with no output (min).

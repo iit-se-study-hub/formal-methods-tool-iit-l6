@@ -1,0 +1,48 @@
+<<100>>
+Variables, invariant, initialisation
+<<101>>
+A cockpit before take-off: the gauges are the variables, the red zones are the invariant's limits, and every needle at zero is the initialisation.
+<<102>>
+VARIABLES are the state, the INVARIANT says which states are valid, INITIALISATION gives the start state. Separators: ; between declarations, commas in lists, & in predicates, || in initialisation.
+<<103>>
+Three clauses describe the state. **VARIABLES** give the current state, the **INVARIANT** defines the valid states, and **INITIALISATION** defines the starting state.
+<<104>>
+ColourText example: «VARIABLES foreground, background», «INVARIANT foreground : Colours & background : Colours», «INITIALISATION foreground := black || background := white».
+<<105>>
+Slide check: on this slide PROPERTIES ends with a stray «&», and «black/white» should be «Black/White» to match the SETS clause.
+<<106>>
+A code editor showing a machine's clauses with each separator highlighted: semicolons yellow, commas green, ampersands pink, double bars cyan.
+<<107>>
+; between declarations, , in lists, & between conditions, || between initial assignments.
+<<108>>
+**Which separator goes where** (a classic syntax-error source):
+• «SETS» and «OPERATIONS»: full declarations separated by «;»
+• «CONSTANTS» and «VARIABLES»: plain lists separated by «,»
+• «PROPERTIES» and «INVARIANT»: statements joined by «&»
+• «INITIALISATION»: assignments joined by «||» ([[parallel composition]])
+<<109>>
+Every variable needs a **type** in the INVARIANT (e.g. «x : NAT», «S <: PEOPLE», «r : A <-> B»). Without one, Atelier B's type checker complains.
+<<110>>
+Which separator joins the predicates in an INVARIANT?
+<<111>>
+«&» (logical and). Every line must be true at once.
+<<112>>
+Valid states and the invariant
+<<113>>
+A plane's invariant: if altitude > 0, every door is closed. Any state that breaks that rule is invalid.
+<<114>>
+The invariant splits all possible states into valid and invalid. Initial states must be valid, and every operation must take a valid state to a valid state.
+<<115>>
+A system's [[state]] is a snapshot of all its variables. For a plane: altitude, cabin pressure, which doors are open. The [[invariant]] is the rule that must always hold, e.g. "if altitude > 0 then every door is closed".
+<<116>>
+Target diagram: red outer ring of invalid states, green valid states, blue initial state, green arrows between valid states and a dashed red arrow out to an invalid one.
+<<117>>
+Good operations keep you inside the green; an error operation jumps into the red.
+<<118>>
+The big picture on the slide: an outer ring of **invalid states** (red, break the invariant), inside it the **valid states** (green), and inside those the **initial states** (blue). Good operations hop green → green; an error operation jumps green → red.
+<<119>>
+The whole goal: if **(1)** you start in a valid state and **(2)** every operation preserves validity, then the system is **always** valid. In this module there is a single initial state.
+<<120>>
+Comic: a tube taking a third block (allowed), a full tube refusing a fourth (blocked), an empty tube with nothing to take (blocked).
+<<121>>
+With max size 3, push needs room and pop needs at least one item.

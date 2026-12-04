@@ -1,0 +1,104 @@
+<<743>>
+සම්පූර්ණ 36-match schedule එකෙන් පස්සේ → success, phase = gamePlay
+<<744>>
+chessboard එකක් උඩ පෙරළුණු රතු pawn කෙනෙක් ළඟ ඉන්න උස නිල් පාට chess king කෙනෙක්, ඒ ළඟින්ම දිලිසෙන meter එකක් උඩට යනවා.
+<<745>>
+වඩා ශක්තිමත් player හැමවෙලේම දිනනවා, ඒ වගේම winner ගේ score එක වැඩි වෙනවා.
+<<746>>
+nextGame
+<<747>>
+තවමත් schedule කරලා තියෙන **first** game එක play කරන්න: වඩා දක්ෂ player දිනනවා, winner ගේ score එක update කරන්න, game එක remove කරන්න. succeed වෙන්නේ අඩුම තරමේ එක game එකක්වත් ඉතුරු වෙලා තියෙන game play වලදී විතරයි.
+<<748>>
+පරණම match එක තමයි «first(matches)». winner ව හොයාගන්න players ලා දෙන්නගේ ranks සසඳන්න, winner ගේ score එකට **සහ** winner ගේ team score එකට 1 ක් add කරන්න, ඊටපස්සේ first element එක drop කරන්න.
+<<749>>
+දිනුමකට points කීයක් ලැබෙනවද කියලා brief එකේ කියලා නෑ. 1 පාවිච්චි කරලා comment එකක ඒක සඳහන් කරන්න.
+<<750>>
+IF branches දෙකක් (first player දිනනවා / second player දිනනවා) නිසා local variables ඕනෙ වෙන්නේ නෑ.
+<<751>>
+«first» සහ «tail» (L7 slides 7–9) වගේම birthday override එක (L4 slides 14–15) revise කරගන්න.
+<<752>>
+හැම branch එකකදීම: winner ගේ playerScore එක 1 කින් වැඩි වෙනවා, winner ගේ team එකේ teamScore එක 1 කින් වැඩි වෙනවා, ඒ වගේම matches එක ඒකෙ tail එක බවට පත් වෙනවා. මේ තුනම «||» පාවිච්චි කරලා කරන්න.
+<<753>>
+Pieces: «first(matches)», «rank(prj1(PLAYERS, PLAYERS)(first(matches)))», «playerScore <+ {w |-> playerScore(w) + 1}», «tail(matches)».
+<<754>>
+match setup වලදී nextGame → failure
+<<755>>
+proceed වලින් පස්සේ: first match එක (උදා. Alice vs Bob) → Alice +1, Alice ගේ team එක +1, 35 ක් ඉතුරුයි
+<<756>>
+games 36 කට පස්සේ, nextGame → failure
+<<757>>
+ලොකු රවුම් ඊතලයක් යට තියෙන රතු, නිල් සහ කොළ පාට හිස් benches තුනක්.
+<<758>>
+restart එකෙන් teams සහ scores clear කරලා ආයෙත් team selection එකට loop වෙනවා.
+<<759>>
+restart
+<<760>>
+ඔක්කොම teams සහ scores reset කරලා ආපහු team selection එකට. මේකට ඉඩ දෙන්නේ කිසිම matches ඉතුරු නැති වුණාම game play එකේදී විතරයි.
+<<761>>
+හැම variable එකක්ම ඒකෙ starting value එකට ආපහු දාන්න. condition එක නිසා matches sequence එක දැනටමත් හිස්.
+<<762>>
+ඔයාගේ INITIALISATION එකේ expressions ම හරියටම reuse කරන්න; එතකොට viva එකේදී restart එක හරි කියලා argue කරන්න ලේසියි.
+<<763>>
+INITIALISATION (L2 slide 12) සහ «||» (L2 slide 22) revise කරගන්න.
+<<764>>
+Condition: phase එක gamePlay සහ matches හිස්. ඊටපස්සේ phase, teamOf සහ score functions දෙකම ඒවගේ initial values වලට ආපහු යනවා.
+<<765>>
+Pieces: «matches = []», «teamOf := {}», «PLAYERS * {0}», «TEAMS * {0}».
+<<766>>
+games ඉතුරු වෙලා තියෙද්දී restart → failure
+<<767>>
+games 36 ම ඉවර වුණාට පස්සේ restart → phase = teamSelection, scores ඔක්කොම 0, teams නෑ
+<<768>>
+background එකේ අනිත් අය අඳුරු වෙලා තියෙද්දී, ඒගොල්ලෝ ළඟින් දිලිසෙන bars එක්ක නිල් පාට රූප වලට වැටුණු spotlight එකක්.
+<<769>>
+playerScores එකෙන් එක team එකක් light up කරලා හැම member කෙනෙක්ගෙම score එක report කරනවා.
+<<770>>
+playerScores(team)
+<<771>>
+දීලා තියෙන team එකේ ඉන්න ඔක්කොම players ලාගේ current scores report කරන්න.
+<<772>>
+team එකේ members ලාට අයිති playerScore function එකේ කොටස return කරන්න, ඒ කියන්නේ player ගෙන් score එකට තියෙන පොඩි function එකක්.
+<<773>>
+heading එකේ output variable එකක් නෑ, ඒ නිසා එකක් add කරන්න (උදා. «scores <--»). මේක enquiry එකක්: මේකෙන් state එක change වෙන්න බෑ.
+<<774>>
+relational image with inverse (L3 slides 11 සහ 22) වගේම domain restriction (L3 slide 12) revise කරගන්න.
+<<775>>
+මුලින්ම team එකේ members ලාගේ set එක ගන්න, ඊටපස්සේ playerScore එකෙන් ඒ players ලාගේ pairs විතරක් තියාගන්න.
+<<776>>
+Pieces: member set එක තමයි «teamOf~[{team}]»; «S <| f» වලින් f එකේ left side එක S වල තියෙන pairs විතරක් තියාගන්නවා.
+<<777>>
+games 0 කට පස්සේ → players ලා හතර දෙනයි, ඔක්කොම 0
+<<778>>
+games කීපයකට පස්සේ → ranks වලින් ඔයා බලාපොරොත්තු වෙන scores වලට match වෙනවා
+<<779>>
+එක අඳුරු diagonal එකක් තියෙන, දිලිසෙන tiles grid එකක් උඩින් තියෙන magnifying glass එකක්.
+<<780>>
+සම්පූර්ණ schedule එක check කරන්න: එක diagonal එකක් හැර අනිත් හැම pairing එකක්ම.
+<<781>>
+proceed test කරන්න ඔයාට matches 36 ම ඕනෙ වෙනවා. ඒක build කරගන්න ඉක්මන්, valid විදිහක් මෙන්න. හැම teams pair එකකටම, team A එකේ players a1–a4 සහ team B එකේ b1–b4 list කරලා, a1–b1, a2–b2, a3–b3 සහ a4–b4 **හැර** pairings 16 ම schedule කරන්න. එතකොට teams pair එකකට matches 12 ක් ඉතුරු වෙනවා, ඒ වගේම හැම player කෙනෙක්ම අනිත් teams දෙකෙන් opponents ලා 3 දෙනා ගානේ play කරනවා, ඒ කියන්නේ ඔක්කොම 6 යි. ඔයාට ඉක්මනින් ආයේ run කරන්න පුළුවන් වෙන්න calls 36 ම comment එකක ලියන්න.
+<<782>>
+«proceed», «nextGame» සහ «restart» ලියලා තියෙන්නේ «report <--» නැතුව, ඒත් text එකේ කියන්නේ ඒවා "report success or failure" කරනවා කියලා. **වඩාත්ම ආරක්ෂිත විදිහ:** ඒවට report output එකක් දෙන්න.
+<<783>>
+«playerScores(team)» එකෙන් scores "reports" කරනවා, ඒත් ඒකෙ heading එකේ output variable එකක් නෑ. ඒකට එකක් ඕනෙ වෙනවා.
+<<784>>
+«setupMatch» සහ «undo» වලට ඉඩ දෙන්නේ මොන phase එකේද කියලා කියලා නෑ. වඩා තේරුමක් තියෙන්නේ match setup කියන එකයි.
+<<785>>
+«setupMatch(players)» එකේ කියන්නේ "the given pair of players" කියලා. මේක «p1 |-> p2» pair එකක් හරි players ලා දෙන්නෙක්ගේ set එකක් හරි වෙන්න පුළුවන්. එකක් තෝරගෙන ඒ විදිහටම දිගටම කරන්න.
+<<790>>
+invariant එකට "කෙනෙකුට හරියටම matches 6 යි" කියලා දාන එක: එතකොට initial state එක (matches 0 ක්) invalid වෙලා initialisation fail වෙනවා.
+<<793>>
+"already scheduled" ද කියලා check කරද්දී reversed pair එක අමතක වෙන එක.
+<<795>>
+happy path එක විතරක් test කරන එක. marks ලැබෙන්නේ operation එක ගානේ, ඒ නිසා file එකේ අග තියෙන test-table comment එකක, **හැම** error case එකක්ම හරියට report වෙනවා කියලා පෙන්නන්න.
+<<796>>
+files එකකට වඩා submit කරන එක. brief එකේ ඉල්ලන්නේ තනි .mch එකක්.
+<<798>>
+«teamOf : PLAYERS +-> TEAMS» එක්ක, හැම player කෙනෙක්ම map වෙන්නේ **උපරිම එක** team එකකට, ඒ නිසා "කිසිම player කෙනෙක් teams දෙකක නෑ" කියන එක type එකෙන්ම hold වෙනවා. ඒක partial වෙන්නේ team selection එක අතරතුර සමහර players ලාට තවම team එකක් නැති නිසයි.
+<<800>>
+undo එකෙන් **අලුත්ම** match එක අයින් කරනවා, nextGame එකෙන් **first** එක play කරනවා, ඒ නිසා order එක වැදගත්. set එකක order එකක් නෑ. sequence එකේ positions 1..n වලින් scheduling order එක record කරගන්නවා.
+<<808>>
+call එකට කලින්, හරියටම එක team එකක members ලා ඉන්නවා. අලුත් players ලා හතර දෙනා ඉල්ලපු team එකට එකතු වෙනවා, තවමත් team එකක් නැති හැම player කෙනෙක්ම හිස්ව තියෙන අනිත් team එකට එකතු වෙනවා, phase එක match setup බවට පත් වෙනවා, ඒ වගේම report එක teamsCompleted වෙනවා. මේ හැමදේම පරණ values පාවිච්චි කරලා parallel විදිහට සිද්ධ වෙනවා.
+<<814>>
+ඔයාගේ test table එක පෙන්නන්න: success case එකක් සහ error report එකකට එක case එක ගානේ (reversed pair එක ඇතුළුව already scheduled, same team, player full, teams full), කලින් සහ පස්සේ state එකත් එක්ක.
+<<818>>
+ඉස්සරහින් games play වේගෙන යද්දී ඒකෙන් list එකේ අගින් schedule කරපු game එකක් delete කරයි, එතකොට play කරපු schedule එක proceed එකෙන් check කරපු එක නෙවෙයි වෙන්නේ.

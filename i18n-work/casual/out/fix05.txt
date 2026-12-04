@@ -1,0 +1,52 @@
+<<332>>
+එක එක output එකට එන arrows ගාණ පෙන්නන diagram තුනක්: injective නම් එකකට 0 ක් හෝ 1 ක් (එක y එකකට උපරිම එක x එකයි), surjective නම් එකකට 1 ක් හෝ ඊට වැඩියෙන් (අඩුම තරමේ එකක්වත්), bijective නම් එකකට හරියටම 1 ක් තියෙනවා.
+<<333>>
+එක එක y එකට එන arrows ගාණ ගැන බලන්න: උපරිම එකක් නම් injective, අඩුම තරමේ එකක්වත් නම් surjective, හරියටම එකක් නම් bijective.
+<<334>>
+[[Injective]]: එකම function value එක එක පාරකට වඩා එන්නේ නෑ. හැම y එකකටම f(x)=y වෙන x තියෙන්නේ **උපරිම එකක්** විතරයි. [[Surjective]]: තියෙන්න පුළුවන් හැම value එකම එනවා. හැම y එකකටම **අඩුම තරමේ එක** x එකක්වත් තියෙනවා. [[Bijective]]: **හරියටම එකක්** තියෙනවා.
+<<335>>
+Cheat sheet: >+->> කියන arrow එකේ tail එක, bar එක සහ double head එක පැහැදිලි කරලා තියෙනවා, ඒ වගේම arrows අටේම table එකකුත් තියෙනවා.
+<<336>>
+Tail > = injective, bar + = partial, double head >> = surjective.
+<<337>>
+Arrows කියවන විදිහ: arrow එකට **කලින්** «>» තියෙනවා නම් (tail එක) ඒක injective, arrow එකට **පස්සේ** «>» තියෙනවා නම් (double head එක) ඒක surjective, සහ මැද «+» bar එකක් තියෙනවා නම් ඒක partial. එතකොට «>+->» = injective partial, «-->>» = surjective total, «>->>» = bijective.
+<<338>>
+>+->> කියන arrow එක තැන් අනුව පාට කරලා තියෙනවා: මුල තියෙන > එකෙන් injective කියන එකත්, මැද තියෙන + එකෙන් partial කියන එකත්, අග තියෙන >> එකෙන් surjective කියන එකත් අදහස් වෙනවා. පහළින්: -->, +->, >->, -->>, >->> සහ <-> කියන ඒවා ඒවයේ නම් එක්ක තියෙනවා.
+<<339>>
+මුලට IN, අගට ONTO, + කියන්නේ සමහර ඒවා මගහැරෙනවා කියන එකයි.
+<<340>>
+**මතක තියාගන්න trick එක: හැම arrow එකක්ම «-->» එකෙන් හදාගන්න**. නිකම්ම arrow එක තමයි total function එක: හැම input එකක්ම හරියටම එක output එකකට යනවා. ඊට පස්සේ තැන් තුනට කෑලි තුනක් වෙනකම් එකතු කරන්න පුළුවන්. **මුල:** «>» tail එකක් තියෙනවා නම් injective (**IN**put පැත්තට තමයි **IN**jective යන්නේ). **මැද:** «+» bar එකක් තියෙනවා නම් partial (කැඩිච්ච පාරක් වගේ + එකෙන් ඉර හරහා කැපිලා තියෙන නිසා සමහර inputs එහා පැත්තට යන්නේ නෑ). **අග:** «>>» double head එකක් තියෙනවා නම් surjective ("onto": වැඩිපුර head එක හැම target එකකටම වදිනවා). bijection එකක් කියන්නේ injective + surjective නිසා **දෙපැත්තම** mark කරලා තියෙනවා: «>->>». «<->» (දෙපැත්තටම arrows තියෙන එක) කියන්නේ function rules මොකුත් නැති සාමාන්‍ය relation එකක්. එකක් කියවන්න ඕන වුණාම, මේ තැන් තුන චෙක් කරන්න. උදාහරණයක් විදිහට, «>+->>» එකේ තැන් තුනම mark කරලා තියෙන නිසා, ඒක injective, partial සහ surjective වෙනවා. මෙහෙම කියන්න: **මුලට IN, අගට ONTO, + කියන්නේ සමහර ඒවා මගහැරෙනවා කියන එකයි.**
+<<341>>
+ඔයාට ඕනේ
+<<342>>
+මුල
+<<343>>
+මැද
+<<344>>
+අග
+<<345>>
+Arrow එක
+<<346>>
+total function එක
+<<347>>
+partial function එක
+<<348>>
+total injection එක
+<<349>>
+partial injection එක
+<<350>>
+total surjection එක
+<<351>>
+partial surjection එක
+<<352>>
+**bijection එක**
+<<353>>
+Arrows අටේම (<->, +->, -->, >+->, >->, +->>, -->>, >->>) නම් සහ ඒ එක එකක් function එකක්ද, total ද, injective ද සහ surjective ද කියලා පෙන්නන table එකක්.
+<<354>>
+එක එක arrow එකෙන් properties set එකක් අනිවාර්යයෙන් තියෙනවා කියලා පොරොන්දු වෙනවා; හිස් තැනක් කියන්නේ ඒක පොරොන්දු වෙලා නෑ කියන එක මිසක් තහනම් කියන එක නෙවෙයි.
+<<355>>
+සම්පූර්ණ ASCII list එක: «<->» relation · «+->» partial · «-->» total · «>+->» partial injection · «>->» total injection · «+->>» partial surjection · «-->>» total surjection · «>->>» bijection.
+<<356>>
+Arrow diagrams තුනක්. f(x) = 2 * x: 0, 1, 2, 3 කියන ඒවා 0, 2, 4, 6 වලට යනවා, ඒ වගේම 1, 3, 5 කියන ඔත්තේ outputs වලට කවදාවත් වදින්නේ නෑ, ඒ නිසා total සහ injective වුණාට surjective නෙවෙයි. f(x) = x / 2 පහළට round කරලා: 0 සහ 1 කියන ඒවා 0 ට යනවා, 2 සහ 3 කියන ඒවා 1 ට යනවා, 4 සහ 5 කියන ඒවා 2 ට යනවා, ඒ නිසා total සහ surjective වුණාට injective නෙවෙයි. min(S): empty set එකට output එකක් නෑ, ඒ වගේම {1, 2} සහ {1, 3} කියන sets දෙකම 1 ට යනවා, ඒ නිසා total නෙවෙයි, injective නෙවෙයි, හැබැයි surjective වෙනවා.
+<<357>>
+රතු පාටින් mark කරලා තියෙන්නේ rule එකක් කැඩෙන තැන්: කවදාවත් වදින්නේ නැති ඔත්තේ ඉලක්කම් (2 * x), inputs දෙකක් 1 ට වැටෙන එක (x / 2), සහ output එකක් නැති empty set එක (min).

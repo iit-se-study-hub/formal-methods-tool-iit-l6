@@ -1,0 +1,8 @@
+<<9238>>
+Theme
+<<9239>>
+White theme
+<<9240>>
+Blue theme
+<<9241>>
+OLED black theme

@@ -1,0 +1,293 @@
+{
+  "_note": "Wording fixes from the user, applied by build-si.js after Gemini's text. SI: [data path, from, to] (from = null replaces the whole text). UI: English label -> Sinhala.",
+  "SI": [
+    [
+      "MACHINES.0.chunks.6.n",
+      "මතක තබා ගන්න",
+      "මතක තියා ගන්න"
+    ],
+    [
+      "MACHINES.0.chunks.0.n",
+      "Student.mch වෙන්නම ඕනෙ",
+      "Student.mch වෙන්න ඕන"
+    ],
+    [
+      "CW.master.0.use",
+      null,
+      "Sets & constants වලට"
+    ],
+    [
+      "CW.master.1.use",
+      null,
+      "Variables & invariant වලට"
+    ],
+    [
+      "CW.master.2.use",
+      "operations 7 ම",
+      "operations 7 ටම"
+    ],
+    [
+      "CW.master.4.use",
+      null,
+      "Team members, checks, playerScores වලට"
+    ],
+    [
+      "CW.master.5.use",
+      null,
+      "nextGame scores, setPlayers වලට"
+    ],
+    [
+      "CW.master.6.use",
+      null,
+      "Match order: setupMatch, undo, nextGame වලට"
+    ],
+    [
+      "CW.master.7.use",
+      "බිංදු ලකුණු (zero scores)",
+      "බිංදු ලකුණු (zero scores) වලට"
+    ],
+    [
+      "CW.master.8.use",
+      "proceed ගේ කොන්දේසි, helper counts",
+      "proceed ගේ කොන්දේසි, helper counts වලට"
+    ],
+    [
+      "CW.master.9.use",
+      "ඔප්පු කිරීම (Proving)",
+      "ඔප්පු කිරීමට (Proving)"
+    ],
+    [
+      "CW.steps.2.choices.2",
+      "පිළිවෙළ නැති වී යනවා",
+      "පිළිවෙළ නැති වෙලා යනවා"
+    ],
+    [
+      "MACHINES.2.chunks.4.n",
+      "IF එකක් දාලා මේක දියුණු කරනවා",
+      "IF එකක් දාලා මේක improve කරනවා"
+    ],
+    [
+      "LESSONS.8.pts.7.t",
+      "අසමත්",
+      "failed"
+    ],
+    [
+      "LESSONS.8.pts.7.fig.alt",
+      "අසමත්",
+      "failed"
+    ],
+    [
+      "MACHINES.2.chunks.2.n",
+      "අසමත්",
+      "failed"
+    ],
+    [
+      "LESSONS.3.pts.4.t",
+      null,
+      "«A = {1,2,3,4,5}», «B = {1,4}» එක්ක:\n«3 : A» (3 is an element of A) හැබැයි «3 /: B» (3 is not an element of B);\n«B <<: A» (strict subset) (ඒ නිසා «B <: A» ත් වෙනවා);\n«A /<: B» (not a subset);\n«A <: A» (subset) හරි වුණාට «A <<: A» (not a strict subset) වැරදියි (false)."
+    ],
+    [
+      "DRILL.0.q",
+      null,
+      "A = {1,…,8},\nB = {1,4,7,9,10},\nC = {2,4,6},\nD = 1..12.\n\ncard(B),\nC /\\ 1..5,\nB \\/ C සහ\nA - B වල අගයන් හොයන්න."
+    ],
+    [
+      "DRILL.1.q",
+      null,
+      "ඒ sets ටිකමයි.\n\nC = {2,4,6} සඳහා POW(C) ලියන්න."
+    ],
+    [
+      "DRILL.2.q",
+      null,
+      "හරිද වැරදිද:\n  5 : D,\n  4 : B,\n  A <: D,\n  B <: A,\n  C <<: B,\n  {2,4} : POW(C)."
+    ],
+    [
+      "DRILL.4.q",
+      null,
+      "A = {1..10},\nB = {2,4,6,8,10},\nC = {3,4,5,6}.\n\nB ∩ C සහ\nA − B වල අගයන් හොයන්න."
+    ],
+    [
+      "DRILL.5.q",
+      null,
+      "ඒ sets ටිකමයි.\n\ncard(B * C) කියන්නේ කීයද?"
+    ],
+    [
+      "DRILL.6.q",
+      null,
+      "ඒ sets ටිකමයි.\n\ncard({B, C}) කියන්නේ කීයද?"
+    ],
+    [
+      "DRILL.7.q",
+      null,
+      "C = {3,4,5,6}.\n\nPOW(C) එකේ elements කීයක් තියෙනවද?\nකීපයක් list කරන්න."
+    ],
+    [
+      "DRILL.8.q",
+      null,
+      "Prime = {21,31},\nOdd = {31,33,52,72,13}.\n\nPrime ∩ Odd,\nOdd − Prime,\ncard(Prime ∪ Odd),\ncard({Prime, Odd}) වල අගයන් හොයන්න."
+    ],
+    [
+      "DRILL.9.q",
+      null,
+      "M = {x | x:NAT & x<=15 & x mod 3 = 0},\nN = {y | y:NAT & y<=15 & y mod 2 = 1}.\n\nM සහ N ලැයිස්තුගත කරන්න."
+    ],
+    [
+      "DRILL.10.q",
+      null,
+      "හරිද වැරදිද:\n  (a) min(M) < max(N)\n  (b) P = {{2,4},{4,6,8},{8,10,12}} සඳහා ⋂P = {4}\n  (c) (3 : M) & (3 /: N)"
+    ],
+    [
+      "DRILL.11.q",
+      null,
+      "හරිද වැරදිද:\n  (d) min(M) = min(N) හෝ 3..9 <: N \\/ M\n  (e) (M − N) /= (N − M)"
+    ],
+    [
+      "DRILL.12.q",
+      null,
+      "ParkingLot PROPERTIES:\n  «4 <= card(VEHICLES) &»\n  «MaxParkingSpots : NAT1 &»\n  «MaxParkingSpots < card(VEHICLES) &»\n  «QueueLimit : NAT1 &»\n  «QueueLimit <= MaxParkingSpots * 3»\n\nමේක සාමාන්‍ය ඉංග්‍රීසියෙන් කියන්නේ කොහොමද?"
+    ],
+    [
+      "DRILL.13.q",
+      null,
+      "ParkingLot INVARIANT:\n  «parkedVehicles <: VEHICLES &»\n  «waitingQueue <: VEHICLES &»\n  «parkedVehicles /\\ waitingQueue = {} &»\n  «card(parkedVehicles) <= MaxParkingSpots &»\n  «card(waitingQueue) <= QueueLimit»\n\nසාමාන්‍ය ඉංග්‍රීසියෙන්?"
+    ],
+    [
+      "DRILL.17.q",
+      null,
+      "PaperRound Exercise 1.6:\nගෙදරට papers ලැබෙනවා නම් 1 output කරන «ans <-- getsPapers(houseNumber)» එක add කරන්න."
+    ],
+    [
+      "DRILL.19.q",
+      null,
+      "Test table එක:\nhouseNumbers = {1,5,10} වෙලාවක PaperRound එකට add(0) කෝල් කළොත් මොකද වෙන්නේ?"
+    ],
+    [
+      "DRILL.20.q",
+      null,
+      "Tutorial 3.5:\nපත්‍ර ලැබෙන ගෙවල් වලට විතරයි මැගසින් එකක් ලැබෙන්න පුළුවන්.\n\nඒක invariant පේළියක් විදිහට ලියන්න."
+    ],
+    [
+      "DRILL.21.q",
+      null,
+      "Tutorial 3.7:\nඩිලිවරි යන්න පුළුවන් උපරිම ගෙවල් 10 කටයි.\n\nමොනවද වෙනස් වෙන්නේ?"
+    ],
+    [
+      "DRILL.23.q",
+      null,
+      "Favourites:\ngetFavouriteColor(person) ලියන්න, ඒකෙන් ඔවුන්ගේ හැම පාටක්ම දෙනවා."
+    ],
+    [
+      "DRILL.25.q",
+      null,
+      "Favourites:\nupdateFavourites(person, color) ලියන්න, ඒකෙන් ඔවුන්ගේ කලින් පාටවල් වෙනුවට අලුත් ඒවා දානවා."
+    ],
+    [
+      "DRILL.26.q",
+      null,
+      "Favourites:\ngetPeopleWithColors(colors) මගින් සමහර පාට වලට අදාළ maplets ඔක්කොම දෙනවා."
+    ],
+    [
+      "DRILL.27.q",
+      null,
+      "Favourites = {Alice|->Black,\n  Alice|->Green,\n  Bob|->Green,\n  Diane|->Blue}.\n\ndom සහ ran කියන්නේ මොනවද?"
+    ],
+    [
+      "DRILL.28.q",
+      null,
+      "parent : Person <-> Person දීලා තියෙනකොට,\ngrandparent සහ sibling අර්ථ දක්වන්න."
+    ],
+    [
+      "DRILL.30.q",
+      null,
+      "owner : CAR <-> PERSON.\n\nFunction එකක්ද? මොන ගුණාංගද තියෙන්නේ?"
+    ],
+    [
+      "DRILL.31.q",
+      null,
+      "child : PERSON <-> PERSON (parent |-> child).\n\nFunction එකක්ද?"
+    ],
+    [
+      "DRILL.32.q",
+      null,
+      "mother : PERSON <-> PERSON (person |-> their mother).\n\nFunction එකක්ද? මොන වර්ගයේ එකක්ද?"
+    ],
+    [
+      "DRILL.33.q",
+      null,
+      "birthday : PERSON <-> DATE.\n\nFunction එකක්ද? මොන වර්ගයේ එකක්ද?"
+    ],
+    [
+      "DRILL.34.q",
+      null,
+      "g එක injective නැති වුණත් සහ f එක surjective නැති වුණත්\nf;g කියන්නේ total, injective සහ surjective එකක්.\n\ng එකෙන් (d,7) අයින් කළොත් මොකද වෙන්නේ?"
+    ],
+    [
+      "DRILL.36.q",
+      null,
+      "A = {a,b,c},\nR = ජෝඩු 9 ම.\n\nEquivalence relation එකක්ද?"
+    ],
+    [
+      "DRILL.37.q",
+      null,
+      "A = {1,2,3},\nR = {(1,1),(2,2),(1,2),(2,1),(1,3),(3,1)}.\n\nEquivalence එකක්ද?"
+    ],
+    [
+      "DRILL.38.q",
+      null,
+      "A = {1,2,3},\nR = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)}.\n\nEquivalence එකක්ද?"
+    ],
+    [
+      "DRILL.40.q",
+      null,
+      "  (A or not B or C) &\n  (not A or D) &\n  B &\n  (C or not D)\nමත DPLL ක්‍රියාත්මක කරන්න."
+    ],
+    [
+      "DRILL.41.q",
+      null,
+      "!(x,y).(x:NAT1 & y:NAT1 & (x mod y)=0 => x>=y).\n\nතේරුම කුමක්ද? සත්‍යද?"
+    ],
+    [
+      "DRILL.42.q",
+      null,
+      "#(x,y).(x:NAT1 & y:NAT1 & (x+1) mod y = 0 & (y+1) mod x = 0).\n\nසත්‍යද?"
+    ],
+    [
+      "DRILL.43.q",
+      null,
+      "B වලින් ලියන්න:\n\"ff : AA +-> BB is surjective\"."
+    ],
+    [
+      "DRILL.44.q",
+      null,
+      "Minefield: adjacent(pp,qq) අර්ථ දක්වන්න.\n\nx සහ y coordinates දෙකේම වෙනස උපරිම 1 ක් වෙන්න ඕනේ."
+    ],
+    [
+      "DRILL.45.q",
+      null,
+      "Graph: symmetric(RR) අර්ථ දක්වන්න,\nහැම ජෝඩුවකම අනිත් පැත්ත (reverse එක) එකතු කරමින්."
+    ],
+    [
+      "DRILL.46.q",
+      null,
+      "colSequence = [red,green,green,blue,red].\n\ncolSequence(4), first සහ last ලබා දෙන්න."
+    ],
+    [
+      "DRILL.47.q",
+      null,
+      "s = [1,2,4,5] වල\n3 වෙනි position එකට 3 දාන්න."
+    ],
+    [
+      "DRILL.49.q",
+      null,
+      "Back එක top එක විදිහට තියෙන,\nsequence එකක store කරපු stack එකක් සඳහා pop ලියන්න."
+    ]
+  ],
+  "UI": {
+    "In plain English": "සරල භාෂාවෙන්",
+    "Design decisions": "Design Decisions"
+  },
+  "UIADD": {
+    "Download all (PDF)": "ඔක්කොම download කරන්න (PDF)",
+    "Every cheat sheet in one PDF, one sheet per page": "හැම cheat sheet එකක්ම එක PDF එකක, පිටුවකට එක sheet එක ගානේ"
+  }
+}

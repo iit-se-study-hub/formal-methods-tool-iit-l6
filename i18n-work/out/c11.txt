@@ -1,0 +1,152 @@
+<<593>>
+මෙතැන «dom = {Alex, Bob, Charles, Ethan}» සහ «ran = {Susan, Janeeta, Lauren, Shelshia}» වෙනවා. මේක **function එකක් නෙවෙයි** (Alex ට අගයන් දෙකක් තියෙනවා), ඒ වගේම මේකේ inverse එකත් function එකක් නෙවෙයි (Shelshia ටත් අගයන් දෙකක් තියෙනවා).
+<<594>>
+Week 4 lecture ක්‍රියාකාරකමට ඔයා දුන්න උත්තරය. ඒක ගොඩක් දුරට හරි, හැබැයි ටෙස්ට් එකේදී දැනන් ඉන්න ඕන වැදගත් bug එකක් ඒකේ තියෙනවා.
+<<595>>
+Relation එකක්, මොකද කෙනෙක්ට කැමතිම පාටවල් කිහිපයක් තියෙන්න පුළුවන් නැත්නම් එකක්වත් නැති වෙන්න පුළුවන්.
+<<596>>
+ජෝඩුවක් එකතු කරන්න union පාවිච්චි කරනවා. කලින්ම තියෙන ජෝඩුවක් ආයೆත් එකතු වෙන එක precondition එකෙන් නවත්තනවා.
+<<597>>
+ජෝඩුවක් අයින් කරන්න set difference පාවිච්චි කරනවා. Relations කියන්නෙත් sets නිසා, set ලකුණු (operators) මේවාටත් වැඩ කරනවා.
+<<598>>
+Domain anti-restriction මගින් වම් පැත්තේ ඒ පුද්ගලයා ඉන්න **හැම** ජෝඩුවක්ම අයින් කරනවා.
+<<599>>
+**Bug එක:** «favColor({person})» කියන එකේදී set argument එකක් එක්ක වරහන් (function application) පාවිච්චි කරලා තියෙනවා. ඔයාට පාවිච්චි කරන්න ඕනේ square brackets වලින් යුත් **relational image** එකයි: «output := favColor[{person}]», මේකෙන් අදාළ පුද්ගලයාගේ පාට වල set එක ලැබෙනවා.
+<<600>>
+Noughts and crosses, කොටු සඳහා ජෝඩු (pairs) සහ එක් එක් ක්‍රීඩකයාගේ ලකුණු සඳහා ජෝඩු වල sets පාවිච්චි කරනවා.
+<<601>>
+Enumerated sets දෙකක්. Tutorial 4 එකෙන් ප්‍රතිඵල set එකක් (Noughts win, Crosses win, Draw, Ongoing) සහ «turn» variable එකක් එකතු කරනවා.
+<<602>>
+බෝඩ් එක කියන්නේ **Cartesian product** එකක්: ජෝඩු (row, column) විදිഹට ලියපු කොටු 9 ක්.
+<<603>>
+දිනන ඉරි කියන්නේ **කොටු වල sets**, ඒ නිසා winningSubsets කියන්නේ sets වල set එකක් (POW(Grid) ඇතුළේ). පේළි කියන්නේ «{r}*(1..3)», තීරු කියන්නේ «(1..3)*{c}», ප්‍රධාන විකර්ණය (main diagonal) කියන්නේ «id(1..3)», සහ අනිත් විකර්ණය අතින් ලැයිස්තුගත කරලා තියෙනවා.
+<<604>>
+හැම ක්‍රීඩකයෙක්ටම තමන්ට අයිති කොටු set එකක් තියෙනවා, ඒ වගේම **කිසිම කොටුවක් දෙන්නටම අයිති නෑ**.
+<<605>>
+PRE එකෙන් කරන්නේ type එක චෙක් කරන එක විතරයි. කෝල් එක නවත්තනවා වෙනුවට, අරන් තියෙන කොටුවක් සඳහා IF එකෙන් Failure එකක් **වාර්තා කරනවා (report කරනවා)**. "කවුරුහරි දිනලා තියෙනවද?" කියලා චෙක් කරන එක වෙන්නේ «#(w).(w : winningSubsets & w <: noughts)» කියන එකයි.
+<<606>>
+Tutorial 5: B වල functions. හැම පවුලේ සාමාජිකයෙක්ටම වයසක් සහ ස්ත්‍රී/පුරුෂ භාවයක් (sex) තියෙනවා, ඒවා domain එක හරියටම පවුල වන partial functions විදිහට save කරලා තියෙනවා.
+<<607>>
+PEOPLE කියන්නේ (පවුලේ අය හෝ වේවා නැතත්) ඉන්න පුළුවන් හැම කෙනෙක්මයි. REPORT වලින් කියන්නේ operations වලින් ආපහු දෙන්න පුළුවන් පණිවිඩයි.
+<<608>>
+ප්‍රධාන අදහස: «age» කියන්නේ PEOPLE වලින් එන **partial** function එකක්, හැබැයි «dom(age) = family» නිසා ඒක පවුල ඇතුළේ **total** වෙනවා. හැම සාමාජිකයෙක්ටම හරියටම එක වයසක් තියෙනවා; පිටස්තරයින්ට වයසක් නෑ.
+<<609>>
+හැම function එකක්ම maplets වල set එකක් විදිහට දීලා තියෙනවා. චෙක් කරන්න: දෙකටම domain එක විදිහට හරියටම පවුලේ සාමාජිකයන් 6 දෙනා ඉන්නවා.
+<<610>>
+L4 උපන්දින රටාව (birthday pattern): maplet එකක් override කරන්න. PRE එකෙන් input එකේ type එක විතරයි චෙක් කරන්නේ; සාමාජිකයන් නොවන අය සඳහා IF එකෙන් error එකක් report කරනවා (බොත්තම් ලොක් කරනවා වෙනුවට).
+<<611>>
+TO DO සඳහා දෙන්න පුළුවන් එක උත්තරයක් (මුල් file එකේ නැහැ). පවුලෙන් **සහ** age හා sex වල domains වලින් ඒ පුද්ගලයා අයින් කරන්න, නැත්නම් «dom(age) = family» කියන එක කැඩෙනවා.
+<<612>>
+දෙන්න පුළුවන් එක උත්තරයක් (මුල් file එකේ නැහැ). ELSIF මගින් error අවස්ථා පිළිවෙළට චෙක් කරනවා. ළමයා තාම domain එකේ නැති නිසා මෙතැනදී union පාවිච්චි කරන එක ආරක්ෂිතයි.
+<<613>>
+දෙන්න පුළුවන් එක උත්තරයක් (මුල් file එකේ නැහැ). «ran(sex)» කියන්නේ පවුල තුළ ඇත්තටම තියෙන ස්ත්‍රී/පුරුෂ භාවයන් වල set එකයි.
+<<614>>
+Lecture එකේ sequence උදාහරණය: ස්වාභාවික සංඛ්‍යා (natural numbers) stack එකක්, sequence එකේ අග කෙළවර (back) top එක විදිහට අරන් තියෙනවා.
+<<615>>
+State එක කියන්නේ හිස්ව පටන් ගන්නා එක sequence එකක්.
+<<616>>
+හිස් sequence එක වන «[]» එක්ක සංසන්දනය කරන්න.
+<<617>>
+Top එක වන අගට (back) append කරන්න.
+<<618>>
+හිස් නැති වෙලාවට විතරයි. «||» වල දෙපැත්තෙන්ම කියවන්නේ **පරණ** stack එකයි, ඒ නිසා අයින් කරන අයිතමය res ට ලැබෙනවා.
+<<619>>
+Chess තරගාවලියේ B specification එක
+<<620>>
+ලකුණු බෙදී යාම (Weighting)
+<<621>>
+මොඩියුලයෙන් 50% ක්
+<<622>>
+සුදුසුකම් ලැබීමේ ලකුණු (Qualifying mark)
+<<623>>
+సමර්පණය (Deliver)
+<<624>>
+Blackboard එකට .mch file එකක් දාන්න ඕනේ
+<<625>>
+අනිවාර්යයි (Must)
+<<626>>
+Atelier B වලින් type-check වෙන්න ඕනේ සහ ProB වලින් animate වෙන්න ඕනේ
+<<627>>
+Viva එක
+<<628>>
+ලකුණු ලැබෙන්නේ ප්‍රධාන වශයෙන්ම ඔයාගේ වැඩේ ඔයා පැහැදිලි කරන විදිහ මතයි
+<<629>>
+Sets සහ constants
+<<630>>
+Variables, invariant, initialisation
+<<631>>
+Enumerated sets සහ PROPERTIES සහිත constants
+<<632>>
+Sets & constants
+<<633>>
+INVARIANT ඇතුළේ variables ට type දාන එක, «& , ; ||» separators, INITIALISATION
+<<634>>
+Variables & invariant
+<<635>>
+Outputs තියෙන operations: «report <-- op(x) = PRE … THEN IF … ELSIF … ELSE … END END»
+<<636>>
+operations 7 ම
+<<637>>
+Total සහ partial functions, bijections («-->», «+->», «>->>»)
+<<638>>
+හැකියාවන් ශ්‍රේණිගත කිරීම (ability ranking), team එකට අයිති වීම, ලකුණු
+<<639>>
+dom, ran, inverse «~», relational image «R[S]», restriction «<|»
+<<640>>
+Team members, checks, playerScores
+<<641>>
+එක අගයක් අලුත් කරන්න override «<+» පාවිච්චි කිරීම (birthday රටාව)
+<<642>>
+nextGame scores, setPlayers
+<<643>>
+Sequences: «[]», «<-», «first», «tail», «front», «ran(s)»
+<<644>>
+Match order: setupMatch, undo, nextGame
+<<645>>
+Cartesian product «*» සහ «card» සමඟ set comprehension «{x | …}»
+<<646>>
+matches ගණන් කිරීම, බිංදු ලකුණු (zero scores)
+<<647>>
+Quantifiers «!(x).(x:S => P)» සහ DEFINITIONS
+<<648>>
+proceed ගේ කොන්දේසි, helper counts
+<<649>>
+Test tables සහ ProB වල animate කිරීම (Eval window එක)
+<<650>>
+හැම operation එකක්ම වැඩ කරනවා කියලා ඔප්පු කිරීම (Proving)
+<<651>>
+Equivalence relations සහ partial orders
+<<652>>
+Viva එකේදී 'stronger than' ගැන කතා කරන්න විතරයි
+<<653>>
+Truth tables, SAT/DPLL, ඇයි formal methods ඕන වෙන්නේ
+<<654>>
+Coursework එකට අවශ්‍ය නැහැ (in class test එකට එන දේවල්)
+<<655>>
+රතු, නිල් සහ කොළ පාට බැබළෙන platforms තුනක්, හැම එකකම පොඩි රූප (figures) ඇතුව, ඊතල වලින් රවුමකට සම්බන්ධ කරලා තියෙනවා.
+<<656>>
+හතර දෙනාගේ team තුනක්, සහ රවුමකට රන් වන phases තුනක්.
+<<657>>
+ਕිසිම B කෝඩ් එකක් ලියන්න කලින් තරගාවලිය හොඳින් තේරුම් ගන්න.
+<<658>>
+Alice (ශක්තිමත්ම) ඉඳන් Louis (දුර්වලම) දක්වා ශ්‍රේණිගත කරපු ක්‍රීඩකයන් 12 දෙනෙක්. Teams 3 ක්: රතු, නිල්, කොළ. Phases 3 ක්: team selection → match setup → game play, ඊට පස්සේ ආපහු team selection වලට.
+<<659>>
+මුලින්ම ගණිතය කරලා බලන්න; ඉවර වුණු schedule එකක් පෙනෙන්නේ කොහොමද කියලා ඒකෙන් කියනවා. Teams දෙකක හැම pair එකක්ම matches **12** බැਗින් ක්‍රීඩා කරනවා, ඒ වගේම teams pairs 3 ක් තියෙනවා, ඉතින් මුළු matches **36 ක්** තියෙනවා. හැම ක්‍රීඩකෙක්ම matches **6 ක්** ක්‍රීඩා කරනවා: ක්‍රීඩකයන් 12 × 6 ÷ match එකකට ක්‍රීඩකයන් 2 = 36 ✓. 4 දෙනෙක් ඉන්න teams දෙකක් අතර সম্ভাব্য pairings 4 × 4 = 16 ක් තියෙනවා; ඒකෙන් ඔයා 12 ක් තෝරගන්නවා.
+<<660>>
+Phase cycle එක (පහළ) ඇඳලා phases අතරට යන්නේ මොන operation එකෙන්ද කියලාမှတ်ہ කරගන්න: «setPlayers» (දෙවෙනි team එක සම්පූර්ණ වුණාම) → match setup, «proceed» → game play, «restart» → team selection.
+<<661>>
+පඩිපෙළක් ළඟ, රූප (figurines), කොඩි සහ කවර (envelopes) දාලා තියෙන විවෘත පෙට්ටි.
+<<662>>
+ස්ථාවර දේවල් sets සහ constants බවට පත් වෙනවා: පෙට්ටි කියන්නේ enumerated sets, පඩිපෙළ කියන්නේ හැකියාවන් ශ්‍රේණිගත කිරීම (ability ranking).
+<<663>>
+SETS සහ CONSTANTS
+<<664>>
+ක්‍රීඩකයන්, ඔවුන්ගේ සාපේක්ෂ හැකියාව, team එකේ নাম, phases, සහ operations වලින් report කරන පණිවිඩ නිරූපණය කරන්න.
+<<665>>
+නම් වල ස්ථාවර ලැයිස්තುವක් තියෙන හැමදේම **enumerated set** එකක් බවට පත් වෙනවා. "Ability" කියන්නෙත් ස්ථාවර දෙයක්, ඒ නිසා PROPERTIES වල විස්තර කරපු **constant** එකක් වෙනවා.
+<<666>>
+**Ability, option A (නිර්දේශිතයි):** ක්‍රීඩකයන්ගේ ඉඳන් 1..12 දක්වා යන constant ranking function එකක්, මෙතැන 1 = ශක්තිමත්ම. මේක **bijection** එකක්: හැම ක්‍රීඩකෙක්ටම හරියටම එක rank එකක් තියෙනවා වගේම හැම rank එකක්ම අයිති හරියටම එක ක්‍රීඩකෙක්ටයි. "p beats q" කියන එකෙන් කියන්නේ "p ගේ rank එක < q ගේ rank එක" කියන එකයි.
+<<667>>
+**Ability, option B:** හැම (stronger, weaker) ජෝඩුවක්ම ලැයිස්තුගත කරපු constant relation එකක් «stronger : PLAYERS <-> PLAYERS». ඒ කියන්නේ ලියන්න ජෝඩු 66 ක් තියෙනවා, ඒ නිසා ඔයා මේක තෝරගන්නවා නම් set comprehension එකක් පාවිච්චි කරලා ranking එකෙන් මේක හදාගන්න.
+<<668>>
+**REPORT set:** failure හේතුවක් සඳහා පණිවිඩයක්, plus «success» සහ «teamsCompleted» (brief එකේ නම් කරලා තියෙනවා). වෙනස් පණිවිඩ නිසා ඔයාගේ test table එක සහ viva එක ගොඩක් පැහැදිලි වෙනවා.

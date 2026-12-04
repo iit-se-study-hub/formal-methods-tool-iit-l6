@@ -1,0 +1,50 @@
+<<173>>
+features (from L3 slide 11)
+<<174>>
+Restriction is a gate on a belt of pairs: only the pairs that match go through, and R[A] then keeps just the right-hand values.
+<<175>>
+A <| R keeps pairs whose LEFT is in A. R |> B keeps pairs whose RIGHT is in B. <<| and |>> do the opposite (remove). R[A] gives just the right-hand values reached from A.
+<<176>>
+A funnel letting only some cards through, next to the features sheet filtered two ways: animal is Crocodile keeps the two Crocodile rows; feature is Wings keeps Bat and Moth. Anti-restriction is the same filter set to is NOT.
+<<177>>
+Restriction filters on one column and keeps whole rows; anti-restriction (<<|, |>>) removes the matches instead.
+<<178>>
+Think of a spreadsheet with two columns (animal, feature). **Restriction** is a filter. Filter on the left column, or filter on the right column. **Anti-restriction** is the same filter set to "is NOT".
+<<179>>
+Four cards: A <| R and A <<| R test the left value x (set on the left); R |> B and R |>> B test the right value y (set on the right). A double bar means remove.
+<<180>>
+The set sits on the side of the pair you test; a double bar turns keep into remove.
+<<181>>
+Memory trick from the study notes: the **arrow points at the side the set sits on**. In «A <| R» the set A sits on the left, so you filter by the left value. In «R |> B» the set B sits on the right, so you filter by the right value. A double bar «<<|» / «|>>» means "remove".
+<<182>>
+The features table filtered by {Crocodile} <| features: the two Crocodile rows are kept and the Lion, Bat and Moth rows are struck out, giving {Crocodile |-> Teeth, Crocodile |-> Scales}.
+<<183>>
+Keep each pair whose left value is in A.
+<<184>>
+[[Domain restriction]] «A <| R»: keep pairs x|->y where **x ∈ A**. «{Crocodile} <| features = {Crocodile|->Teeth, Crocodile|->Scales}».
+<<185>>
+The features table filtered by features |> {Wings}: only the Bat and Moth rows are kept, giving {Bat |-> Wings, Moth |-> Wings}.
+<<186>>
+Keep each pair whose right value is in B.
+<<187>>
+[[Range restriction]] «R |> B»: keep pairs where **y ∈ B**. «features |> {Wings} = {Bat|->Wings, Moth|->Wings}».
+<<188>>
+The features table filtered by {Crocodile, Bat} <<| features: the Crocodile and Bat rows are struck out, leaving {Lion |-> Teeth, Moth |-> Wings}.
+<<189>>
+Drop each pair whose left value is in A; keep the rest.
+<<190>>
+[[Domain anti-restriction]] «A <<| R»: keep pairs where x is **NOT** in A. «{Crocodile, Bat} <<| features = {Lion|->Teeth, Moth|->Wings}».
+<<191>>
+Four copies of the features arrow diagram, each keeping different arrows in green for <|, |>, <<| and |>>.
+<<192>>
+Green arrows are the pairs each operator keeps.
+<<193>>
+[[Range anti-restriction]] «R |>> B»: keep pairs where y is **NOT** in B. «features |>> {Teeth, Wings} = {Crocodile|->Scales}».
+<<194>>
+Notebook sketch: {Lion, Moth} <| features gives two pair cards; features[{Lion, Moth}] gives a bag holding Teeth and Wings.
+<<195>>
+<| keeps pairs; R[A] keeps only the right-hand values.
+<<196>>
+[[Relational image]] «R[A]» gives **only the y values** reached from A, not pairs. «features[{Crocodile}] = {Teeth, Scales}», «features[{Lion, Moth}] = {Teeth, Wings}».
+<<197>>
+prj1(France |-> French) = France and prj2 = French. An 8 × 8 grid with Row1 = {1} <| Grid shaded along row 1 and Column3 = Grid |> {3} shaded down column 3, meeting at cell (1, 3).

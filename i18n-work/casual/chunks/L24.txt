@@ -1,0 +1,50 @@
+<<654>>
+Left: slots 1 to 3 holding a, b, c. Right: the union of [1,3,5] and [2,4,5] leaves two values in slots 1 and 2.
+<<655>>
+A sequence is position |-> value; \/ can put two values at one position.
+<<656>>
+A sequence **is a function** «NAT1 +-> S» whose domain is exactly «1..n». So «seq(S) = {f | f : NAT1 +-> S & dom(f) = 1..card(f)}». «[a,b,c]» is just «{1|->a, 2|->b, 3|->c}».
+<<657>>
+colSequence = [red, green, green, blue, red] as five coloured cells labelled position 1 to 5, with arrows: colSequence(1) = red, colSequence(4) = blue, first(colSequence) = red, last(colSequence) = red.
+<<658>>
+s(i) reads position i; first and last are the two ends.
+<<659>>
+Access by position, like any function: if «colSequence = [red,green,green,blue,red]» then «colSequence(1) = red», «colSequence(4) = blue», «first(colSequence) = red», «last(colSequence) = red».
+<<660>>
+s = [4, 8, 15, 16, 23] with card(s) = 5: first(s) = s(1) = 4 and last(s) = s(5) = 23. Below, for s = [] with card 0, first([]) and last([]) are undefined.
+<<661>>
+last uses card(s) as the final position. For [] there is no position 1, so first and last are undefined.
+<<662>>
+In general «first(s) = s(1)» and «last(s) = s(card(s))». None of these are defined for «[]».
+<<663>>
+s = [3, 1, 2]. By position: first = 3 (left end), last = 2 (right end). By value, shown as bars: max = 3, min = 1.
+<<664>>
+first and last look at where an item sits; min and max look at how big it is.
+<<665>>
+"How do first/last differ from min/max?" **first/last** are about **position**; **min/max** are about **value**. In [3,1,2], first = 3 but min = 1.
+<<666>>
+Is [1,2,1] in iseq(NAT)?
+<<667>>
+No. «iseq» means no value repeats, and 1 appears twice.
+<<668>>
+front, tail, insert, and a stack machine
+<<669>>
+A stack of plates: you only add or remove at the top. Using the end of a sequence as the top gives a stack.
+<<670>>
+front(s) drops the last item, tail(s) drops the first. x -> s adds at the front, s <- y adds at the back. Stack: push = stack <- num, pop = front(stack) || res := last(stack).
+<<671>>
+s = [2, 3, 5, 7, 11]. front(s) crosses out the last cell, giving [2, 3, 5, 7]; tail(s) crosses out the first, giving [3, 5, 7, 11]. Both are undefined for [].
+<<672>>
+front drops the last element, tail drops the first; both shorten s by one and need s /= [].
+<<673>>
+«front(s)» is s **without its last** element; «tail(s)» is s **without its first**. «front([2,3,5,7,11]) = [2,3,5,7]», «tail([2,3,5,7,11]) = [3,5,7,11]». Both are undefined for «[]».
+<<674>>
+A train whose engine is the head (2) followed by carriages 3, 5, 7, 11. tail(s) uncouples the engine, leaving [3, 5, 7, 11]; front(s) uncouples the last carriage, leaving [2, 3, 5, 7].
+<<675>>
+tail is everything after the head; front is everything except the last carriage.
+<<676>>
+Memory trick: **tail** sounds like "the rest after the head", so the head (first) is gone. **front** is "everything at the front", so the last one is gone.
+<<677>>
+Left: s = [2, 3, 5, 7, 11] as pairs; dom(s) - {5} = {1, 2, 3, 4}, so <| keeps the first four pairs, giving [2, 3, 5, 7]. Right: succ maps each position i to i+1, then s looks it up: 1→2→3, 2→3→5, 3→4→7, 4→5→11, and 5→6 has no value, giving [3, 5, 7, 11].
+<<678>>
+front restricts s to every position except the last; tail shifts every position down by one with succ, then reads s.

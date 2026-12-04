@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Lab · FM Rehearsal</title>
+<script>
+/* Follow the theme picked on the main site (same origin, same key). */
+(function () { function apply() { try { var t = JSON.parse(localStorage.getItem("fmr:theme")); if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); } catch (e) {} }
+  apply(); window.addEventListener("storage", function (e) { if (e.key === "fmr:theme") apply(); }); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Same tokens and three themes as the main site (index.html). */
+:root {
+  --bg: #F3F5F9; --surface: #FFFFFF; --sunk: #E8ECF3; --line: #D5DCE8;
+  --fg: #0B1220; --muted: #586378; --accent: #1D4ED8; --accent-soft: #DCE6FD;
+  --good: #047857; --good-soft: #D7F2E6; --warn: #B45309; --warn-soft: #FDEBD3; --over: #B91C1C; --over-soft: #FBE3E3; --violet: #7C3AED; --violet-soft: #EDE5FD;
+  --c-red: #FFD7D7; --c-red-i: #7A1010; --c-green: #D3F5DC; --c-green-i: #0E5A26; --c-blue: #D6E4FF; --c-blue-i: #173F8A; --c-yellow: #FFF2B8; --c-yellow-i: #6B5200;
+  --f-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-script: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+  --bg: #262624; --surface: #30302E; --sunk: #1F1E1D; --line: #43423E;
+  --fg: #F2F1EC; --muted: #A8A59C; --accent: #8AB4F8; --accent-soft: #33393F;
+  --good: #34D399; --good-soft: #1F3029; --warn: #F5A524; --warn-soft: #3A2F1E; --over: #F87171; --over-soft: #3A2222; --violet: #B79BFF; --violet-soft: #33294A;
+  --c-red: #4A2424; --c-red-i: #FFB4B4; --c-green: #1E3B29; --c-green-i: #9BE8B4; --c-blue: #1F2D48; --c-blue-i: #A9C6FF; --c-yellow: #423A17; --c-yellow-i: #F7E08A; color-scheme: dark } }
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"], :root[data-theme="blue"] {
+  --bg: #262624; --surface: #30302E; --sunk: #1F1E1D; --line: #43423E;
+  --fg: #F2F1EC; --muted: #A8A59C; --accent: #8AB4F8; --accent-soft: #33393F;
+  --good: #34D399; --good-soft: #1F3029; --warn: #F5A524; --warn-soft: #3A2F1E; --over: #F87171; --over-soft: #3A2222; --violet: #B79BFF; --violet-soft: #33294A;
+  --c-red: #4A2424; --c-red-i: #FFB4B4; --c-green: #1E3B29; --c-green-i: #9BE8B4; --c-blue: #1F2D48; --c-blue-i: #A9C6FF; --c-yellow: #423A17; --c-yellow-i: #F7E08A; color-scheme: dark }
+:root[data-theme="oled"] {
+  --bg: #000000; --surface: #0A0A0B; --sunk: #141416; --line: #26262B;
+  --fg: #F2F2F3; --muted: #9B9BA3; --accent: #60A5FA; --accent-soft: #0F1D33;
+  --good: #34D399; --good-soft: #06231A; --warn: #F5A524; --warn-soft: #261B08; --over: #F87171; --over-soft: #2A0E0E; --violet: #B79BFF; --violet-soft: #1C1430;
+  --c-red: #3A1414; --c-red-i: #FFB4B4; --c-green: #0E2A19; --c-green-i: #9BE8B4; --c-blue: #0F1D33; --c-blue-i: #A9C6FF; --c-yellow: #2E270A; --c-yellow-i: #F7E08A; color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--f-display); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0 }
+.wrap { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700 }
+p { margin: 0 }
+code, .m, pre, .out, input, select { font-family: var(--f-mono); font-variant-ligatures: none }
+code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radius: 5px }
+.btn, button { font: inherit; font-weight: 600; font-size: 13.5px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 13px }
+button:hover { border-color: var(--accent) }
+button:disabled { opacity: .45; cursor: default }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+button.pri { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+input, select { font-size: 14px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-width: 0 }
+
+/* plan bar */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center }
+.clock { font-family: var(--f-mono); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums }
+.clock small { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px }
+.segs { flex: 1 1 300px; display: flex; gap: 3px; height: 26px; min-width: 0 }
+.seg { position: relative; border-radius: 6px; background: var(--sunk); overflow: hidden; font-size: 11px; display: flex; align-items: center; padding: 0 6px; color: var(--muted); white-space: nowrap; cursor: pointer; border: 0 }
+.seg i { position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: .3 }
+.seg span { position: relative }
+.seg.now { outline: 2px solid var(--accent) }
+
+.tabs { display: flex; gap: 2px; background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 3px; overflow-x: auto; margin: 16px 0; max-width: 100% }
+.tab { border: 0; background: none; color: var(--muted); white-space: nowrap }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--surface) }
+.panel { display: grid; gap: 14px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; min-width: 0 }
+.card.guide { border-left: 4px solid var(--accent) }
+.card.check { border-left: 4px solid var(--warn) }
+.eyebrow { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 8px }
+.big { font-family: var(--f-script); font-size: 17px; max-width: 68ch }
+.prose { display: grid; gap: 10px; max-width: 75ch }
+.prose h3 { font-size: 16px; margin-top: 6px }
+.prose ul, .prose ol { margin: 0; padding-left: 22px; display: grid; gap: 4px }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-mono); font-size: 13.5px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--sunk); color: var(--fg) }
+.t { background: var(--good-soft); color: var(--good); border-color: var(--good) }
+.f { background: var(--over-soft); color: var(--over); border-color: var(--over) }
+.verdict { font-family: var(--f-mono); font-weight: 600; padding: 1px 8px; border-radius: 6px; font-size: 13px }
+.out, pre { background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 13.5px; margin: 0 }
+pre.code { white-space: pre; word-break: normal }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-family: var(--f-mono); font-size: 13.5px }
+.kv b { color: var(--muted); font-weight: 400 }
+.tblw { overflow-x: auto }
+table.t2 { border-collapse: collapse; width: 100%; font-size: 14px }
+table.t2 th, table.t2 td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top }
+table.t2 th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em }
+.note { color: var(--muted); font-size: 13.5px }
+.try { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 6px }
+details.ans { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; background: var(--sunk) }
+details.ans summary { cursor: pointer; font-weight: 600; color: var(--accent) }
+details.ans[open] summary { margin-bottom: 6px }
+.qlist { display: grid; gap: 12px }
+.q { display: grid; gap: 6px }
+
+/* DPLL */
+.steps { display: grid; gap: 6px; margin-top: 10px }
+.step { border-left: 4px solid var(--line); padding: 6px 10px; border-radius: 4px; background: var(--sunk) }
+.step.cur { border-left-color: var(--accent); background: var(--accent-soft) }
+.step.k-conflict { border-left-color: var(--over) }
+.step.k-sat { border-left-color: var(--good) }
+.step .cl { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted) }
+/* quantifiers */
+.people { display: flex; flex-wrap: wrap; gap: 10px }
+.person { display: grid; justify-items: center; gap: 2px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--sunk); min-width: 64px; font-size: 13px }
+.person.yes { border-color: var(--good) }
+.person.outside { border-style: dashed }
+.person .face { font-size: 24px; line-height: 1 }
+.setbox { border: 2px solid var(--accent); border-radius: 18px; padding: 14px 12px 12px; position: relative }
+.setbox::before { content: "S = CLASS"; position: absolute; top: -11px; left: 14px; background: var(--surface); padding: 0 6px; font-family: var(--f-mono); font-size: 12px; color: var(--accent) }
+table.dv { border-collapse: collapse; font-family: var(--f-mono) }
+table.dv td, table.dv th { border: 1px solid var(--line); padding: 6px 12px; text-align: center }
+table.dv tr.hit td { background: var(--good-soft) }
+table.dv td.colhit { box-shadow: inset 0 -3px 0 var(--good) }
+/* sequences */
+.train { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; min-height: 60px }
+.car { display: grid; justify-items: center; gap: 2px; background: none; border: 0; padding: 0; border-radius: 8px }
+.car .box { min-width: 46px; height: 38px; border-radius: 8px; display: grid; place-items: center; font-family: var(--f-mono); font-weight: 600; border: 2px solid var(--fg); padding: 0 6px; background: var(--surface) }
+.car .pos { font-size: 11px; color: var(--muted); font-family: var(--f-mono); font-weight: 400 }
+.car.hl .box { outline: 3px solid var(--accent); outline-offset: 2px }
+.car.keep .box { background: var(--good-soft) }
+.car.drop .box { background: var(--warn-soft) }
+.c-red { background: var(--c-red) !important; color: var(--c-red-i) } .c-green { background: var(--c-green) !important; color: var(--c-green-i) }
+.c-blue { background: var(--c-blue) !important; color: var(--c-blue-i) } .c-yellow { background: var(--c-yellow) !important; color: var(--c-yellow-i) }
+.stackv { display: flex; flex-direction: column-reverse; gap: 4px; align-items: center; min-height: 170px; border: 2px solid var(--line); border-top: none; border-radius: 0 0 14px 14px; padding: 8px; width: 140px }
+.plate { width: 110px; height: 28px; border-radius: 14px; background: var(--accent-soft); border: 2px solid var(--accent); display: grid; place-items: center; font-family: var(--f-mono); font-weight: 600 }
+.plate.top { background: var(--accent); color: var(--surface) }
+.log { max-height: 220px; overflow: auto }
+/* relations */
+.rgrid { border-collapse: collapse; font-family: var(--f-mono) }
+.rgrid th { padding: 6px 10px; color: var(--muted); font-weight: 600 }
+.rgrid td { padding: 3px }
+.rgrid td button { width: 64px; height: 40px; border-radius: 8px; font-family: var(--f-mono); font-size: 12.5px; padding: 0; background: var(--sunk); color: var(--muted) }
+.rgrid td button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+.rgrid td.diag button { border-style: dashed }
+.props { display: grid; gap: 6px }
+.prop { display: grid; grid-template-columns: 130px auto minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 14px }
+.map { display: grid; gap: 10px }
+.map .top { border: 2px solid var(--accent); border-radius: var(--r); padding: 12px; background: var(--accent-soft); display: grid; gap: 8px; justify-items: center }
+.pill { border-radius: 999px; padding: 6px 14px; font-weight: 700; color: var(--surface) }
+.map .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px }
+.map .box2 { border: 2px solid; border-radius: var(--r); padding: 12px; display: grid; gap: 4px; text-align: center }
+.map .extra { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px }
+.map .extra div { background: var(--sunk); border-radius: var(--r); padding: 10px; text-align: center }
+svg text { font-family: var(--f-display) }
+@media (max-width: 560px) { .prop { grid-template-columns: 1fr auto; } .prop .why { grid-column: 1 / -1 } }
+@media (prefers-reduced-motion: no-preference) { .seg i { transition: width .5s } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <div class="clock" id="clock">2:00:00<small>left</small></div>
+  <div class="row"><button id="tStart" class="pri">Start 2h plan</button><button id="tReset">Restart</button></div>
+  <div class="segs" id="segs"></div>
+</div></div>
+
+<div class="wrap">
+  <header style="padding-top:16px;display:grid;gap:6px">
+    <div class="eyebrow" style="margin:0">Lectures 4, 5 & 7 · hands-on</div>
+    <h1 style="font-size:26px">Study lab</h1>
+    <p class="note">Each tab has a plain-words guide, simulations to play with, and check questions with hidden answers. The bar at the top is a 2-hour plan for topics 19–23; the Relations tab is extra.</p>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Lab topics"></nav>
+
+  <!-- ================= RELATIONS (L4 topic 17) ================= -->
+  <section class="panel" id="p-rel" data-tab hidden>
+    <div class="card"><div class="eyebrow">Topic 17 · the idea</div>
+      <p class="big">A relation on one set is a set of <b>arrows between dots</b>. The pair <code>(Ann, Bob)</code> means "an arrow from Ann to Bob". Each property is one rule about the arrows. Learn the 4 tests, then combine them two ways.</p>
+    </div>
+
+    <div class="card"><div class="eyebrow">Page map · what belongs to what</div>
+      <div class="map">
+        <div class="top"><div class="eyebrow" style="margin:0">Step 1 · learn the 4 tests</div>
+          <div class="row" style="justify-content:center"><span class="pill" style="background:var(--accent)">Reflexive</span><span class="pill" style="background:var(--good)">Symmetric</span><span class="pill" style="background:var(--warn)">Anti-symmetric</span><span class="pill" style="background:var(--accent)">Transitive</span></div>
+          <span class="note">lesson blocks 1, 2, 3, 7</span></div>
+        <div class="eyebrow" style="margin:0;text-align:center">Step 2 · combine them ↓</div>
+        <div class="two">
+          <div class="box2" style="border-color:var(--good);background:var(--good-soft)"><b style="color:var(--good);font-size:20px">Equivalence</b><span>Reflexive + <b style="color:var(--good)">Symmetric</b> + Transitive</span><b>makes GROUPS</b><span class="note">socks sorted by colour · blocks 4, 5</span></div>
+          <div class="box2" style="border-color:var(--warn);background:var(--warn-soft)"><b style="color:var(--warn);font-size:20px">Partial order</b><span>Reflexive + <b style="color:var(--warn)">Anti-symmetric</b> + Transitive</span><b>makes an ORDER</b><span class="note">socks before shoes · blocks 6, 8, 9</span></div>
+        </div>
+        <div class="extra"><div>Writing it in B · blocks 10–12</div><div>Quiz questions · blocks 13–14</div></div>
+      </div>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · the 4 tests as arrows (Ann, Bob, Cat)</div>
+      <div class="prose">
+        <h3>1. Reflexive: everyone points at themselves</h3>
+        <pre>  ↻        ↻        ↻
+ Ann      Bob      Cat</pre>
+        <p>Every dot needs its loop <code>(x,x)</code>. One missing loop is enough to fail. Real life: "is the same height as".</p>
+        <h3>2. Symmetric: every arrow goes both ways</h3>
+        <pre> Ann ⇄ Bob        Cat</pre>
+        <p>If Ann → Bob then Bob → Ann. Real life: "is married to".</p>
+        <h3>3. Anti-symmetric: no arrow between two different dots goes both ways</h3>
+        <pre> Ann → Bob → Cat</pre>
+        <p>Ann → Bob is fine, but then Bob → Ann is not allowed. Loops are always fine. Real life: "is older than", "≤", "⊆".</p>
+        <h3>4. Transitive: two steps means there must be a direct arrow</h3>
+        <pre> Ann → Bob → Cat
+  └─────────→┘   ← this shortcut must exist</pre>
+        <p>Real life: "is taller than", "is an ancestor of". Not transitive: "is a parent of" (your parent's parent is your grandparent).</p>
+        <h3>Traps</h3>
+        <ul>
+          <li><code>{(1,2),(2,1)}</code> is <b>not</b> transitive: the chain 1→2→1 needs <code>(1,1)</code>.</li>
+          <li>Symmetric and anti-symmetric are <b>not opposites</b>: <code>{(1,1),(2,2)}</code> is both; <code>{(1,2),(2,1),(2,3)}</code> is neither.</li>
+          <li>The empty relation <code>{}</code> is symmetric, anti-symmetric and transitive, but not reflexive.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card"><div class="eyebrow">Sim · build a relation on A = {1, 2, 3} (tap a pair to add or remove it)</div>
+      <div class="row" style="margin-bottom:10px"><span class="note">Load an example:</span>
+        <button data-rel="eq">equivalence</button><button data-rel="po">partial order</button><button data-rel="sym">only symmetric</button><button data-rel="both">loops only</button><button data-rel="none">empty</button></div>
+      <div class="grid2" style="align-items:start">
+        <div class="tblw"><table class="rgrid" id="relGrid"></table><p class="note" style="margin-top:6px">Row = from x, column = to y. Dashed cells are the loops <code>(x,x)</code>.</p></div>
+        <div style="display:grid;gap:10px;min-width:0">
+          <div class="out" id="relSet"></div>
+          <div class="props" id="relProps"></div>
+          <div id="relKind"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · each property in B, and where it is used</div>
+      <div class="tblw"><table class="t2">
+        <tr><th>Property</th><th>B invariant</th><th>Plain words</th><th>Machine that needs it</th></tr>
+        <tr><td>Reflexive</td><td><code>id(A) &lt;: R</code></td><td>all loops are in R</td><td>ProfileVisibility: you can always see your own profile</td></tr>
+        <tr><td>Symmetric</td><td><code>R~ = R</code></td><td>flip every arrow, get the same R</td><td>Friends: add and remove both directions</td></tr>
+        <tr><td>Anti-symmetric</td><td><code>(R /\ R~) &lt;: id(A)</code></td><td>only loops can point both ways</td><td>Company: nobody is their own boss's boss</td></tr>
+        <tr><td>Transitive</td><td><code>(R ; R) &lt;: R</code></td><td>every 2-step path has a direct arrow</td><td>Prerequisites: FM needs Maths needs Logic, so FM needs Logic</td></tr>
+      </table></div>
+      <details class="ans" style="margin-top:10px"><summary>Show the 4 example machines</summary>
+<pre class="code">MACHINE ProfileVisibility                       /* REFLEXIVE */
+  SETS USERS = { Ann, Bob, Cat, Dan }
+  VARIABLES canSee                              /* (x |-> y): x can see y's profile */
+  INVARIANT canSee : USERS &lt;-> USERS &amp; id(USERS) &lt;: canSee
+  INITIALISATION canSee := id(USERS)
+  OPERATIONS
+    Share( owner, viewer ) =
+      PRE owner : USERS &amp; viewer : USERS
+      THEN canSee := canSee \/ { viewer |-> owner } END ;
+    Block( owner, viewer ) =
+      PRE owner : USERS &amp; viewer : USERS &amp; viewer /= owner   /* can't remove a loop */
+      THEN canSee := canSee - { viewer |-> owner } END
+END
+
+MACHINE Friends                                 /* SYMMETRIC */
+  SETS USERS = { Ann, Bob, Cat, Dan }
+  VARIABLES friends
+  INVARIANT friends : USERS &lt;-> USERS &amp; friends~ = friends
+  INITIALISATION friends := {}
+  OPERATIONS
+    AddFriend( u1, u2 ) =
+      PRE u1 : USERS &amp; u2 : USERS &amp; u1 /= u2
+      THEN friends := friends \/ { u1 |-> u2, u2 |-> u1 } END ;   /* BOTH directions */
+    Unfriend( u1, u2 ) =
+      PRE u1 : USERS &amp; u2 : USERS
+      THEN friends := friends - { u1 |-> u2, u2 |-> u1 } END
+END
+
+MACHINE Company                                 /* ANTI-SYMMETRIC */
+  SETS STAFF = { Ann, Bob, Cat, Dan }
+  VARIABLES reportsTo                           /* (x |-> y): x reports to y */
+  INVARIANT reportsTo : STAFF &lt;-> STAFF &amp; (reportsTo /\ reportsTo~) &lt;: id(STAFF)
+  INITIALISATION reportsTo := {}
+  OPERATIONS
+    SetManager( emp, boss ) =
+      PRE emp : STAFF &amp; boss : STAFF &amp; emp /= boss &amp; (boss |-> emp) /: reportsTo
+      THEN reportsTo := reportsTo \/ { emp |-> boss } END
+END
+
+MACHINE Prerequisites                           /* TRANSITIVE */
+  SETS MODULE = { Logic, Maths, Programming, FM }
+  VARIABLES requires                            /* (m |-> p): m requires p */
+  INVARIANT requires : MODULE &lt;-> MODULE &amp; (requires ; requires) &lt;: requires
+  INITIALISATION requires := { Maths |-> Logic, FM |-> Maths, FM |-> Logic }
+  OPERATIONS
+    AddPrereq( m, p ) =
+      PRE m : MODULE &amp; p : MODULE &amp; m /= p
+      THEN requires := closure1( requires \/ { m |-> p } ) END ;  /* adds every shortcut */
+    ans &lt;-- CanEnrol( mod, passed ) =
+      PRE mod : MODULE &amp; passed &lt;: MODULE
+      THEN IF requires[{mod}] &lt;: passed THEN ans := TRUE ELSE ans := FALSE END END
+END</pre>
+      </details>
+    </div>
+
+    <div class="card check"><div class="eyebrow">Check yourself</div>
+      <div class="qlist">
+        <div class="q"><p>1. A = {1,2,3}, R = {(1,1),(2,2),(3,3),(1,2)}. Is R an equivalence?</p><details class="ans"><summary>Answer</summary><p>No. It is reflexive and transitive but <b>not symmetric</b>: (1,2) has no (2,1). It is a <b>partial order</b>. Load it in the sim to see.</p></details></div>
+        <div class="q"><p>2. Which of the 4 tests does R = {(1,2),(2,1)} pass?</p><details class="ans"><summary>Answer</summary><p>Only <b>symmetric</b>. No loops, so not reflexive. 1 and 2 point both ways, so not anti-symmetric. The chain 1→2→1 needs (1,1), so not transitive.</p></details></div>
+        <div class="q"><p>3. Which B invariant stops a "friends" list from being one-way?</p><details class="ans"><summary>Answer</summary><p><code>friends~ = friends</code> (symmetric).</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAT ================= -->
+  <section class="panel" id="p-sat" data-tab hidden>
+    <div class="card"><div class="eyebrow">Topic 19 · the idea</div>
+      <p class="big">A formula is a row of <b>light switches</b> (true/false variables). <b>SAT</b> asks: <i>is there any way to set the switches so the formula comes out true?</i> Trying every combination costs 2ⁿ rows. <b>DPLL</b> sets the values that are forced and only guesses when it has to.</p>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · step by step</div>
+      <div class="prose">
+        <h3>1. CNF: the shape the formula must be in</h3>
+<pre>(A or not B or C)  &amp;  (not A or D)  &amp;  B  &amp;  (C or not D)
+└──── clause 1 ───┘   └ clause 2 ─┘  └c3┘   └─ clause 4 ─┘</pre>
+        <ul><li>Each <b>clause</b> is a box of things joined by <code>or</code>; boxes are joined by <code>&amp;</code>.</li>
+            <li>The formula is true only when <b>every box has at least one true thing</b> in it.</li></ul>
+        <h3>2. Why not try every combination?</h3>
+        <p>Each extra switch doubles the rows: 4 switches give 16 rows, 100 give about 10³⁰. Real systems have thousands.</p>
+        <h3>3. DPLL: reason first, guess last</h3>
+        <ol><li><b>Unit clause:</b> a box with one thing in it forces that thing to be true (<code>B</code> alone gives B = T).</li>
+            <li><b>Pure literal:</b> a variable that only appears one way (always <code>C</code>, never <code>not C</code>) can be set to make it true. It can only help.</li>
+            <li><b>Guess</b> when nothing is forced. If a box becomes empty, <b>backtrack</b> and try the other value.</li></ol>
+        <p>After each step: <b>remove</b> boxes that are now true, and <b>delete</b> things inside boxes that are now false.</p>
+        <h3>4. SMT in one line</h3>
+        <p>SAT only knows T and F. SMT adds a maths checker that spots impossible combinations (<code>x&lt;y</code> and <code>y&lt;x</code>) and feeds them back as new clauses.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><div class="eyebrow">Sim 1 · brute force: flip the switches</div>
+        <p class="note" style="margin-bottom:8px">Every clause (box) needs at least one true literal.</p>
+        <div class="row" id="bfSwitches"></div>
+        <div class="row" id="bfClauses" style="margin-top:12px"></div>
+        <p id="bfVerdict" style="margin-top:10px"></p>
+      </div>
+      <div class="card"><div class="eyebrow">Sim 2 · why brute force dies</div>
+        <label for="nVars" class="note">Variables n = <b id="nOut">4</b></label>
+        <input id="nVars" type="range" min="1" max="100" value="4" style="width:100%">
+        <div class="out" id="nRows" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="card"><div class="eyebrow">Sim 3 · DPLL step by step</div>
+      <div class="row">
+        <select id="dpllPick" aria-label="Formula">
+          <option value="0">Example 1 (lecture, no guessing)</option>
+          <option value="1">Example 2 (guess + backtrack)</option>
+          <option value="2">Example 3 (unsatisfiable)</option>
+        </select>
+        <button id="dPrev">◀ Back</button><button id="dNext" class="pri">Next step ▶</button><button id="dAll">Show all</button>
+      </div>
+      <div class="kv" style="margin-top:10px"><b>formula</b><span id="dForm"></span><b>values</b><span id="dVals"></span></div>
+      <div class="steps" id="dSteps"></div>
+    </div>
+
+    <div class="card"><div class="eyebrow">SMT in one picture</div>
+      <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="SAT solver proposes, theory solver checks; a no becomes a new clause">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--fg)"/></marker>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--over)"/></marker></defs>
+        <rect x="10" y="40" width="200" height="80" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="110" y="75" text-anchor="middle" font-weight="700" fill="var(--fg)">SAT solver</text>
+        <text x="110" y="98" text-anchor="middle" font-size="13" fill="var(--muted)">P1 = x&lt;y, P3 = y&lt;x</text>
+        <rect x="430" y="40" width="200" height="80" rx="12" fill="var(--warn-soft)" stroke="var(--warn)"/>
+        <text x="530" y="75" text-anchor="middle" font-weight="700" fill="var(--fg)">Theory solver</text>
+        <text x="530" y="98" text-anchor="middle" font-size="13" fill="var(--muted)">knows real maths</text>
+        <path d="M215 60 H425" stroke="var(--fg)" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="320" y="52" text-anchor="middle" font-size="13" fill="var(--fg)">"P1 = T and P3 = T?"</text>
+        <path d="M425 105 H215" stroke="var(--over)" stroke-width="2" marker-end="url(#ar2)"/>
+        <text x="320" y="128" text-anchor="middle" font-size="13" fill="var(--over)">"impossible: x&lt;y and y&lt;x"</text>
+        <text x="320" y="152" text-anchor="middle" font-size="13" fill="var(--fg)">→ add clause (not P1 or not P3), try again</text>
+      </svg>
+    </div>
+
+    <div class="card check"><div class="eyebrow">Check yourself</div>
+      <div class="qlist">
+        <div class="q"><p>1. Formula <code>(A or B) &amp; not A</code>. What is forced first, by which rule, and what does B end up as?</p><details class="ans"><summary>Answer</summary><p><code>not A</code> is a <b>unit clause</b>, so A = F. Then <code>(A or B)</code> becomes <code>(B)</code>, another unit clause, so <b>B = T</b>. Satisfiable.</p></details></div>
+        <div class="q"><p>2. Why can DPLL set a pure literal without guessing?</p><details class="ans"><summary>Answer</summary><p>Setting it true can only make clauses true, never false, so it can never cause a conflict.</p></details></div>
+        <div class="q"><p>3. What does SMT add to SAT?</p><details class="ans"><summary>Answer</summary><p><b>Theory solvers</b> (arithmetic, sets) that check whether the true/false choices make sense in real maths, and add a clause for each impossible combination.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUANTIFIERS ================= -->
+  <section class="panel" id="p-quant" data-tab hidden>
+    <div class="card"><div class="eyebrow">Topic 20 · the idea</div>
+      <p class="big"><code>!</code> (for all, ∀) says <b>every</b> member passes. <code>#</code> (there exists, ∃) says <b>at least one</b> passes. Templates: <code>!(x).(x:S =&gt; P)</code> and <code>#(x).(x:S &amp; P)</code>. <b>! goes with =&gt;</b>, <b># goes with &amp;</b>.</p>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · reading the four rows of Sim 4</div>
+      <div class="prose">
+        <p><b>The key fact:</b> in <code>!(x)</code> and <code>#(x)</code>, x means <b>anyone at all</b>, including the Teacher. The <code>x:S</code> part is a <b>filter</b> that picks out the class.</p>
+        <h3>Row 1 · <code>!(x).(x:S =&gt; P)</code>: "for everyone: if they're in the class, then they have a pencil"</h3>
+        <div class="tblw"><table class="t2"><tr><th>Person</th><th>In class?</th><th>Pencil?</th><th>Rule OK?</th></tr>
+          <tr><td>Ann … Eve</td><td>yes</td><td>yes</td><td>✓</td></tr>
+          <tr><td>Teacher</td><td><b>no</b></td><td>–</td><td>✓ the "if" doesn't apply, so skipped</td></tr></table></div>
+        <p class="try">Try: tap <b>Dan</b> to take his pencil. Row 1 turns FALSE and Dan is the counter-example.</p>
+        <h3>Row 2 · <code>#(x).(x:S &amp; P)</code>: "someone is in the class and has a pencil"</h3>
+        <p>One person is enough. Ann works, so TRUE.</p>
+        <p class="try">Try: take every student's pencil. Row 2 turns FALSE. The Teacher's pencil doesn't count, because the Teacher isn't in the class.</p>
+        <h3>Rows 3 and 4 · the wrong pairings</h3>
+        <ul><li><code>!(x).(x:S &amp; P)</code> says "everyone in the world is in the class". The Teacher isn't, so it is <b>always FALSE</b>.</li>
+            <li><code>#(x).(x:S =&gt; P)</code>: pick the Teacher; the "if" is false, so the <code>=&gt;</code> is true for free. <b>Always TRUE</b>, even with no pencils. It means nothing.</li></ul>
+<pre>!  goes with  =&gt;     "for all x: IF x is in S THEN ..."   (outsiders are skipped)
+#  goes with  &amp;      "some x is in S AND ..."              (the witness must be in S)</pre>
+      </div>
+    </div>
+
+    <div class="card"><div class="eyebrow">Sim 4 · tap a person to give or take a pencil ✏️</div>
+      <div class="row" style="align-items:stretch;gap:16px">
+        <div class="setbox"><div class="people" id="classPeople"></div></div>
+        <div style="display:grid;align-content:center;gap:4px"><div class="note">outside S</div><div class="people" id="outPeople"></div></div>
+      </div>
+      <div class="kv" id="quantOut" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card"><div class="eyebrow">Sim 5 · order matters: !x.#y vs #y.!x ("y divides x")</div>
+      <div class="row"><span class="note">AA =</span><button data-aa="0">{4, 9, 10}</button><button data-aa="1">{4, 6, 10}</button><span class="note">BB = {2, 3, 5}</span></div>
+      <div class="tblw" style="margin-top:10px"><table class="dv" id="divTable"></table></div>
+      <div class="kv" id="divOut" style="margin-top:10px"></div>
+      <p class="note" style="margin-top:8px">!x.#y: every <b>column</b> needs a tick (a different y is allowed for each x). #y.!x: one <b>row</b> must be all ticks (the same y for every x).</p>
+    </div>
+
+    <div class="card check"><div class="eyebrow">Check yourself</div>
+      <div class="qlist">
+        <div class="q"><p>1. Write in B: "some student in CLASS has a key" (use <code>hasKey(x)</code>).</p><details class="ans"><summary>Answer</summary><p><code>#(x).(x:CLASS &amp; hasKey(x))</code>. It's <code>#</code>, so it goes with <code>&amp;</code>.</p></details></div>
+        <div class="q"><p>2. Write in B: "every student in CLASS has a key".</p><details class="ans"><summary>Answer</summary><p><code>!(x).(x:CLASS =&gt; hasKey(x))</code></p></details></div>
+        <div class="q"><p>3. Is <code>!(x).(x:NAT1 =&gt; #(y).(y:NAT1 &amp; x&lt;y &amp; y&lt;2*x))</code> true?</p><details class="ans"><summary>Answer</summary><p><b>False.</b> For x = 1 we need 1 &lt; y &lt; 2, and no whole number fits.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEQUENCES ================= -->
+  <section class="panel" id="p-seq" data-tab hidden>
+    <div class="card"><div class="eyebrow">Topic 21 · the idea</div>
+      <p class="big">A set only knows <i>who</i> is in it. A <b>sequence</b> also knows <i>where</i> each item sits and <i>how many times</i>. Under the hood it is a <b>function from positions 1..n to values</b>: <code>[a,b,c] = {1|-&gt;a, 2|-&gt;b, 3|-&gt;c}</code>.</p>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · one train, described 10 ways</div>
+      <div class="prose">
+<pre> carriage no.:    1       2       3       4
+              [ red ] [green] [ red ] [blue ]</pre>
+        <div class="tblw"><table class="t2">
+          <tr><th>Line in Sim 6</th><th>Meaning</th><th>Plain words</th></tr>
+          <tr><td><code>s</code></td><td>the list itself</td><td>the train</td></tr>
+          <tr><td>as a function</td><td>each carriage number points to its colour</td><td>how B stores a sequence</td></tr>
+          <tr><td>as a set</td><td>forget the numbers</td><td>the second red disappears and the order is gone</td></tr>
+          <tr><td><code>card(s)</code></td><td>number of carriages</td><td>the length</td></tr>
+          <tr><td><code>s(i)</code></td><td>what is in carriage i</td><td>move the slider</td></tr>
+          <tr><td><code>first(s)</code> / <code>last(s)</code></td><td><code>s(1)</code> / <code>s(card(s))</code></td><td>the two ends</td></tr>
+          <tr><td><code>seq(COL)</code></td><td>any list, even <code>[]</code></td><td>always ✓</td></tr>
+          <tr><td><code>seq1(COL)</code></td><td>not empty (at least 1)</td><td>✗ only for <code>[]</code></td></tr>
+          <tr><td><code>iseq(COL)</code></td><td>no repeats (injective)</td><td>✗ if any value appears twice</td></tr>
+        </table></div>
+        <p class="try">Try: remove the second red, and iseq turns ✓. Press clear, and seq1 turns ✗ while first and last become undefined.</p>
+      </div>
+    </div>
+
+    <div class="card"><div class="eyebrow">Sim 6 · build a train (tap a colour to add, a carriage to remove)</div>
+      <div class="row" id="palette"></div>
+      <div class="train" id="seqTrain" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:10px"><label for="seqI" class="note">position i =</label><input id="seqI" type="range" min="1" max="1" value="1" style="flex:1 1 160px"><b class="m" id="seqIOut">1</b></div>
+      <div class="kv" id="seqOut" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card check"><div class="eyebrow">Check yourself · s = [blue, blue, yellow]</div>
+      <div class="qlist">
+        <div class="q"><p>1. What is <code>card(s)</code>, and what is <code>s(3)</code>?</p><details class="ans"><summary>Answer</summary><p>3 and yellow.</p></details></div>
+        <div class="q"><p>2. Is s in <code>iseq(COL)</code>?</p><details class="ans"><summary>Answer</summary><p>No, blue repeats.</p></details></div>
+        <div class="q"><p>3. Write s as a function, and as a set.</p><details class="ans"><summary>Answer</summary><p><code>{1|-&gt;blue, 2|-&gt;blue, 3|-&gt;yellow}</code>; as a set <code>{blue, yellow}</code> (the repeat is lost).</p></details></div>
+        <div class="q"><p>4. Is <code>[1,2,1]</code> in <code>iseq(NAT)</code>?</p><details class="ans"><summary>Answer</summary><p>No, 1 appears twice.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section class="panel" id="p-stack" data-tab hidden>
+    <div class="card"><div class="eyebrow">Topic 22 · the idea</div>
+      <p class="big"><code>front(s)</code> drops the <b>last</b> item, <code>tail(s)</code> drops the <b>first</b>. <code>x -&gt; s</code> adds at the front, <code>s &lt;- y</code> adds at the back. A stack uses the back as its top.</p>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · ends of the train</div>
+      <div class="prose">
+<pre>s        = [ 2 | 3 | 5 | 7 ]
+tail(s)  =     [ 3 | 5 | 7 ]      drops the FIRST
+front(s) = [ 2 | 3 | 5 ]          drops the LAST</pre>
+        <p><b>Memory trick:</b> <i>tail</i> is "everything after the head", so the head is gone. <i>front</i> is "everything at the front", so the last one is gone. Both are undefined for <code>[]</code>.</p>
+<pre>9 -&gt; [2,3,5]  =  [9,2,3,5]     add at the FRONT  (arrow points into s from the left)
+[2,3,5] &lt;- 9  =  [2,3,5,9]     add at the BACK</pre>
+        <h3>A stack of plates</h3>
+<pre>push(x):   stack := stack &lt;- x
+pop:       stack := front(stack) || res := last(stack)     PRE stack /= []</pre>
+        <p><code>||</code> means "at the same time": <code>res</code> reads the old last item while <code>front</code> removes it.</p>
+        <p class="try">Try: push 7, pop (the log shows res = 7), then pop until empty and once more to see the PRE fail.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><div class="eyebrow">Sim 7 · the sequence</div>
+        <div class="train" id="stTrain"></div>
+        <div class="row" style="margin-top:12px"><label for="stX" class="note">value x</label><input id="stX" type="number" value="7" style="width:80px"></div>
+        <div class="row" style="margin-top:8px">
+          <button data-op="push" class="pri">push: s &lt;- x</button><button data-op="pop" class="pri">pop</button>
+          <button data-op="cons">x -&gt; s</button><button data-op="front">front(s)</button><button data-op="tail">tail(s)</button>
+          <button data-op="first">first(s)</button><button data-op="last">last(s)</button><button data-op="reset">reset</button>
+        </div>
+      </div>
+      <div class="card"><div class="eyebrow">Same thing as a stack of plates</div>
+        <div class="row" style="align-items:flex-end;gap:20px"><div class="stackv" id="plates"></div><p class="note" style="max-width:24ch">The <b>right end</b> of the sequence is the <b>top</b> plate. push and pop only touch the top.</p></div>
+      </div>
+    </div>
+    <div class="card"><div class="eyebrow">B operations run so far</div><div class="out log" id="stLog"></div></div>
+
+    <div class="card check"><div class="eyebrow">Check yourself · start with s = [4, 8, 1], each line uses the result of the line before</div>
+      <div class="qlist">
+        <div class="q"><p>1. <code>s := tail(s)</code></p><details class="ans"><summary>Answer</summary><p><code>[8, 1]</code></p></details></div>
+        <div class="q"><p>2. <code>s := s &lt;- 6</code></p><details class="ans"><summary>Answer</summary><p><code>[8, 1, 6]</code></p></details></div>
+        <div class="q"><p>3. <code>s := 0 -&gt; s</code></p><details class="ans"><summary>Answer</summary><p><code>[0, 8, 1, 6]</code></p></details></div>
+        <div class="q"><p>4. <code>res &lt;-- pop</code>: what are s and res?</p><details class="ans"><summary>Answer</summary><p><code>s = [0, 8, 1]</code>, <code>res = 6</code>.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONCAT ================= -->
+  <section class="panel" id="p-cat" data-tab hidden>
+    <div class="card"><div class="eyebrow">Topic 23 · the idea</div>
+      <p class="big"><code>s ^ t</code> couples two trains. <code>s /|\ n</code> keeps the <b>first n</b>; <code>s \|/ n</code> <b>drops</b> the first n. Insert or remove in the middle by <b>splitting, changing and joining</b>.</p>
+    </div>
+
+    <div class="card guide"><div class="eyebrow">Guide · split, change, join</div>
+      <div class="prose">
+<pre>c = [red, orange, yellow, green, blue, purple]
+c /|\ 2 = [red, orange]                      /|\ points UP:   take up to n
+c \|/ 2 = [yellow, green, blue, purple]      \|/ points DOWN: drop past n
+(s /|\ n) ^ (s \|/ n) = s                    always</pre>
+        <h3>Insert x at position p</h3>
+<pre>((s /|\ (p-1)) &lt;- x) ^ (s \|/ (p-1))
+[1,2,4,5], insert 3 at position 3:  ([1,2] &lt;- 3) ^ [4,5] = [1,2,3,4,5]</pre>
+        <h3>Remove the item at position k</h3>
+<pre>(s /|\ (k-1)) ^ (s \|/ k)
+[1,2,3,4,5], remove position 4:  [1,2,3] ^ [5] = [1,2,3,5]</pre>
+        <h3>Why not <code>\/</code> to join?</h3>
+        <p><code>[1,3,5]</code> is <code>{1|-&gt;1, 2|-&gt;3, 3|-&gt;5}</code> and <code>[2,4,5]</code> is <code>{1|-&gt;2, 2|-&gt;4, 3|-&gt;5}</code>. Their union has both <code>1|-&gt;1</code> and <code>1|-&gt;2</code>: two values in one position, so it is not a function and not a sequence.</p>
+        <h3>Filter</h3>
+        <p>Make a sequence of the positions you want (<code>select</code>), then <code>select ; s</code> looks each one up in s.</p>
+      </div>
+    </div>
+
+    <div class="card"><div class="eyebrow">Sim 8 · split at n</div>
+      <div class="row"><label for="cS" class="note">s =</label><input id="cS" value="1,2,3,4,3,2,1,4,2,1,3" style="flex:1 1 220px"></div>
+      <div class="row" style="margin-top:8px"><label for="cN" class="note">n =</label><input id="cN" type="range" min="0" max="11" value="3" style="flex:1 1 160px"><b class="m" id="cNOut">3</b></div>
+      <div class="train" id="cTrain" style="margin-top:10px"></div>
+      <div class="kv" id="cOut" style="margin-top:10px"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="eyebrow">Sim 9 · insert / remove in the middle</div>
+        <div class="row"><label for="insX" class="note">insert</label><input id="insX" value="9" style="width:60px"><label for="insP" class="note">at position</label><input id="insP" type="number" value="3" min="1" style="width:70px"><button id="insGo">Insert</button></div>
+        <div class="row" style="margin-top:8px"><label for="remP" class="note">remove position</label><input id="remP" type="number" value="4" min="1" style="width:70px"><button id="remGo">Remove</button></div>
+        <div class="out" id="insOut" style="margin-top:10px">Pick an action.</div>
+      </div>
+      <div class="card"><div class="eyebrow">Sim 10 · joining with ^ vs \/</div>
+        <div class="row"><label for="jT" class="note">t =</label><input id="jT" value="2,4,5" style="flex:1 1 120px"></div>
+        <div class="out" id="jOut" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="card"><div class="eyebrow">Sim 11 · filter: keep the odd values of s</div><div class="out" id="fOut"></div></div>
+
+    <div class="card check"><div class="eyebrow">Check yourself</div>
+      <div class="qlist">
+        <div class="q"><p>1. s = [a,b,c,d,e]. What are <code>s /|\ 3</code> and <code>s \|/ 3</code>?</p><details class="ans"><summary>Answer</summary><p><code>[a,b,c]</code> and <code>[d,e]</code>.</p></details></div>
+        <div class="q"><p>2. Remove the 2nd item of s = [7,8,9] with split and join.</p><details class="ans"><summary>Answer</summary><p><code>(s /|\ 1) ^ (s \|/ 2) = [7] ^ [9] = [7,9]</code></p></details></div>
+        <div class="q"><p>3. Write <code>x -&gt; s</code> and <code>s &lt;- z</code> using <code>^</code>.</p><details class="ans"><summary>Answer</summary><p><code>[x] ^ s</code> and <code>s ^ [z]</code>.</p></details></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const store = { get(k, d) { try { const v = localStorage.getItem("fmr:lab-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("fmr:lab-" + k, JSON.stringify(v)); } catch (e) {} } };
+
+/* ---------- tabs + 2h plan ---------- */
+const TABS = [["rel", "17 · Relations"], ["sat", "19 · SAT & DPLL"], ["quant", "20 · Quantifiers"], ["seq", "21 · Sequences"], ["stack", "22 · front/tail/stack"], ["cat", "23 · Concat & split"]];
+const PLAN = [["sat", "SAT", 25], ["quant", "Quantifiers", 30], ["seq", "Sequences", 20], ["stack", "Stack", 20], ["cat", "Concat", 25]];
+const TOTAL = 120 * 60;
+TABS.forEach(([id, name]) => { const b = document.createElement("button"); b.className = "tab"; b.textContent = name; b.setAttribute("role", "tab"); b.id = "tab-" + id; b.onclick = () => show(id); $("#tabs").appendChild(b); });
+function show(id) { TABS.forEach(([t]) => { $("#p-" + t).hidden = t !== id; $("#tab-" + t).setAttribute("aria-selected", String(t === id)); }); store.set("tab", id); if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); }
+const h0 = location.hash.slice(1); show(TABS.some((t) => t[0] === h0) ? h0 : store.get("tab", "sat"));
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (TABS.some((t) => t[0] === h)) show(h); });
+
+let T = store.get("timer", null);   /* {start, paused, pausedMs}; null = not started */
+PLAN.forEach(([id, name, m]) => { const d = document.createElement("button"); d.className = "seg"; d.style.flex = m; d.innerHTML = `<i></i><span>${name} ${m}m</span>`; d.title = name + " · " + m + " min"; d.onclick = () => show(id); $("#segs").appendChild(d); });
+const elapsed = () => !T ? 0 : Math.max(0, ((T.paused || Date.now()) - T.start - T.pausedMs) / 1000);
+const fmt = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+function tick() { const e = elapsed(), left = TOTAL - e;
+  $("#clock").innerHTML = (left > 0 ? fmt(left) : "Time's up") + `<small>${left > 0 ? "left" : ""} · ${fmt(e)} in</small>`;
+  let acc = 0; [...$("#segs").children].forEach((d, i) => { const len = PLAN[i][2] * 60; d.querySelector("i").style.width = Math.min(1, Math.max(0, (e - acc) / len)) * 100 + "%"; d.classList.toggle("now", !!T && e >= acc && e < acc + len); acc += len; });
+  $("#tStart").textContent = !T ? "Start 2h plan" : T.paused ? "Resume" : "Pause"; }
+$("#tStart").onclick = () => { if (!T) T = { start: Date.now(), paused: null, pausedMs: 0 }; else if (T.paused) { T.pausedMs += Date.now() - T.paused; T.paused = null; } else T.paused = Date.now(); store.set("timer", T); tick(); };
+let armed = false;
+$("#tReset").onclick = () => { if (!armed) { armed = true; $("#tReset").textContent = "Tap again to restart"; setTimeout(() => { armed = false; $("#tReset").textContent = "Restart"; }, 3000); return; }
+  armed = false; $("#tReset").textContent = "Restart"; T = null; store.set("timer", null); tick(); };
+tick(); setInterval(tick, 1000);
+
+const V = (b, y, n) => `<span class="verdict ${b ? "t" : "f"}">${b ? (y || "TRUE") : (n || "FALSE")}</span>`;
+
+/* ---------- Relations ---------- */
+const A = [1, 2, 3];
+const PRE = { eq: [[1,1],[2,2],[3,3],[1,2],[2,1]], po: [[1,1],[2,2],[3,3],[1,2],[2,3],[1,3]], sym: [[1,2],[2,1]], both: [[1,1],[2,2]], none: [] };
+let R = new Set(PRE.eq.map((p) => p.join(",")));
+const has = (x, y) => R.has(x + "," + y);
+function rel() {
+  $("#relGrid").innerHTML = `<tr><th>x \\ y</th>${A.map((y) => `<th>${y}</th>`).join("")}</tr>` + A.map((x) => `<tr><th>${x}</th>${A.map((y) => `<td class="${x === y ? "diag" : ""}"><button data-p="${x},${y}" aria-pressed="${has(x, y)}">(${x},${y})</button></td>`).join("")}</tr>`).join("");
+  $$("#relGrid button").forEach((b) => b.onclick = () => { R.has(b.dataset.p) ? R.delete(b.dataset.p) : R.add(b.dataset.p); rel(); });
+  const pairs = [...R].map((p) => p.split(",").map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  $("#relSet").textContent = "R = {" + pairs.map((p) => "(" + p + ")").join(", ") + "}";
+  const noLoop = A.find((x) => !has(x, x));
+  const noFlip = pairs.find(([x, y]) => !has(y, x));
+  const twoWay = pairs.find(([x, y]) => x !== y && has(y, x));
+  let noCut = null; pairs.forEach(([x, y]) => pairs.forEach(([y2, z]) => { if (!noCut && y === y2 && !has(x, z)) noCut = [x, y, z]; }));
+  const r = !noLoop, s = !noFlip, a = !twoWay, t = !noCut;
+  const row = (n, ok, why) => `<div class="prop"><b>${n}</b>${V(ok, "✓ pass", "✗ fail")}<span class="note why">${why}</span></div>`;
+  $("#relProps").innerHTML =
+    row("Reflexive", r, r ? "every x has its loop" : `(${noLoop},${noLoop}) is missing`) +
+    row("Symmetric", s, s ? "every pair has its flip" : `(${noFlip}) has no (${noFlip[1]},${noFlip[0]})`) +
+    row("Anti-symmetric", a, a ? "no two different dots point both ways" : `(${twoWay}) and (${twoWay[1]},${twoWay[0]}) are both there`) +
+    row("Transitive", t, t ? "every chain has its shortcut" : `chain (${noCut[0]},${noCut[1]}),(${noCut[1]},${noCut[2]}) needs (${noCut[0]},${noCut[2]})`);
+  const kinds = []; if (r && s && t) kinds.push(`<b style="color:var(--good)">Equivalence</b> (R + S + T): makes groups`); if (r && a && t) kinds.push(`<b style="color:var(--warn)">Partial order</b> (R + A + T): makes an order`);
+  $("#relKind").innerHTML = kinds.length ? kinds.map((k) => `<div class="try">${k}</div>`).join("") : `<p class="note">Neither an equivalence nor a partial order.</p>`;
+}
+$$("[data-rel]").forEach((b) => b.onclick = () => { R = new Set(PRE[b.dataset.rel].map((p) => p.join(","))); rel(); });
+rel();
+
+/* ---------- SAT: brute force ---------- */
+const F1 = [["A","~B","C"],["~A","D"],["B"],["C","~D"]];
+const lit = (l) => l[0] === "~" ? "not " + l.slice(1) : l;
+const clauseStr = (c) => c.length ? "(" + c.map(lit).join(" or ") + ")" : "⊥ (empty)";
+const formStr = (cs) => cs.length ? cs.map(clauseStr).join(" & ") : "(nothing left: all satisfied)";
+const val = { A: false, B: false, C: false, D: false };
+function bf() {
+  $("#bfSwitches").innerHTML = Object.keys(val).map((v) => `<button data-v="${v}" class="chip ${val[v] ? "t" : "f"}" aria-pressed="${val[v]}">${v} = ${val[v] ? "T" : "F"}</button>`).join("");
+  $$("#bfSwitches button").forEach((b) => b.onclick = () => { val[b.dataset.v] = !val[b.dataset.v]; bf(); });
+  const ev = (l) => l[0] === "~" ? !val[l.slice(1)] : val[l];
+  const res = F1.map((c) => c.some(ev));
+  $("#bfClauses").innerHTML = F1.map((c, i) => `<span class="chip ${res[i] ? "t" : "f"}">${clauseStr(c)}</span>`).join(`<span class="m">&amp;</span>`);
+  $("#bfVerdict").innerHTML = res.every(Boolean) ? `${V(true, "Formula TRUE")} You found a satisfying assignment.` : `${V(false, "", "Formula FALSE")} ${res.filter((x) => !x).length} clause(s) red. Every clause must be green.`;
+}
+bf();
+function nrows() { const n = +$("#nVars").value; $("#nOut").textContent = n;
+  const r = 2n ** BigInt(n), s = r.toString(), pretty = s.length > 12 ? `about 10^${s.length - 1}` : Number(s).toLocaleString();
+  const secs = Number(r) / 1e9, yrs = secs / 3.15e7;
+  const when = secs < 1 ? "under a second" : secs < 3600 ? Math.round(secs) + " seconds" : yrs < 1 ? Math.round(secs / 3600) + " hours" : yrs > 1e6 ? "about 10^" + Math.round(Math.log10(yrs)) + " years" : Math.round(yrs).toLocaleString() + " years";
+  $("#nRows").textContent = `2^${n} = ${pretty} rows\nat a billion rows per second: ${when}`; }
+$("#nVars").oninput = nrows; nrows();
+
+/* ---------- SAT: DPLL tracer ---------- */
+const FORMS = [F1, [["A","B"],["~B","C"],["~A","~C"],["~A","C"]], [["A"],["~A","B"],["~B"]]];
+const neg = (l) => l[0] === "~" ? l.slice(1) : "~" + l, vname = (l) => l.replace("~", "");
+const apply = (cs, l) => cs.filter((c) => !c.includes(l)).map((c) => c.filter((x) => x !== neg(l)));
+function dpll(cs, asg, tr, depth) {
+  for (;;) {
+    if (!cs.length) { tr.push({ k: "sat", t: "No clauses left, so every clause is satisfied. SATISFIABLE ✓", cs, asg: { ...asg } }); return true; }
+    if (cs.some((c) => !c.length)) { tr.push({ k: "conflict", t: "An empty clause appeared: nothing in it can be true. Conflict ✗", cs, asg: { ...asg } }); return false; }
+    const u = cs.find((c) => c.length === 1);
+    if (u) { const l = u[0]; asg[vname(l)] = l[0] !== "~"; cs = apply(cs, l); tr.push({ k: "unit", t: `Unit clause (${lit(l)}) stands alone, so it is forced: ${vname(l)} = ${l[0] === "~" ? "F" : "T"}.`, cs, asg: { ...asg } }); continue; }
+    const all = [...new Set(cs.flat())], vars = [...new Set(all.map(vname))].sort();
+    const p = vars.find((v) => all.includes(v) !== all.includes("~" + v));
+    if (p) { const l = all.includes(p) ? p : "~" + p; asg[p] = l[0] !== "~"; cs = apply(cs, l); tr.push({ k: "pure", t: `Pure literal: ${p} only appears as ${lit(l)}, so set ${p} = ${asg[p] ? "T" : "F"}. It can only help.`, cs, asg: { ...asg } }); continue; }
+    break;
+  }
+  const v = [...new Set(cs.flat().map(vname))].sort()[0];
+  tr.push({ k: "guess", t: `No rule applies. GUESS ${v} = T.`, cs: apply(cs, v), asg: { ...asg, [v]: true } });
+  if (dpll(apply(cs, v), { ...asg, [v]: true }, tr, depth + 1)) return true;
+  tr.push({ k: "back", t: `Guess failed. BACKTRACK: try ${v} = F instead.`, cs: apply(cs, "~" + v), asg: { ...asg, [v]: false } });
+  if (dpll(apply(cs, "~" + v), { ...asg, [v]: false }, tr, depth + 1)) return true;
+  if (depth === 0) tr.push({ k: "conflict", t: "Both values failed. UNSATISFIABLE: no assignment works.", cs: [], asg: {} });
+  return false;
+}
+let trace = [], di = 0;
+function dLoad() { const f = FORMS[+$("#dpllPick").value]; trace = [{ k: "start", t: "Start: nothing assigned yet.", cs: f, asg: {} }]; dpll(f, {}, trace, 0); di = 0; dRender(); }
+function dRender() { const s = trace[di];
+  $("#dForm").textContent = formStr(s.cs);
+  $("#dVals").textContent = Object.keys(s.asg).length ? Object.entries(s.asg).map(([k, v]) => k + " = " + (v ? "T" : "F")).join(", ") : "none yet";
+  $("#dSteps").innerHTML = trace.slice(0, di + 1).map((x, i) => `<div class="step k-${x.k} ${i === di ? "cur" : ""}"><div><b>${i}.</b> ${x.t}</div><div class="cl">${formStr(x.cs)}</div></div>`).join("");
+  $("#dNext").disabled = di >= trace.length - 1; $("#dPrev").disabled = di <= 0; }
+$("#dpllPick").onchange = dLoad; $("#dNext").onclick = () => { di = Math.min(trace.length - 1, di + 1); dRender(); };
+$("#dPrev").onclick = () => { di = Math.max(0, di - 1); dRender(); }; $("#dAll").onclick = () => { di = trace.length - 1; dRender(); };
+dLoad();
+
+/* ---------- Quantifiers ---------- */
+const kids = [["Ann","🧑",true],["Bob","👦",true],["Cat","👧",true],["Dan","🧒",false],["Eve","👩",true]];
+const outsider = ["Teacher","🧑‍🏫",false];
+function quant() {
+  const draw = (p, i, out) => `<button class="person ${p[2] ? "yes" : ""} ${out ? "outside" : ""}" data-i="${i}" aria-pressed="${p[2]}"><span class="face">${p[1]}</span><span>${p[0]}</span><span>${p[2] ? "✏️ yes" : "— no"}</span></button>`;
+  $("#classPeople").innerHTML = kids.map((p, i) => draw(p, i)).join("");
+  $("#outPeople").innerHTML = draw(outsider, "o", true);
+  $$("#classPeople .person").forEach((b) => b.onclick = () => { kids[b.dataset.i][2] = !kids[b.dataset.i][2]; quant(); });
+  $("#outPeople .person").onclick = () => { outsider[2] = !outsider[2]; quant(); };
+  const noP = kids.filter((p) => !p[2]), yesP = kids.filter((p) => p[2]);
+  const r1 = noP.length === 0, r2 = yesP.length > 0;
+  $("#quantOut").innerHTML =
+    `<b>!(x).(x:S =&gt; P)</b><span>${V(r1)} ${r1 ? "every student in S has a pencil" : "counter-example: " + noP[0][0]} <span class="note">✓ right template</span></span>` +
+    `<b>#(x).(x:S &amp; P)</b><span>${V(r2)} ${r2 ? "witness: " + yesP[0][0] : "nobody in S has one"} <span class="note">✓ right template</span></span>` +
+    `<b>!(x).(x:S &amp; P)</b><span>${V(false)} the Teacher is not in S, so it fails whatever the pencils are <span class="note">✗ wrong pairing</span></span>` +
+    `<b>#(x).(x:S =&gt; P)</b><span>${V(true)} pick x = Teacher: x:S is false, so the =&gt; is true for free <span class="note">✗ wrong pairing</span></span>`;
+}
+quant();
+const AAS = [[4, 9, 10], [4, 6, 10]], BB = [2, 3, 5]; let aa = 0;
+function divs() { const AA = AAS[aa], d = (x, y) => x % y === 0;
+  $$("[data-aa]").forEach((b) => b.classList.toggle("pri", +b.dataset.aa === aa));
+  const colOK = AA.map((x) => BB.some((y) => d(x, y))), rowOK = BB.map((y) => AA.every((x) => d(x, y)));
+  $("#divTable").innerHTML = `<tr><th>y \\ x</th>${AA.map((x) => `<th>${x}</th>`).join("")}<th></th></tr>` +
+    BB.map((y, j) => `<tr class="${rowOK[j] ? "hit" : ""}"><th>${y}</th>${AA.map((x, i) => `<td class="${colOK[i] ? "colhit" : ""}">${d(x, y) ? "✓" : "·"}</td>`).join("")}<td class="note">${rowOK[j] ? "divides ALL" : ""}</td></tr>`).join("");
+  const a = colOK.every(Boolean), b = rowOK.some(Boolean);
+  $("#divOut").innerHTML = `<b>!x.#y</b><span>${V(a)} ${AA.map((x) => x + " by " + (BB.find((y) => d(x, y)) || "none")).join(", ")}</span><b>#y.!x</b><span>${V(b)} ${b ? "y = " + BB[rowOK.indexOf(true)] + " divides every x" : "no single y divides them all"}</span>`; }
+$$("[data-aa]").forEach((b) => b.onclick = () => { aa = +b.dataset.aa; divs(); }); divs();
+
+/* ---------- Sequences ---------- */
+const COLS = ["red", "green", "blue", "yellow"]; let seq = ["red", "green", "red", "blue"];
+$("#palette").innerHTML = COLS.map((c) => `<button class="chip c-${c}" data-c="${c}">+ ${c}</button>`).join("") + `<button id="seqClear">clear → []</button>`;
+$$("#palette [data-c]").forEach((b) => b.onclick = () => { if (seq.length < 10) { seq.push(b.dataset.c); seqR(); } });
+$("#seqClear").onclick = () => { seq = []; seqR(); };
+const car = (v, i, cls) => `<div class="car ${cls || ""}"><div class="box ${COLS.includes(v) ? "c-" + v : ""}">${v}</div><div class="pos">${i + 1}</div></div>`;
+function seqR() {
+  const n = seq.length, I = $("#seqI"); I.max = Math.max(1, n); if (+I.value > n) I.value = Math.max(1, n); I.disabled = !n; const i = +I.value; $("#seqIOut").textContent = n ? i : "–";
+  $("#seqTrain").innerHTML = n ? seq.map((v, k) => car(v, k, k === i - 1 ? "hl" : "").replace('<div class="car', '<button type="button" title="Remove" class="car').replace(/<\/div>$/, "</button>")).join("") : `<span class="note">[] the empty sequence</span>`;
+  $$("#seqTrain .car").forEach((c, k) => c.onclick = () => { seq.splice(k, 1); seqR(); });
+  const dup = seq.find((v, k) => seq.indexOf(v) !== k);
+  $("#seqOut").innerHTML =
+    `<b>s</b><span>[${seq.join(", ")}]</span>` +
+    `<b>as a function</b><span>{${seq.map((v, k) => (k + 1) + "|->" + v).join(", ")}}</span>` +
+    `<b>as a set</b><span>{${[...new Set(seq)].join(", ")}} <span class="note">order and repeats lost</span></span>` +
+    `<b>card(s)</b><span>${n}</span>` +
+    `<b>s(${n ? i : "i"})</b><span>${n ? seq[i - 1] : "undefined: no positions"}</span>` +
+    `<b>first(s)</b><span>${n ? seq[0] + "  = s(1)" : "undefined for []"}</span>` +
+    `<b>last(s)</b><span>${n ? seq[n - 1] + "  = s(card(s)) = s(" + n + ")" : "undefined for []"}</span>` +
+    `<b>s : seq(COL)</b><span>${V(true, "✓", "✗")} any list, even []</span>` +
+    `<b>s : seq1(COL)</b><span>${V(n > 0, "✓", "✗")} ${n > 0 ? "non-empty" : "[] is empty"}</span>` +
+    `<b>s : iseq(COL)</b><span>${V(!dup, "✓", "✗")} ${dup ? dup + " repeats" : "no value repeats"}</span>`; }
+$("#seqI").oninput = seqR; seqR();
+
+/* ---------- Stack ---------- */
+let st = [3, 5]; const log = [];
+function stR(fl) {
+  $("#stTrain").innerHTML = st.length ? st.map((v, k) => car(v, k, fl && fl.includes(k) ? "hl" : "")).join("") : `<span class="note">[]</span>`;
+  $("#plates").innerHTML = st.map((v, k) => `<div class="plate ${k === st.length - 1 ? "top" : ""}">${v}</div>`).join("") || `<span class="note">empty</span>`;
+  $("#stLog").textContent = log.length ? log.join("\n") : "Press a button. Each one prints the B it runs."; $("#stLog").scrollTop = 1e6; }
+$$("[data-op]").forEach((b) => b.onclick = () => {
+  const x = Number($("#stX").value || 0), op = b.dataset.op, before = "[" + st.join(",") + "]"; let fl = [];
+  const empty = () => { if (!st.length) { log.push(`✗ ${op}: PRE s /= [] fails. ${op === "pop" ? "Can't pop" : "Undefined for"} [].`); stR(); return true; } return false; };
+  if (op === "push") { st.push(x); fl = [st.length - 1]; log.push(`push(${x}):  s := s <- ${x}        ${before} → [${st}]`); }
+  if (op === "cons") { st.unshift(x); fl = [0]; log.push(`s := ${x} -> s                ${before} → [${st}]`); }
+  if (op === "pop") { if (empty()) return; const r = st.pop(); log.push(`res <-- pop:  s := front(s) || res := last(s)   ${before} → [${st}], res = ${r}`); }
+  if (op === "front") { if (empty()) return; st.pop(); log.push(`s := front(s)   (drop LAST)    ${before} → [${st}]`); }
+  if (op === "tail") { if (empty()) return; st.shift(); log.push(`s := tail(s)    (drop FIRST)   ${before} → [${st}]`); }
+  if (op === "first") { if (empty()) return; fl = [0]; log.push(`first(s) = ${st[0]}   (s unchanged)`); }
+  if (op === "last") { if (empty()) return; fl = [st.length - 1]; log.push(`last(s) = ${st[st.length - 1]}   (s unchanged)`); }
+  if (op === "reset") { st = [3, 5]; log.push("reset: s := [3,5]"); }
+  stR(fl); });
+stR();
+
+/* ---------- Concat ---------- */
+const parse = (v) => v.split(",").map((x) => x.trim()).filter((x) => x !== "");
+const L = (a) => "[" + a.join(",") + "]";
+function cat() {
+  const s = parse($("#cS").value), N = $("#cN"); N.max = s.length; if (+N.value > s.length) N.value = s.length; const n = +N.value; $("#cNOut").textContent = n;
+  $("#cTrain").innerHTML = s.map((v, k) => car(v, k, k < n ? "keep" : "drop")).join("") || `<span class="note">[]</span>`;
+  $("#cOut").innerHTML = `<b>s /|\\ ${n}</b><span>${L(s.slice(0, n))}  <span class="note">keep the first ${n} (green)</span></span><b>s \\|/ ${n}</b><span>${L(s.slice(n))}  <span class="note">drop the first ${n} (orange)</span></span><b>joined</b><span>${L(s.slice(0, n))} ^ ${L(s.slice(n))} = ${L(s)} ✓ always s</span>`;
+  const t = parse($("#jT").value), sp = s.map((v, k) => (k + 1) + "|->" + v), tp = t.map((v, k) => (k + 1) + "|->" + v);
+  const u = [...new Set([...sp, ...tp])], clash = t.findIndex((v, k) => k < s.length && s[k] !== v);
+  $("#jOut").textContent = `s ^ t = ${L(s.concat(t))}   ✓ a sequence\n\ns \\/ t as pairs = {${u.join(", ")}}\n` + (clash >= 0 ? `✗ position ${clash + 1} has two values (${s[clash]} and ${t[clash]}): not a function, so not a sequence.` : `(no clash this time, but it still doesn't join: length ${Math.max(s.length, t.length)}, not ${s.length + t.length})`);
+  const odd = s.map((v, k) => [v, k + 1]).filter(([v]) => Math.abs(Number(v) % 2) === 1);
+  $("#fOut").textContent = `s           = ${L(s)}\nselect      = ${L(odd.map((p) => p[1]))}      (positions holding odd values)\nselect ; s  = ${L(odd.map((p) => p[0]))}   (look each position up in s)`; }
+["#cS", "#cN", "#jT"].forEach((k) => $(k).oninput = cat); cat();
+$("#insGo").onclick = () => { const s = parse($("#cS").value), x = $("#insX").value.trim() || "9", p = Math.min(Math.max(1, +$("#insP").value || 1), s.length + 1), k = p - 1, a = s.slice(0, k), b = s.slice(k);
+  $("#insOut").textContent = `insert ${x} at position ${p}:\n((s /|\\ ${k}) <- ${x}) ^ (s \\|/ ${k})\n= (${L(a)} <- ${x}) ^ ${L(b)}\n= ${L([...a, x])} ^ ${L(b)}\n= ${L([...a, x, ...b])}`; };
+$("#remGo").onclick = () => { const s = parse($("#cS").value); if (!s.length) { $("#insOut").textContent = "s is empty: nothing to remove."; return; } const p = Math.min(Math.max(1, +$("#remP").value || 1), s.length);
+  $("#insOut").textContent = `remove position ${p} (value ${s[p - 1]}):\n(s /|\\ ${p - 1}) ^ (s \\|/ ${p})\n= ${L(s.slice(0, p - 1))} ^ ${L(s.slice(p))}\n= ${L([...s.slice(0, p - 1), ...s.slice(p)])}`; };
+})();
+</script>
+</body>
+</html>

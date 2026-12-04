@@ -1,0 +1,35 @@
+<<9242>>
+Answer out loud or in the pad below first, then reveal.
+
+<<9243>>
+Previous question
+
+<<9244>>
+Next question
+
+<<9245>>
+Your working
+
+<<9246>>
+Type your answer or working here
+
+<<9247>>
+Sketch
+
+<<9248>>
+Pen
+
+<<9249>>
+Eraser
+
+<<9250>>
+Undo
+
+<<9251>>
+Clear sketch
+
+<<9252>>
+Sketch area: draw with a mouse, pen or finger
+
+<<9253>>
+Saved on this device

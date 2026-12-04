@@ -1,0 +1,218 @@
+<<9001>>
+{0} · slide {1}
+<<9002>>
+AMN sheet p.{0}
+<<9003>>
+L{0} notes p.{1}
+<<9004>>
+CW brief p.{0}
+<<9005>>
+මේ page එක open කරලා check කරන්න
+<<9006>>
+page එක
+<<9007>>
+Slide check: මේ page එකේ වැරැද්දක් තියෙනවා
+<<9008>>
+ඔයාගේ browser එකේ default voice එක
+<<9009>>
+මේක ශබ්ද නඟලා කියවන්න
+<<9010>>
+කියවන එක නවත්තන්න
+<<9011>>
+Domain restriction එකෙන් කරන්නේ left value එක set එකේ තියෙන pairs විතරක් තියාගන්න එක. උදාහරණයක් විදිහට, A domain restriction R.
+<<9012>>
+topic {1} න් {0}
+<<9013>>
+AI illustration එකක් (උපමාවක් විතරයි, slides වලින් නෙවෙයි)
+<<9014>>
+L1 slide 24 එකේ example එකෙන් ඇඳපු එකක්
+<<9015>>
+L3 slide 21 එකෙන් ආයෙත් ඇඳපු එකක්. කොළ පාටින් පෙන්නන්නේ e → 5 → purple path එක
+<<9016>>
+අළු පාට නම් වලට arrows නෑ
+<<9017>>
+Playground එකේ try කරලා බලන්න →
+<<9018>>
+ප්‍රශ්නය: 
+<<9019>>
+Theory: 
+<<9020>>
+උත්තරය මෙතන හදලා තියෙන්නේ, sheet එකේ print කරලා නෑ
+<<9021>>
+මේ topic එකට තවම tutorial questions නෑ. "Check yourself" points පාවිච්චි කරන්න.
+<<9022>>
+point {1} න් {0}
+<<9023>>
+උත්තරය පෙන්වන්න
+<<9024>>
+මගේම පැහැදිලි කිරීමක් හරි trick එකක් හරි. slide එකේ print කරලා නෑ, හැබැයි link කරපු slide එකෙන් මේ අදහසට support එකක් තියෙනවා.
+<<9025>>
+diagram එක ලොකු කරන්න: 
+<<9026>>
+AI diagram එකක්, labels ටික slide එකට අනුව check කරලා තියෙන්නේ
+<<9027>>
+හැම topic එකක්ම
+<<9028>>
+{0} / {1} nailed
+<<9029>>
+මේ filter එකේ තව මුකුත් නෑ. මෙතන තියෙන හැම question එකක්ම nailed විදිහට mark කරලා තියෙන්නේ.
+<<9030>>
+practice වෙන්න ඕනෙ
+<<9031>>
+උත්තරය මෙතන හදලා තියෙන්නේ, sheet එකේ print කරලා නෑ. "Theory" slide එකත් එක්ක check කරලා බලන්න.
+<<9032>>
+ඔයාගේ file එකේ bug එකක්
+<<9033>>
+යෝජිත උත්තරය, file එකේ නෑ
+<<9034>>
+Examples:
+<<9035>>
+Set calculator එක
+<<9036>>
+sets දෙක කොමා වලින් වෙන් කරපු lists විදිහට type කරන්න (numbers හරි නම් හරි). ඔයා type කරද්දීම Lecture 1 එකේ හැම operator එකක්ම update වෙනවා.
+<<9037>>
+A වල elements 5 ක් හෝ ඊට අඩුවෙන් තියෙනකොට විතරයි පෙන්නන්නේ
+<<9038>>
+({0} subsets = 2^{1})
+<<9039>>
+(list කරන්න බැරි තරම් වැඩියි)
+<<9040>>
+Relation &amp; function lab
+<<9041>>
+pairs add කරන්න හරි remove කරන්න හරි grid එක click කරන්න. diagram එක, L3 operators සහ L4 function checks ඔක්කොම එකපාර update වෙනවා. restrictions ටික try කරලා බලන්න <b>left</b> values (S) සහ <b>right</b> values (T) ටිකක් තෝරගන්න.
+<<9042>>
+Source set එක
+<<9043>>
+Target set එක
+<<9044>>
+Pairs: rows කියන්නේ source values, columns කියන්නේ target values
+<<9045>>
+S (left values)
+<<9046>>
+T (right values)
+<<9047>>
+මේක function එකක්ද? (Lecture 4)
+<<9048>>
+(relation එකක් විතරයි)
+<<9049>>
+functions වලට විතරයි අහන්නේ
+<<9050>>
+හැම left value එකකටම තියෙන්නේ උපරිම එක arrow එකයි
+<<9051>>
+{0} වලට එක arrow එකකට වඩා තියෙනවා
+<<9052>>
+හැම source value එකක්ම use කරලා තියෙනවා
+<<9053>>
+{0} වලට value එකක් නෑ
+<<9054>>
+arrows දෙකක් එකම target එකට වදින්නේ නෑ
+<<9055>>
+{0} ට එක පාරකට වඩා වැදිලා තියෙනවා
+<<9056>>
+හැම target value එකකටම වැදිලා තියෙනවා
+<<9057>>
+{0} ට කවදාවත් වැදිලා නෑ
+<<9058>>
+හොඳම type එක
+<<9059>>
+Override සහ compose
+<<9060>>
+relations දෙක maplets විදිහට type කරන්න. «R <+ S» සහ «S <+ R» වෙනස් වෙන්නේ කොහොමද කියලා බලන්න, ඒ වගේම «R ; S» සඳහා arrows දිගේ යන්න.
+<<9061>>
+R ; S: R arrow එකක් දිගේ ගිහින්, ඊළඟට S arrow එකක් දිගේ යන්න
+<<9062>>
+Equivalence / partial-order checker එක
+<<9063>>
+<b>එක</b> set එකක් උඩ relation එකක්. pairs ටික් කරලා properties හතරෙන් මොනවද hold වෙන්නේ කියලා බලන්න, එකක් fail වුණොත් counter-example එකකුත් එක්කම. Week 5 questions පහම examples විදිහට load කරලා තියෙනවා.
+<<9064>>
+{0} අඩුයි
+<<9065>>
+හැම (x,x) ම තියෙනවා
+<<9066>>
+{0} තියෙනවා හැබැයි {1} නෑ
+<<9067>>
+වෙනස් values එක්ක {0} සහ {1}
+<<9068>>
+{0} සහ {1} තියෙනවා හැබැයි {2} නෑ
+<<9069>>
+Truth-table builder එක
+<<9070>>
+<code>not</code>, <code>&amp;</code>, <code>or</code>, <code>=&gt;</code>, <code>&lt;=&gt;</code> සහ brackets එක්ක formula එකක් type කරන්න. මේ tool එකෙන් මුලින්ම not, ඊළඟට &amp;, ඊළඟට or, ඊළඟට =&gt;, ඊටපස්සේ &lt;=&gt; apply කරනවා. සැකයක් තියෙනවා නම්, slide එකේ කියන විදිහට brackets දාන්න.
+<<9071>>
+variables 6 ක් හෝ ඊට අඩුවෙන් use කරන්න
+<<9072>>
+quantifiers වල order එක වැදගත්ද?
+<<9073>>
+Lecture 5, slide 15. sets දෙක edit කරලා "හැම x කටම ඒක බෙදෙන y එකක් තියෙනවා" කියන එක සහ "හැම x ම බෙදන එක y එකක් තියෙනවා" කියන එක සසඳලා බලන්න. slide එකේම තියෙන example එක වන AA = {4, 6, 10} එකෙන් දෙකම true වෙන නිසා (2 න් තුනම බෙදෙනවා), මේක පටන් ගන්නේ {4, 9, 10} න්. බලාගන්න slide එකේ numbers දාලා try කරලා බලන්න.
+<<9074>>
+Source:
+<<9075>>
+slide එකේ AA = {4, 6, 10}
+<<9076>>
+AA (numbers)
+<<9077>>
+BB (numbers)
+<<9078>>
+{0} න් බෙදෙනවා
+<<9079>>
+කිසිම y එකක් හරියන්නේ නෑ
+<<9080>>
+x = {0} වලදී fail වෙනවා
+<<9081>>
+හැම x ම බෙදනවා
+<<9082>>
+Sequence lab
+<<9083>>
+ඕනෑම sequence එකක් උඩ Lecture 7 හි operators. Positions පටන් ගන්නේ 1 න්.
+<<9084>>
+හිස් []
+<<9085>>
+t (s ^ t සඳහා)
+<<9086>>
+x (insert කිරීමට)
+<<9087>>
+[] සඳහා undefined
+<<9088>>
+n තියෙන්න ඕනෙ {0} වල
+<<9089>>
+s, function එකක් විදිහට
+<<9090>>
+s තියෙන්නේ iseq එකේද?
+<<9091>>
+s \/ t (set union එකක්!)
+<<9092>>
+function එකක් නෙවෙයි, ඒ නිසා sequence එකක් නෙවෙයි
+<<9093>>
+මේ lesson එක open කරන්න
+<<9094>>
+Team selection
+<<9095>>
+Match setup
+<<9096>>
+Game play
+<<9097>>
+2nd team set
+<<9098>>
+restart (හැම game එකක්ම play කරලා ඉවරයි)
+<<9099>>
+illustration එක ලොකු කරන්න: 
+<<9100>>
+AI illustration එක
+<<9101>>
+තව දවස් {0} යි
+<<9102>>
+13:00, Tuesday 17 November 2026 · Blackboard එකට submit කරන්න
+<<9103>>
+මේ section එකෙන් design එක පැහැදිලි කරලා, ඔයාට එකින් එක reveal කරගන්න පුළුවන් hints දෙනවා. මේකෙන් ඉවර කරපු machine එකක් දෙන්නේ නෑ. viva එකේදී ඔයාගේ වැඩ ගැන ඔයා කොච්චර හොඳට පැහැදිලි කරනවද කියන එක උඩ තමයි ගොඩක්ම marks හම්බෙන්නේ කියලා brief එකේ (page 3) කියලා තියෙනවා, ඒ නිසා .mch එක තනියම ලියන්න, hints පාවිච්චි කරන්නේ හිරවුණොත් විතරයි.
+<<9104>>
+brief එක, page එකෙන් page එක
+<<9105>>
+marks 100 තියෙන්නේ කොහෙද කියලා
+<<9106>>
+හැම block එකකම size එක තීරණය වෙන්නේ ඒකෙ marks අනුව. ඒක build කරන විදිහට jump වෙන්න එකක් click කරන්න.
+<<9107>>
+marks {0} ක්
+<<9108>>
+මුළු marks {0} යි. කිසිම operation එකකට කලින් marks 30 ක් (sets, constants, variables, invariant) ලැබෙනවා, ඒ නිසා මුලින්ම data model එක හරියට හදාගන්න; හැම operation එකක්ම depend වෙන්නේ ඒක උඩ.
+<<9109>>
+master කරගන්න ඕනෙ දේවල්

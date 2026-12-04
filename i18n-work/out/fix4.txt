@@ -1,0 +1,71 @@
+<<1007>>
+Requirements ඉඳන් Maintenance වෙනකල් stages හයක්: මුල් තුන යටින් bug markers, අන්තිම තුන යටින් magnifying glasses, දකුණට යන්න යන්න cost-to-fix bars හයියෙන් උඩට යනවා.
+
+<<1008>>
+Errors එන්නෙ මුල් කාලෙදිමයි, හැබැයි අහු වෙන්නෙ පරක්කු වෙලා. අහු වෙන්න පරක්කු වෙන්න වෙන්න ඒවා fix කරන්න යන වියදමත් වැඩියි.
+
+<<1009>>
+Panels තුනක්: එක speech bubble එකකින් වෙනස් shapes තුනකට බෙදෙනවා (Natural language), ප්‍රශ්නාර්ථ ලකුණක් තියෙන class diagram එකක් (UML), කළුවර grid එකක bugs දෙන්නෙක්ට torch එකක් ගහලා තියෙද්දි අනිත් අය හැංගිලා ඉන්නවා (Testing).
+
+<<1010>>
+Natural language වල තේරුම් කිහිපයක් එන්න පුළුවන් (ambiguous), UML formal නැහැ, testing වලින් හොයාගන්න පුළුවන් වෙන්නෙ අහම්බෙන් හරි අහු වෙන bugs විතරයි.
+
+<<1011>>
+ලාච්චු හයක් තියෙන cabinet එකක්, උඩ ඉඳන් පහළට: SETS, CONSTANTS / PROPERTIES, VARIABLES, INVARIANT (highlight කරලා), INITIALISATION, OPERATIONS.
+
+<<1012>>
+පිළිවෙළට තියෙන ප්‍රධාන clauses ටික: types, fixed values, state, rules, start values, actions.
+
+<<1013>>
+budget = 1000 ගාව තාප්පයක් තියෙන gauges තුනක්: spend = 0 සහ spend = 600 හරි දාලා තියෙනවා, spend = 1200 තාප්පෙ කඩාගෙන ගිහින් කපලා (cross කරලා) තියෙනවා.
+
+<<1014>>
+spend <= budget: 0 සහ 600 කියන්නෙ valid states, 1200 වලින් invariant එක break වෙනවා.
+
+<<1015>>
+පැදුරු (rugs) දෙකක් උඩ යාළුවො කණ්ඩායම් දෙකක්: rug දෙකෙන් එකක හරි ඉන්න හැමෝම තමයි union කියන්නෙ, overlap වෙන තැන ඉන්න අය intersection, A ගෙ rug එකේ විතරක් ඉන්න අය A - B.
+
+<<1016>>
+1 ඉඳන් 8ට අංක කරපු 8 by 8 board එකක්; (5,1) වල white king කෙනෙක්, row 7 දිගේ black pawns අටක් ඉන්නවා, ඒ වගේම ChessBoard = 1..8 * 1..8, WhiteKingStart = (5,1), BlackPawnStart = 1..8 * {7} කියලා labels තියෙනවා.
+
+<<1017>>
+Chessboard එකක derived sets: board එක තමයි 1..8 * 1..8, king පටන් ගන්නෙ (5,1) වලින්, pawns ලා row 7 පුරවනවා.
+
+<<1018>>
+Flowchart එක: C1 false වුණාම C2 වලට යනවා, C2 true වුණාම S2 වලට යනවා (highlight කරලා); S1 සහ ELSE: S කියන්නෙ අනිත් branches, මේ තුනම අන්තිමට එක තැනකින් එකතු වෙනවා.
+
+<<1019>>
+C1 false වෙලා C2 true වෙන නිසා, run වෙන්නෙ S2 විතරයි.
+
+<<1020>>
+වමේ, speaks: France වලින් French වලට, Canada වලින් English සහ French වලට, Spain වලින් Spanish වලට. දකුණෙ, spoken_in: ඒ ඊතල (arrows) හතරම අනිත් පැත්ත හරවලා.
+
+<<1021>>
+inverse එකෙන් හැම pair එකක්ම අනිත් පැත්ත හරවනවා (flip කරනවා): spoken_in = speaks~.
+
+<<1022>>
+Restriction කියන්නෙ pairs යන belt එකක තියෙන gate එකක් වගේ: match වෙන pairs විතරයි ඒකෙන් යන්නෙ, ඊටපස්සෙ R[A] වලින් තියාගන්නෙ දකුණු පැත්තෙ values විතරයි.
+
+<<1023>>
+Axes දෙකේම 1 ඉඳන් 8ට අංක කරපු 8 by 8 grid එකක්; (1,1) ඉඳන් (8,8) වෙනකල් diagonal cells විතරක් amber පාටින් පුරවලා, id(1..8) කියලා label කරලා තියෙනවා.
+
+<<1024>>
+id(1..8) කියන්නෙ main diagonal එක: හැම pair එකක්ම x |-> x.
+
+<<1025>>
+වමේ, for all: ළමයි පස් දෙනෙක්, හැමෝම අතේ පැන්සලක් තියෙනවා, හැමෝම යටින් හරි ලකුණක් (tick) දාලා. දකුණෙ, there exists: ළමයි පස් දෙනෙක්, මැද ඉන්න ළමයා අතේ විතරයි යතුරක් තියෙන්නෙ.
+
+<<1026>>
+for all (!) වෙන්න හැම student ටම pencil එකක් තියෙන්න ඕනෙ; there exists (#) වෙන්න යතුරක් තියෙන එක්කෙනෙක් හිටියම ඇති.
+
+<<1027>>
+උඩ පේළිය: block x එක z1, z2, z3 වල ඉස්සරහට slide වෙනවා (x -> s). යට පේළිය: block y එක z1, z2, z3 වල පිටිපස්සට එකතු වෙනවා (s <- y).
+
+<<1028>>
+x -> s වලින් x ව ඉස්සරහට දානවා; s <- y වලින් y ව පිටිපස්සට එකතු කරනවා.
+
+<<1029>>
+stacks තුනක්: 3 සහ 5 න් පටන් ගන්නවා, push(9) වලින් 9 ව උඩින්ම තියනවා, pop කළාම 3 සහ 5 ඉතුරු වෙලා 9 ව res = 9 කියලා පැත්තකින් තියනවා.
+
+<<1030>>
+push වලින් පිටිපස්සට (උඩටම) එකතු කරනවා; pop වලින් last(stack) return කරලා front(stack) තියාගන්නවා.

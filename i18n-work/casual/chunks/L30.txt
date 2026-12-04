@@ -1,0 +1,40 @@
+<<779>>
+A whiteboard trace for door d1 and key k1. Start: closed, locked, keys_in {}. insert(k1, d1): keys_in becomes {k1}. unlock(d1): lock_status becomes unlocked. opendoor(d1): door becomes open. closedoor(d1): door becomes closed. quicklock(d1): lock_status becomes locked and keys_in becomes {}. Each row shows why its precondition holds.
+<<780>>
+Each Safes operation changes one part of the state, and its precondition keeps both invariants true.
+<<781>>
+Safes' own operations: «insert(kk, dd)» (needs «unlocks(kk) = dd», calls «insertkey»); «extract(kk, dd)» (also needs the door **locked**, calls «removekey»); «unlock(dd)» (needs «unlocks~(dd) : keys_in», calls «unlockdoor»); «quicklock(dd)» (needs the door closed, does «lockdoor(dd) || removekey(unlocks~(dd))»).
+<<782>>
+Why does «extract» need the door locked? If you could pull the key out of an unlocked door, that door would be unlocked without its key in, breaking Safes' invariant.
+<<783>>
+Slide check: slides 32–33 say Locks does not promote Doors' «opendoor». Doors has no «opendoor»; its operation is «opening». «opendoor» is Locks' own operation.
+<<784>>
+State: d1 closed and unlocked, keys_in = {k1}, unlocks(k1) = d1. Can extract(k1, d1) run?
+<<785>>
+No. «extract» needs «lock_status(d1) = locked». Lock it first («lockdoor» or «quicklock», which also removes the key).
+<<786>>
+SEES and USES: read-only access
+<<787>>
+A shared noticeboard: many people can read it and act on what it says, but none of them can rewrite it.
+<<788>>
+M2 SEES M1 and M2 USES M1 both let M2 read M1's sets, constants and variables and call its enquiry operations, but never change M1. The difference: only USES lets M2's INVARIANT mention M1's variables, so M2's state may depend on M1's.
+<<789>>
+Two panels with M2 above M1. In both, M2's operations can read M1's variables and call query_op, but not change_op. In M2 SEES M1, there is no link from M2's INVARIANT to M1's variables, so M2's state cannot depend on M1. In M2 USES M1, a red arrow links M2's INVARIANT to M1's VARIABLES, so M2's state can depend on M1.
+<<790>>
+SEES and USES give the same read access; only USES links M2's invariant to M1's variables.
+<<791>>
+«MACHINE M2 SEES M1» and «MACHINE M2 USES M1»: M2 has **read access** to M1's sets, constants and variables, can call M1's **enquiry** operations (ones that don't change its state), and **can't** change M1. M1 is not under M2's control.
+<<792>>
+[[SEES|sees]]: M1's variables may be read in M2's «INITIALISATION» and operations, but **not in M2's INVARIANT**. So M2's state can't depend on M1's. SEES is often used so that **many** machines can share one component.
+<<793>>
+[[USES|uses]]: everything SEES gives, **plus** M1's variables may appear in M2's **INVARIANT** (and on the right of assignments). It captures a relationship between the two machines' states. A machine may appear in several USES clauses.
+<<794>>
+With USES, part of M1's invariant has to be **"passed up"** to M2, because M2's invariant now depends on M1's variables. With SEES nothing needs passing up.
+<<795>>
+M2's invariant needs to say «M2_var <= M1_var», and M2 must not change M1. SEES or USES?
+<<796>>
+«USES». Only USES lets M2's INVARIANT mention M1's variables. Both forbid changing M1.
+<<797>>
+Example: the Registrar (Life, Marriage)
+<<798>>
+A registry office: births and deaths in one book, marriages in another, and a registrar who keeps both books in step.

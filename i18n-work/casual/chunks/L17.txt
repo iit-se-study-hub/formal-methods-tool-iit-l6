@@ -1,0 +1,112 @@
+<<427>>
+**Building a machine: pick the line with two questions**. First, what type is the variable? Its invariant tells you: «s <: THING» is a set, «f : A +-> B» is a function, «n : NAT» is a number. Second, does the operation add, remove or change? Take that cell and write its PRE with it. For example, registering a new person is “function, adds”, so «PRE p : PERSON & p /: dom(age) THEN age := age \/ {p |-> 0} END».
+<<428>>
+The operation…
+<<429>>
+Set «s <: THING»
+<<430>>
+Function «f : A +-> B»
+<<431>>
+adds something new
+<<432>>
+«s := s \/ {x}» with PRE «x /: s»
+<<433>>
+«f := f \/ {x |-> y}» with PRE «x /: dom(f)»
+<<434>>
+removes something
+<<435>>
+«s := s - {x}» with PRE «x : s»
+<<436>>
+«f := {x} <<| f» with PRE «x : dom(f)»
+<<437>>
+changes an existing thing
+<<438>>
+not used
+<<439>>
+«f := f <+ {x |-> y}» with PRE «x : dom(f)»
+<<440>>
+Why is age <+ {Cindy |-> 24} better than age \/ {Cindy |-> 24}?
+<<441>>
+Union would **keep** «Cindy|->23» as well, so Cindy would have two ages and age would no longer be a function, breaking the invariant. Override replaces it.
+<<442>>
+equiv
+<<443>>
+Equivalence relations and partial orders
+<<444>>
+Sorting socks by colour: socks in the same pile are 'equivalent'. That's what an equivalence relation does.
+<<445>>
+Equivalence = reflexive + symmetric + transitive (groups alike things). Partial order = reflexive + ANTI-symmetric + transitive (lets you sort).
+<<446>>
+Left: socks sorted into piles by colour, an equivalence (same pile = equivalent). Right: getting dressed as a partial order: underwear before trousers before shoes, socks before shoes, shirt before jacket, and no order between socks and shirt.
+<<447>>
+An equivalence groups alike things (R S T); a partial order says what comes before what (R A T), and some pairs, like socks and shirt, have no order.
+<<448>>
+This topic is about relations from a set to **itself**, «R : X<->X», like "is friends with" on PERSON. We test R with a few yes/no **properties**, and two combinations have names. An [[equivalence relation]] **groups** alike things, like socks sorted into colour piles. A [[partial order]] **sorts** things into before/after, like **getting dressed**: socks before shoes, trousers before shoes, a shirt before a jacket. It is only **partial** because some pairs have no order: socks and shirt can go on either way round.
+<<449>>
+props
+<<450>>
+refl
+<<451>>
+sym
+<<452>>
+anti
+<<453>>
+trans
+<<454>>
+Each property is a test you can do by **scanning the list of pairs**. Here is what to look for in each one.
+<<455>>
+Test
+<<456>>
+Look for
+<<457>>
+It fails if
+<<458>>
+[[Reflexive]]
+<<459>>
+a loop «(x,x)» for **every** x in the set
+<<460>>
+any x is missing its loop
+<<461>>
+[[Symmetric]]
+<<462>>
+every «(x,y)» has its flip «(y,x)»
+<<463>>
+some «(x,y)» has no «(y,x)»
+<<464>>
+[[Anti-symmetric|anti-symmetric]]
+<<465>>
+no pair has its flip, except loops
+<<466>>
+both «(x,y)» and «(y,x)» are there with x ≠ y
+<<467>>
+[[Transitive]]
+<<468>>
+every chain «(x,y), (y,z)» has the shortcut «(x,z)»
+<<469>>
+a chain is missing its shortcut
+<<470>>
+props res
+<<471>>
+refl
+<<472>>
+sym
+<<473>>
+anti
+<<474>>
+trans
+<<475>>
+**Worked example**: A = {1,2,3} and R = {(1,1),(2,2),(3,3),(1,2),(2,1)}. Run the four tests one by one. R, S and T pass, so R is an **equivalence**, and its groups are {1, 2} and {3}.
+<<476>>
+Test
+<<477>>
+What you check
+<<478>>
+Result
+<<479>>
+[[Reflexive]]
+<<480>>
+«(1,1)», «(2,2)», «(3,3)» are all there
+<<481>>
+✓ pass
+<<482>>
+[[Symmetric]]

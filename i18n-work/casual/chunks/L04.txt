@@ -1,0 +1,50 @@
+<<75>>
+{x | x : NAT & x < 4} = {0, 1, 2, 3}, because NAT starts at 0 (the slide says {1,2,3}).
+<<76>>
+[[Set comprehension]] «{x | x:A & condition}» reads "all x from A that pass the condition". Example: «{x | x:NAT & x < 4}».
+<<77>>
+Slide check: the slide gives «{x | x : NAT & x < 4} = {1,2,3}». Because «NAT» includes 0, the correct answer is «{0,1,2,3}».
+<<78>>
+A number line from -3 to 5 with brackets for INTEGER, NAT from 0 and NAT1 from 1, plus pred and succ hops at 3.
+<<79>>
+INTEGER, NAT (from 0) and NAT1 (from 1); pred and succ step one left or right.
+<<80>>
+Number sets: «INTEGER» (ℤ, all whole numbers), «NAT» (ℕ, 0,1,2,…), «NAT1» (ℕ₁, 1,2,3,…). Arithmetic: «+ - * / mod **» (division «/» rounds down for naturals). «pred(x)» and «succ(x)» are x−1 and x+1; «/=» means ≠.
+<<81>>
+Write the even numbers below 20 as a set comprehension.
+<<82>>
+«{x | x : NAT & x < 20 & x mod 2 = 0}», which gives «{0,2,4,…,18}».
+<<83>>
+Kinds of sets: enumerated, deferred, derived
+<<84>>
+An enumerated set is an open filing cabinet: every item is listed. A deferred set is a sealed cabinet: it has a name, but its contents come later.
+<<85>>
+Enumerated sets list their elements ({yes, no}). Deferred sets leave elements unknown for now. Derived sets are built in CONSTANTS/PROPERTIES from other sets.
+<<86>>
+B machines can use three kinds of base sets: **built-in** (INTEGER, NAT, NAT1), **enumerated** ("here is the full list") and **deferred** ("there will be some, details later").
+<<87>>
+An [[enumerated set]] lists brand-new named values, like an [[enum]] in Java: «ANSWER = {yes, no}», «CURSOR_KEY = {Up_Key, Down_Key, Left_Key, Right_Key}».
+<<88>>
+A [[deferred set]] is just a name, e.g. «SETS Members». We don't say what's inside yet. This keeps the spec abstract; details are added later.
+<<89>>
+Comic: a card listing ANSWER = {yes, no}, and a sealed Members box whose Treasurer and Publicist tags point to the same person.
+<<90>>
+Enumerated sets list every value; deferred sets don't, and their constants could even be the same person.
+<<91>>
+Deferred sets are often pinned down partly with constants: «CONSTANTS TechLead, Treasurer, Publicist» and «PROPERTIES TechLead : Members & …». **Careful:** unlike elements of an enumerated set, constants **can be equal** (Treasurer and Publicist could be one person) unless you add «TechLead /= Treasurer & …».
+<<92>>
+An 8 by 8 board numbered 1 to 8 with a white king on (5,1), eight black pawns along row 7, and the labels ChessBoard = 1..8 * 1..8, WhiteKingStart = (5,1), BlackPawnStart = 1..8 * {7}.
+<<93>>
+Derived sets on a chessboard: the board is 1..8 * 1..8, the king starts at (5,1), the pawns fill row 7.
+<<94>>
+[[Derived sets]] are built from other sets in «CONSTANTS»/«PROPERTIES» using ∪ ∩ − × POW. Chess example: «ChessBoard = 1..8 * 1..8», «WhiteKingStart = (5,1)», «BlackPawnStart = 1..8 * {7}».
+<<95>>
+FamilyGatherings: «Conflict = {Beth, Carl}» and «PossibleMeetings = {S | S <: Family & Conflict /<: S}», meaning any group of family members **except** groups containing both Beth and Carl.
+<<96>>
+Slide check: CONSTANTS says «PossibleGatherings» but PROPERTIES uses «PossibleMeetings». The names must match in a real machine.
+<<97>>
+Your own **Sets.mch** shows both kinds: «DAYS={Mon,…,Sun}» is enumerated and «COURSE» is deferred, with constants «SE : COURSE & CS : COURSE».
+<<98>>
+In «SETS Members», can we tell how many members there are?
+<<99>>
+No. It is a **deferred** set; its elements are left open on purpose.

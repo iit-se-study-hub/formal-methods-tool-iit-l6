@@ -1,0 +1,56 @@
+<<145>>
+එක පැත්තක කට්ටිය ඉන්නවා, අනිත් පැත්තේ පාටවල් තියෙනවා. relation එකක් කියන්නේ ඒ දෙගොල්ලෝ අතර තියෙන link වල set එකට, කෙනෙක්ට link කිහිපයක් තියෙන්නත් පුළුවන්, එකක්වත් නැති වෙන්නත් පුළුවන්.
+<<146>>
+X සහ Y අතර relation එකක් කියන්නේ නිකන්ම x |-> y වගේ pairs තියෙන set එකක්. ඒකේ type එක X <-> Y. dom = ඇත්තටම පාවිච්චි කරලා තියෙන වම් පැත්තේ values ටික, ran = ඇත්තටම පාවිච්චි කරලා තියෙන දකුණු පැත්තේ values ටික.
+<<147>>
+Alice, Bob, Carl, Diane කියන කට්ටිය Black, Green, Blue, Red කියන පාටවල් වලට link වෙලා ඉන්නේ. Alice පාට දෙකකට කැමතියි, Bob එකකටයි, Carl එකකටවත් කැමති නෑ, Diane එකකටයි; Red වලට කවුරුත් කැමති නෑ.
+<<148>>
+එක්කෙනෙක්ට ඕනෑම link ගාණක් (දෙකක්, එකක් හෝ බින්දුවක්) තියෙන්න පුළුවන්, ඒ වගේම හැම පාටකටත් එහෙමයි.
+<<149>>
+[[relation]] එකකින් කරන්නේ එක set එකක තියෙන දේවල් තවත් set එකක තියෙන දේවල් එක්ක link කරන එක, හරියට "කවුද මොන පාටටද කැමති" වගේ. කෙනෙක්ට පාට කිහිපයකට, එකකට, හෝ එකකටවත් කැමති නොවී ඉන්න පුළුවන්. ඒක නිකන්ම **link වල list එකක්** විතරයි.
+<<150>>
+Alice |-> Green කියන maplet එකේ වම් පැත්තේ People වලින් Alice ඉන්නවා, දකුණු පැත්තේ Colours වලින් Green තියෙනවා. Favourites කියන සම්පූර්ණ relation එකම ඒ වගේ pairs තියෙන set එකක්, ඒකේ type එක People <-> Colours.
+<<151>>
+|-> එකෙන් එක ordered pair එකක් හදනවා; relation එකක් කියන්නේ ඒ වගේ ඒවගේ set එකක්, ඒකේ type එක People <-> Colours.
+<<152>>
+හැම link එකක්ම «Alice |-> Green» විදිහට ලියන [[maplet]] එකක් (ordered pair එකක්). relation එකක් කියන්නේ **ඒ වගේ pairs වල set එකක්**. ඒකේ type එක ලියන්නේ «People <-> Colours» කියලා.
+<<153>>
+R = {1 |-> a, 2 |-> b, 3 |-> b} කියන relation එක විදි තුනකට පෙන්නලා තියෙනවා: pairs වල list එකක් විදිහට, 3 × 2 grid එකක් වෙන X*Y එකේ හරි ලකුණු දාපු කොටු තුනක් විදිහට, සහ POW(X*Y) එකේ තියෙන elements 64න් එකක් විදිහට.
+<<154>>
+R : X <-> Y, R <: X*Y සහ R : POW(X*Y) කියන තුනෙන්ම කියන්නේ එකම දේ.
+<<155>>
+එකම දේ කියන්න පුළුවන් විදි තුනක්: x ∈ X සහ y ∈ Y වෙන (x,y) pairs වල set එකක්; «X*Y» වල subset එකක්; «POW(X*Y)» වල element එකක්.
+<<156>>
+Table: (Alice, green) කියන එක ProB එකෙන් බාරගත්තට Atelier B එකෙන් reject කරනවා; Alice |-> green කියන එක දෙකෙන්ම බාරගන්නවා.
+<<157>>
+හැම machine එකකම |-> පාවිච්චි කරන්න: ඒක ProB සහ Atelier B දෙකේම වැඩ කරනවා.
+<<158>>
+ProB එකෙන් pair එකකට «(Alice, green)» කියන එකත් බාරගන්නවා, හැබැයි **Atelier B එකෙන් බාරගන්නේ නෑ**. ඒ නිසා පරිස්සමට «|->» පාවිච්චි කරන්න.
+<<159>>
+People කියන source එක ඇතුළේ dom(Favourites) = {Alice, Bob, Diane} තියෙනවා, Carl ඉන්නේ ඒකෙන් එළියේ. Colours කියන target එක ඇතුළේ ran(Favourites) = {Black, Green, Blue} තියෙනවා, Red තියෙන්නේ ඒකෙන් එළියේ.
+<<160>>
+source සහ target කියන්නේ සම්පූර්ණ types දෙක; dom සහ ran කියන්නේ ඇත්තටම pairs වල පෙනී ඉන්න values ටික විතරයි.
+<<161>>
+හැම relation එකක් එක්කම sets හතරක් යනවා. **source** (People) සහ **target** (Colours) කියන්නේ සම්පූර්ණ types දෙක. «dom» කියන [[domain]] එකයි «ran» කියන [[range]] එකයි කියන්නේ pairs වල **ඇත්තටම පෙනී ඉන්න** values ටික විතරයි.
+<<162>>
+People ඉඳන් Colours වලට යන ඊතල රූපසටහනේ dom {Alice, Bob, Diane} සහ ran {Black, Green, Blue} වරහන් දාලා වෙන් කරලා තියෙනවා; Carl, White සහ Red අළු පාට කරලා (greyed out) තියෙන්නේ.
+<<163>>
+dom සහ ran කියන්නේ ඇත්තටම pairs වල පෙනී ඉන්න values ටික විතරයි.
+<<164>>
+«Favourites = {Alice|->Black, Alice|->Green, Bob|->Green, Diane|->Blue}» වලට: «dom(Favourites) = {Alice, Bob, Diane}» (Carl මොකටවත් කැමති නෑ), «ran(Favourites) = {Black, Green, Blue}».
+<<165>>
+Slide check: 5 වෙනි slide එකේ print වෙලා තියෙන්නේ «dom(Favourites) = {Alice, Bob, Ellen}» කියලා. Ellen මේ relation එකේ නෑ; එතනට එන්න ඕනේ Diane.
+<<166>>
+වම් පැත්තේ, speaks: France ඉඳන් French වලට, Canada ඉඳන් English සහ French වලට, Spain ඉඳන් Spanish වලට. දකුණු පැත්තේ, spoken_in: ඒ ඊතල හතරම අනිත් පැත්තට හරවලා තියෙන්නේ.
+<<167>>
+inverse එකෙන් හැම pair එකක්ම අනිත් පැත්ත හරවනවා: spoken_in = speaks~.
+<<168>>
+relation එකක් **එකම set එකක් ඇතුළේ** තියෙන්නත් පුළුවන්, උදාහරණයක් විදිහට «parent : Person <-> Person». [[inverse]] එකෙන් හැම pair එකක්ම අනිත් පැත්ත හරවනවා: «speaks : COUNTRY <-> LANGUAGE» එකෙන් අපිට «spoken_in : LANGUAGE <-> COUNTRY» ලැබෙනවා.
+<<169>>
+source එක {1,2,3} වෙන R = {1|->a, 1|->b, 3|->a} තියෙනවා. dom(R) සහ ran(R) මොනවද?
+<<170>>
+«dom(R) = {1,3}» (2 කවදාවත් පාවිච්චි වෙලා නෑ) සහ «ran(R) = {a,b}».
+<<171>>
+Pairs තෝරගන්න එක: restriction සහ image
+<<172>>
+restrict

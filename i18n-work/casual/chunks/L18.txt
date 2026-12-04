@@ -1,0 +1,98 @@
+<<483>>
+«(1,2)» has «(2,1)»; loops are their own flip
+<<484>>
+✓ pass
+<<485>>
+[[Anti-symmetric|anti-symmetric]]
+<<486>>
+«(1,2)» and «(2,1)» are both there, and 1 ≠ 2
+<<487>>
+✗ fail
+<<488>>
+[[Transitive]]
+<<489>>
+«(1,2), (2,1)» needs «(1,1)»: there. «(2,1), (1,2)» needs «(2,2)»: there
+<<490>>
+✓ pass
+<<491>>
+Four panels: self-loops (reflexive), arrows both ways (symmetric), a to b to c with a dashed a to c (transitive), and socks sorted into colour piles.
+<<492>>
+Reflexive, symmetric and transitive together sort a set into groups.
+<<493>>
+props
+<<494>>
+refl
+<<495>>
+sym
+<<496>>
+trans
+<<497>>
+**Equivalence** «R : X<->X» needs **all three** properties below. Each row is one test, and R must pass every row. When it does, the set splits into **groups** (equivalence classes): everyone in a group relates to everyone else in it, and to no one outside it.
+<<498>>
+Property
+<<499>>
+Rule in B
+<<500>>
+What it means (x ~ y = same birthday month)
+<<501>>
+[[Reflexive]]
+<<502>>
+everyone relates to themselves: Ann ~ Ann
+<<503>>
+[[Symmetric]]
+<<504>>
+it works both ways: Ann ~ Bob, so Bob ~ Ann
+<<505>>
+[[Transitive]]
+<<506>>
+chains carry through: Ann ~ Bob and Bob ~ Cat, so Ann ~ Cat
+<<507>>
+f maps people to age brackets: Ann (19) and Cat (17) to teens, Bob (23) and Eve (21) to 20s, Dan (34) to 30s. The equivalence groups are Ann ~ Cat, Bob ~ Eve, and Dan alone.
+<<508>>
+x ~ y exactly when f(x) = f(y): people with the same age bracket land in the same group.
+<<509>>
+The easiest way to make an equivalence: pick a **feature** with a total function «f : A --> B», like age bracket, colour or timestamp. Then say «x ~ y» exactly when «f(x) = f(y)», meaning "same feature". This always passes all three tests. You share your own feature (R). If mine equals yours, yours equals mine (S). If Ann matches Bob and Bob matches Cat, then Ann matches Cat (T).
+<<510>>
+Left: getting dressed as a partial order (underwear before trousers before shoes, socks before shoes, shirt before jacket, socks and shirt unordered) with the three rules Reflexive, Antisymmetric and Transitive. Right: the subsets of {1, 2} ordered by <:, where {1} and {2} can't be compared. Bottom: equivalence is R S T, partial order is R A T.
+<<511>>
+A partial order sorts things: check R, A and T. It's partial because some pairs, like socks and shirt or {1} and {2}, can't be compared. Equivalence differs only in the middle rule (Symmetric instead of Antisymmetric).
+<<512>>
+props
+<<513>>
+refl
+<<514>>
+anti
+<<515>>
+trans
+<<516>>
+**Partial order** (written ≤) also needs three properties, but the **middle one changes**: [[anti-symmetric]] instead of symmetric. In the example, x ≤ y means "x goes on before y, or x is y" when getting dressed.
+<<517>>
+Property
+<<518>>
+Rule in B
+<<519>>
+What it means (getting dressed)
+<<520>>
+[[Reflexive]]
+<<521>>
+every item counts as ≤ itself: socks ≤ socks
+<<522>>
+[[Anti-symmetric|anti-symmetric]]
+<<523>>
+two different items can't each go before the other: socks go before shoes, so shoes never go before socks
+<<524>>
+[[Transitive]]
+<<525>>
+underwear ≤ trousers and trousers ≤ shoes, so underwear ≤ shoes
+<<526>>
+**Symmetric and anti-symmetric are not opposites.** Symmetric: every arrow has its way back. Anti-symmetric: no arrow between two **different** things has its way back. Loops «(x,x)» are fine in both, so a relation can be both, or neither.
+<<527>>
+R on {1,2,3}
+<<528>>
+Symmetric?
+<<529>>
+Anti-symmetric?
+<<530>>
+✓ every pair has its flip
+<<531>>
+✗ 1 and 2 point both ways

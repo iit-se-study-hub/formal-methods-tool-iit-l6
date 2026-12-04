@@ -1,0 +1,124 @@
+<<361>>
+«[1,2,4,5]» මැදට 3 දාන්න: «((s/|\2) <- 3) ^ (s\|/2) = [1,2,3] ^ [4,5] = [1,2,3,4,5]». «[1,2,3,4,5]» වලින් 4 වෙනි එක අයින් කරන්න: «(s/|\3) ^ (s\|/4) = [1,2,3,5]».
+<<362>>
+අගය අනුව ෆිල්ටර් කිරීම: ඔයාට ඕන කරන positions ටික හොයාගෙන, ඒවා «select» කියන sequence එකක් බවට පත් කරලා, ඊට පස්සේ «select ; seq» compose කරන්න. «[1,2,3,4,3,2,1,4,2,1,3]» සඳහා ඔත්තේ (odd) අගයන් තියෙන්නේ «[1,3,5,7,10,11]» කියන positions වලයි, ඒකෙන් «[1,3,3,1,1,3]» ලැබෙනවා.
+<<363>>
+s = [a,b,c,d,e]. s /|\ 3 සහ s \|/ 3 කියන්නේ මොනවද?
+<<364>>
+«[a,b,c]» සහ «[d,e]».
+<<365>>
+A = {1,…,8}, B = {1,4,7,9,10}, C = {2,4,6}, D = 1..12. card(B), C /\ 1..5, B \/ C සහ A - B වල අගයන් හොයන්න.
+<<366>>
+«card(B) = 5» · «C /\ 1..5 = {2,4}» · «B \/ C = {1,2,4,6,7,9,10}» · «A - B = {2,3,5,6,8}».
+<<367>>
+සමහර sets ටිකමයි. C = {2,4,6} සඳහා POW(C) ලියන්න.
+<<368>>
+2³ = 8 subsets: «{}, {2}, {4}, {6}, {2,4}, {2,6}, {4,6}, {2,4,6}».
+<<369>>
+හරිද වැරදිද: 5 : D, 4 : B, A <: D, B <: A, C <<: B, {2,4} : POW(C).
+<<370>>
+«5 : D» **T** · «4 : B» **T** · «A <: D» **T** (1..8 කියන්නේ 1..12 ඇතුළේ තියෙනවා) · «B <: A» **F** (9 සහ 10 A ඇතුළේ නෑ) · «C <<: B» **F** (2 සහ 6 B ඇතුළේ නෑ) · «{2,4} : POW(C)» **T** ({2,4} කියන්නේ C වල subset එකක්).
+<<371>>
+Set comprehension පාවිච්චි කරලා, 20 ට වඩා අඩු ඉරට්ටේ සංඛ්‍යා ටික අර්ථ දක්වන්න.
+<<372>>
+«{x | x : NAT & x < 20 & x mod 2 = 0}».
+<<373>>
+A = {1..10}, B = {2,4,6,8,10}, C = {3,4,5,6}. B ∩ C සහ A − B වල අගයන් හොයන්න.
+<<374>>
+සමහර sets ටිකමයි. card(B * C) කියන්නේ කීයද?
+<<375>>
+5 × 4 = **20** ක් ජෝඩු තියෙනවා. Product එකක ප්‍රමාණය කියන්නේ ඒවායේ ප්‍රමාණ වල ගුණිතයයි.
+<<376>>
+සමහර sets ටිකමයි. card({B, C}) කියන්නේ කීයද?
+<<377>>
+**2**. මේ set එකේ elements දෙකක් තියෙනවා, ඒ වගේම ඒ හැම element එකක්ම අහම්බෙන් set එකක් වෙනවා.
+<<378>>
+C = {3,4,5,6}. POW(C) එකට elements කීයක් තියෙනვද? කීපයක් ලියන්න.
+<<379>>
+Prime = {21,31}, Odd = {31,33,52,72,13}. Prime ∩ Odd, Odd − Prime, card(Prime ∪ Odd), card({Prime, Odd}) වල අගයන් හොයන්න.
+<<380>>
+M = {x | x:NAT & x<=15 & x mod 3 = 0}, N = {y | y:NAT & y<=15 & y mod 2 = 1}. M සහ N ලැයිස්තුගත කරන්න.
+<<381>>
+«M = {0,3,6,9,12,15}» (0 ගණන් ගන්නවා, NAT පටන් ගන්නේ 0 න්) · «N = {1,3,5,7,9,11,13,15}».
+<<382>>
+හරිද වැරදිද: (a) min(M) < max(N)  (b) P = {{2,4},{4,6,8},{8,10,12}} සඳහා ⋂P = {4}  (c) (3 : M) & (3 /: N)
+<<383>>
+(a) **සත්‍යයි (True)**: 0 < 15. (b) **අසත්‍යයි (False)**: sets තුනටම පොදු කිසිම දෙයක් නෑ, ඒ නිසා ⋂P = {}. (c) **අසත්‍යයි (False)**: 3 ∈ M, හැබැයි 3 ∈ N වෙනවා, ඒ නිසා «3 /: N» කියන එක වැරදියයි.
+<<384>>
+හරිද වැරදිද: (d) min(M) = min(N) හෝ 3..9 <: N \/ M  (e) (M − N) /= (N − M)
+<<385>>
+(d) **අසත්‍යයි (False)**: 0 ≠ 1, ඒ වගේම 4 සහ 8 කියන ඒවා N ∪ M වල නෑ. (e) **සත්‍යයි (True)**: M − N = {0,6,12} සහ N − M = {1,5,7,11,13}.
+<<386>>
+ParkingLot PROPERTIES: «4 <= card(VEHICLES) & MaxParkingSpots : NAT1 & MaxParkingSpots < card(VEHICLES) & QueueLimit : NAT1 & QueueLimit <= MaxParkingSpots * 3». මේක සාමාන්‍ය ඉංග්‍රීසියෙන් කියන්නේ කොහොමද?
+<<387>>
+අඩුම ගානේ වාහන හතරක්වත් තියෙනවා. පාකින් ඉඩ ප්‍රමාණය වාහන ගාණට වඩා අඩුයි. පෝලිමේ ඉන්න පුළුවන් උපරිම වාහන ගාණ ඉඩ ප්‍රමාණය මෙන් තුන් ගුණයක් හෝ අඩුයි.
+<<388>>
+ParkingLot INVARIANT: «parkedVehicles <: VEHICLES & waitingQueue <: VEHICLES & parkedVehicles /\ waitingQueue = {} & card(parkedVehicles) <= MaxParkingSpots & card(waitingQueue) <= QueueLimit». සාමාන්‍ය ඉංග්‍රීසියෙන්?
+<<389>>
+පාක් කරපු සහ පෝලිමේ ඉන්න වාහන දෙකම VEHICLES වලින් තමයි අරන් තියෙන්නේ. කිසිම වාහනයක් එකම වෙලාවට පාක් කරලත් **සහ** පෝලිමෙත් නෑ. පාක් කරපු වාහන කවදාවත් ඉඩ ප්‍රමාණය ඉක්මවා යන්නේ නෑ. පෝලිම කවදාවත් සීමාව ඉක්මවා යන්නේ නෑ.
+<<390>>
+LibraryManagement: availableBooks සහ borrowedBooks සඳහා invariant එක ලියන්න.
+<<391>>
+«availableBooks <: BOOKS & borrowedBooks <: BOOKS & availableBooks /\ borrowedBooks = {}». «availableBooks := BOOKS || borrowedBooks := {}» මගින් initialise කරන්න.
+<<392>>
+LibraryManagement: borrowBook ලියන්න.
+<<393>>
+«borrowBook(bb) = PRE bb : BOOKS & bb : availableBooks THEN availableBooks := availableBooks - {bb} || borrowedBooks := borrowedBooks \/ {bb} END». මේකට parameter එකක් ඕන වෙනවා, ඒ වගේම precondition එකෙන් කලින්ම අරන් ගිය පොතක් ආයეც ගන්න එක නවත්තනවා.
+<<394>>
+LibraryManagement: noOfBooksBorrowed ලියන්න.
+<<395>>
+«nn <-- noOfBooksBorrowed = BEGIN nn := card(borrowedBooks) END». Input parameter එකක් නෑ, output එකක් තියෙනවා.
+<<396>>
+PaperRound අභ්‍යාසය 1.6: ෂීට් ලැබෙන ගෙදරක් නම් 1 আউটপুট (output) කරන «ans <-- getsPapers(houseNumber)» එකතු කරන්න.
+<<397>>
+PaperRound_complete.mch වලින්: «answer <-- getsPapers(houseNumber) = PRE houseNumber : NAT1 & houseNumber : houseNumbers THEN answer := 1 END».
+<<398>>
+PaperRound අභ්‍යාසය 1.7: «cancelPapers(houseNumber)» එකතු කරන්න.
+<<399>>
+«cancelPapers(houseNumber) = PRE houseNumber : NAT1 & houseNumber : houseNumbers THEN houseNumbers := houseNumbers - {houseNumber} END». මේක addNewHouse වලට අනිත් පැත්තයි.
+<<400>>
+Test table එක: houseNumbers = {1,5,10} වෙලාවක PaperRound එකට add(0) කෝල් කළොත් මොකද වෙන්නේ?
+<<401>>
+Precondition එක වන «new : NAT1» කියන එක **වැරදියි (false)** (0 කියන්නේ NAT1 වල නෑ), ඒ නිසා state එක «{1,5,10}» විදිහටම තියෙනවා වගේම ප්‍රතිඵලය **PC failed** වෙනවා.
+<<402>>
+Tutorial 3.5: පත්‍ර ලැබෙන ගෙවල් වලට විතරයි මැගසින් එකක් ලැබෙන්න පුළුවන්. ඒක invariant පේළියක් විදිහට ලියන්න.
+<<43>>
+«magazines <: houseNumbers». ඊට පස්සේ cancelPapers වගේ operations වලින් houses ලා magazines වලිනුත් අයින් කරන්න ඕනේ, නැත්නම් ඒකෙන් invariant එක කැඩෙනවා.
+<<404>>
+Tutorial 3.7: ඩිලිවරි යන්න පුළුවන් උපරිම ගෙවල් 10 කටයි. මොනවද වෙනස් වෙන්නේ?
+<<405>>
+INVARIANT එකට «card(houseNumbers) <= 10» එකතු කරන්න, addNewHouse ගේ precondition එකට «card(houseNumbers) < 10» එකතු කරන්න, ඒ වගේම «howmanymore» මගින් «10 - card(houseNumbers)» output කරන්න.
+<<406>>
+Favourites: removeAllFavourites(person) ලියන්න.
+<<407>>
+«removeAllFavourites(person) = PRE person : PEOPLE THEN favColor := {person} <<| favColor END». Domain anti-restriction මගින් වම් පැත්තේ ඒ පුද්ගලයා ඉන්න හැම ජෝඩුවක්ම අයින් කරනවා.
+<<408>>
+Favourites: getFavouriteColor(person) ලියන්න, ඒකෙන් ඔවුන්ගේ හැම පාටක්ම දෙනවා.
+<<409>>
+«cc <-- getFavouriteColor(person) = PRE person : PEOPLE THEN cc := favColor[{person}] END». **Square brackets** පාවිච්චි කරන්න: relational image එකෙන් පාට වල set එකක් දෙනවා.
+<<410>>
+Favourites: getPeople(color) ලියන්න.
+<<411>>
+«pp <-- getPeople(color) = PRE color : COLOR THEN pp := favColor~[{color}] END». නැත්නම් «dom(favColor |> {color})» විදිහටත් ලියන්න පුළුවන්.
+<<412>>
+Favourites: updateFavourites(person, color) ලියන්න, ඒකෙන් ඔවුන්ගේ කලින් පාටවල් වෙනුවට අලුත් ඒවා දානවා.
+<<413>>
+«updateFavourites(person, color) = PRE person : PEOPLE & color : COLOR THEN favColor := favColor <+ {person |-> color} END». Override මගින් පරණ පාටවල් අයින් කරනවා.
+<<414>>
+Favourites: getPeopleWithColors(colors) මගින් සමහර පාට වලට අදාළ maplets ඔක්කොම දෙනවා.
+<<415>>
+«mm <-- getPeopleWithColors(colors) = PRE colors <: COLOR THEN mm := favColor |> colors END». Range restriction මගින් පාට set එකේ තියෙන ජෝඩු ටික තියාගන්නවා.
+<<416>>
+Favourites = {Alice|->Black, Alice|->Green, Bob|->Green, Diane|->Blue}. dom සහ ran කියන්නේ මොනවද?
+<<417>>
+«dom = {Alice, Bob, Diane}», «ran = {Black, Green, Blue}». (Slide එකේ "Ellen" කියන්නේ වැරැද්දක්.)
+<<418>>
+parent : Person <-> Person දීලා තියෙනකොට, grandparent සහ sibling අර්ථ දක්වන්න.
+<<419>>
+«grandparent = parent ; parent» සහ «sibling = parent ; parent~».
+<<420>>
+"කිසිම නීතිඥයෙක් එකම නඩුවක plaintiff සහ defendant දෙපැත්තම වෙනුවෙන් පෙනී ඉන්නේ නෑ" කියලා ලියන්න.
+<<421>>
+«(plaintiffs ; attorney) /\ (defendants ; attorney) = {}».
+<<422>>
+owner : CAR <-> PERSON. Function එකක්ද? මොන ගුණාංගද තියෙන්නේ?

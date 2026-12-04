@@ -1,0 +1,36 @@
+<<572>>
+Only **symmetric**. Not reflexive: there are no loops at all. Not anti-symmetric: 1 and 2 point both ways. Not transitive: the chain (1,2), (2,1) needs the shortcut (1,1), which is missing.
+<<573>>
+Propositional logic and truth tables
+<<574>>
+Switches are true/false values; the bulb is the formula. Logic tells you when the bulb lights.
+<<575>>
+Propositional logic: true/false variables joined by & (and), or, not, => (implies), <=> (iff). Truth tables give the value. P => Q is only false when P is true and Q is false.
+<<576>>
+Left: proposition P "it is raining" is true, shown as a switch that is on; proposition Q "it is cold" is false, a switch that is off. Right: switches wired to a bulb. P & Q in series: the bulb stays off (F). P or Q in parallel: the bulb lights (T). not P flips it: off (F).
+<<577>>
+Each proposition is a switch: on = true, off = false. & needs both switches on, or needs just one, not flips the answer.
+<<578>>
+Light switches are either on or off. A [[proposition]] is a statement that is either **true** or **false**, like "it is raining". Logic lets you combine them, as in "raining **and** cold".
+<<579>>
+Table of the five operators with their maths symbol, ASCII spelling in B, spoken word, when each is true and when it is false: and, or, not, implies, if and only if.
+<<580>>
+One meaning, three spellings. In B you type the ASCII: &, or, not, =>, <=>.
+<<581>>
+Operators (maths / ASCII): ∧ «&» and · ∨ «or» or · ¬ «not» not · ⇒ «=>» [[implies]] · ⇔ «<=>» if and only if.
+<<582>>
+Coloured truth table for P1 and P2 with columns not P1, P1 & P2, P1 or P2, P1 => P2 and P1 <=> P2. The single odd cell is ringed in the &, or and => columns.
+<<583>>
+& is T only for T,T; or is F only for F,F; => is F only for T,F; <=> is T when the two match.
+<<584>>
+The [[truth table]] from the slide (P1, P2 →): **T,T** → not P1 = F, & = T, or = T, => = T, <=> = T · **T,F** → F, F, T, **F**, F · **F,T** → T, F, T, T, F · **F,F** → T, F, F, T, T.
+<<585>>
+Truth table for the rule if you drive, you must have a licence, one cartoon per row: driving with a licence, driving without a licence (stopped by a police officer), walking with a licence, and a child walking with no licence. Only driving without a licence breaks the rule.
+<<586>>
+P => Q is only false when P is true and Q is false: driving without a licence. If you aren't driving, the rule can't be broken.
+<<587>>
+The one people get wrong is «=>». Think of a rule a police officer checks: "if you drive, you must have a licence". It is only **broken** when you drive without a licence. If you aren't driving, the rule says nothing about you, so it can't be broken, and the result is true.
+<<588>>
+Two evaluation trees for A & B or C with A = F, B = F, C = T. Left, (A & B) or C, which precedence picks: & gives F, then or gives T. Right, A & (B or C): or gives T, then & gives F.
+<<589>>
+Evaluate bottom-up. A & B or C means (A & B) or C, because & binds before or; the other bracketing can give a different answer.

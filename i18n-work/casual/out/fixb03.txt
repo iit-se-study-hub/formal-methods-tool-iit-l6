@@ -1,0 +1,62 @@
+<<301>>
+✗ නෑ
+<<302>>
+✓ ඔව්
+<<303>>
+**දෙකම නෑ**
+<<304>>
+✗ නෑ
+<<305>>
+✗ නෑ
+<<306>>
+target එක {a, b, c} වෙච්ච f = {1 to a, 2 to a, 3 to b} එකට කරන step-3 test එක. Step 1 එකෙන් outputs ටික a, a, b විදියට list කරනවා. Step 2 එකෙන් repeat වෙච්ච a එක mark කරනවා: injective නෙවෙයි. Step 3 එකෙන් c මිස් වෙලා කියලා mark කරනවා: surjective නෙවෙයි. Result එක: දෙකම නෑ, මේක පෙන්නන්නේ ලියුම් දෙකක් තියෙන a mailbox එකකුයි, එකක් තියෙන b එකකුයි, හිස් c එකකුයි විදියට.
+<<307>>
+Step 1: outputs ටික list කරන්න. Step 2: output එකක් repeat වෙලා නම් injective නෙවෙයි. Step 3: target value එකක් මිස් වෙලා නම් surjective නෙවෙයි.
+<<308>>
+**Step-3 test එක.** «{a, b, c}» කියන target එකට යන «f = {1 |-> a, 2 |-> a, 3 |-> b}» ගන්න. **Step 1:** outputs ටික list කරන්න: a, a, b. **Step 2 (injective ද?):** මොකක් හරි output එකක් repeat වෙලා තියෙනවද? ඔව්, «a» දෙපාරක් ඇවිත් තියෙනවා, ඒ නිසා **injective නෙවෙයි**. **Step 3 (surjective ද?):** list එකේ මොකක් හරි target value එකක් මිස් වෙලා තියෙනවද? ඔව්, «c» කොහෙවත් ඇවිත් නෑ, ඒ නිසා **surjective නෙවෙයි**. මේ f එක මේ දෙකම නෙවෙයි (පහළ දකුණු පැත්තේ panel එක). මේ f එක check දෙකෙන්ම fail වෙනවා. දෙකම pass වෙන function එකක් නම් **bijective** වෙනවා.
+<<309>>
+«{a, b, c}» වලට යන «g = {1 |-> c, 2 |-> a, 3 |-> c, 4 |-> b}» එකට step-3 test එක run කරලා බලන්න. Injective ද? Surjective ද?
+<<310>>
+Outputs: c, a, c, b. «c» repeat වෙලා තියෙන නිසා **injective නෙවෙයි** (1 සහ 3 c කියන box එක share කරගන්නවා). හැම target value එකක්ම වෙන a, b, c ඇවිත් තියෙන නිසා **surjective**. ඒ නිසා g කියන්නේ total surjection «-->>» එකක්, හැබැයි bijection එකක් නෙවෙයි.
+<<311>>
+{a, b, c} වලට යන {1 |-> a, 2 |-> a, 3 |-> b} එකේ: a, a, b කියන outputs වල a repeat වෙලා තියෙනවා, ඒ වගේම c කියන target value එක කොහෙවත් එන්නේ නෑ, ඒ නිසා උත්තරේ දෙකම නෑ කියන එකයි.
+<<312>>
+Repeat වෙච්ච output එකක් තියෙනවා නම්: injective නෙවෙයි. මිස් වෙච්ච target value එකක් තියෙනවා නම්: surjective නෙවෙයි. මෙතන දෙකම තියෙන නිසා, දෙකම නෑ.
+<<313>>
+**Pairs තියෙන set එකකට ඉක්මන් check එකක්.** **දකුණු පැත්ත** (outputs ටික) දිහා විතරක් බලන්න. **මොකක් හරි output එකක් repeat වෙලාද?** එහෙනම් injective නෙවෙයි. **මොකක් හරි target value එකක් මිස් වෙලාද?** එහෙනම් surjective නෙවෙයි. උදාහරණයක් විදියට: «{a, b, c}» වලට යන «{1 |-> a, 2 |-> a, 3 |-> b}» එකේ outputs තියෙන්නේ a, a, b: «a» repeat වෙනවා ඒ වගේම «c» මිස් වෙලා තියෙනවා, ඒ නිසා මේක දෙකම නෙවෙයි. Table එකෙන් උත්තරේ බලාගන්න.
+<<314>>
+Repeat වෙනවද?
+<<315>>
+මිස් වෙලාද?
+<<316>>
+උත්තරේ
+<<317>>
+නෑ
+<<318>>
+නෑ
+<<319>>
+**bijective**
+<<320>>
+නෑ
+<<321>>
+ඔව්
+<<322>>
+**injective** විතරයි
+<<323>>
+ඔව්
+<<324>>
+නෑ
+<<325>>
+**surjective** විතරයි
+<<326>>
+ඔව්
+<<327>>
+ඔව්
+<<328>>
+**දෙකම නෑ**
+<<329>>
+{a, b, c} වලට යන {1 |-> c, 2 |-> a, 3 |-> c, 4 |-> b}: pairs ගාණ n = 4, වෙනස් outputs ගාණ d = 3, target values ගාණ t = 3. n ≠ d නිසා injective නෙවෙයි; d = t නිසා surjective. Trap 1: වම් පැත්තේ එකම input එකක් දෙපාරක් තියෙනවා නම් ඒක function එකක් නෙවෙයි. Trap 2: surjective වෙන එක depend වෙන්නේ target එක මත.
+<<330>>
+n = d කියන්නේ injective, d = t කියන්නේ surjective, n = d = t කියන්නේ bijective. Trap දෙක ගැන සැලකිලිමත් වෙන්න.
+<<331>>
+**ඊටත් වඩා ඉක්මන් ක්‍රමයක්: ගණන් කරන්න.** n = pairs ගාණ, d = **වෙනස්** outputs ගාණ, t = target එකේ size එක. «n = d» කියන්නේ repeat වීම් නෑ, ඒ නිසා injective. «d = t» කියන්නේ මුකුත් මිස් වෙලා නෑ, ඒ නිසා surjective. «n = d = t» කියන්නේ bijective. උදාහරණයක් විදියට: «{a, b, c}» වලට යන «{1 |-> c, 2 |-> a, 3 |-> c, 4 |-> b}» එකෙන් n = 4, d = 3, t = 3 කියලා එනවා, ඒ නිසා injective නෙවෙයි හැබැයි surjective. **Size shortcut එක:** outputs වලට වඩා inputs වැඩියි කියන්නේ ඒක injective වෙන්න **බෑ**; outputs වලට වඩා inputs අඩුයි කියන්නේ ඒක surjective වෙන්න **බෑ**. **Trap 1:** වෙනස් outputs එක්ක **වම් පැත්තේ** එකම input එක දෙපාරක් ඇවිත් තියෙනවා නම් (උදා: «1 |-> a, 1 |-> b»), ඒක කොහෙත්ම function එකක් නෙවෙයි, ඒ නිසා මේ වචන තුනෙන් එකක්වත් ඒකට අදාළ වෙන්නේ නෑ. **Trap 2:** surjective වෙන එක target එක මත depend වෙනවා: එකම pairs ටික «{a, b}» වලට surjective වෙන්න පුළුවන්, හැබැයි «{a, b, c}» වලට surjective නොවෙන්න පුළුවන්. «f : A --> B» වල B කියන්නේ target එකයි.

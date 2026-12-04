@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme samples</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #2a2a2a; color: #eee; font: 15px/1.5 Archivo, Arial, sans-serif; padding: 24px 16px 60px }
+h1 { font-size: 20px; margin: 0 0 4px } p.lead { margin: 0 0 22px; color: #aaa; max-width: 820px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 22px }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr } }
+.lbl { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; color: #ccc }
+.lbl small { text-transform: none; letter-spacing: 0; font-weight: 400; color: #999; margin-left: 6px }
+
+/* palettes */
+.t-blue  { --bg:#070A12; --surface:#0E1420; --sunk:#0A0F19; --line:#1E293B; --fg:#EEF2F8; --muted:#94A0B6; --accent:#60A5FA; --accent-soft:#13233F; --scrim:rgba(4,6,12,.55) }
+.t-warm  { --bg:#262624; --surface:#30302E; --sunk:#1F1E1D; --line:#43423E; --fg:#F2F1EC; --muted:#A8A59C; --accent:#8AB4F8; --accent-soft:#33393F; --scrim:rgba(20,20,18,.5) }
+.t-neut  { --bg:#1F1F1F; --surface:#2A2A2A; --sunk:#181818; --line:#3C3C3C; --fg:#F1F1F1; --muted:#AAAAAA; --accent:#8AB4F8; --accent-soft:#2F3540; --scrim:rgba(10,10,10,.5) }
+.t-deep  { --bg:#0F0F0F; --surface:#212121; --sunk:#181818; --line:#303030; --fg:#F1F1F1; --muted:#AAAAAA; --accent:#3EA6FF; --accent-soft:#263850; --scrim:rgba(0,0,0,.55) }
+
+.app { position: relative; background: var(--bg); color: var(--fg); border-radius: 12px; overflow: hidden; border: 1px solid #000; height: 470px }
+.top { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--surface); border-bottom: 1px solid var(--line) }
+.top b { font-size: 14px } .top span { font: 11px "JetBrains Mono", monospace; color: var(--muted) }
+.modes { margin-left: auto; display: flex; gap: 2px; background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 3px }
+.modes i { font-style: normal; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: var(--muted) }
+.modes i.on { background: var(--accent); color: var(--bg) }
+.body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px }
+.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; color: var(--muted) }
+.fig .img { height: 120px; border-radius: 6px; background: #fff; display: grid; place-items: center; color: #333; font: 600 12px "JetBrains Mono", monospace; margin-bottom: 8px }
+.key { margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--accent-soft); color: var(--fg); font-family: "Source Serif 4", serif; font-size: 14px }
+.steps { display: flex; flex-direction: column; gap: 8px }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; font-family: "Source Serif 4", serif; font-size: 13.5px }
+.step.cur { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+.step.past { opacity: .55 }
+.chip { font: 600 10px "JetBrains Mono", monospace; padding: 1px 6px; border-radius: 4px; background: var(--sunk); border: 1px solid var(--line); color: var(--muted); margin-bottom: 4px; display: inline-block }
+code { font: 12px "JetBrains Mono", monospace; background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px }
+.scrim { position: absolute; inset: 40px 0 0 0; background: var(--scrim); backdrop-filter: blur(3px) }
+.pop { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: 78%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.45); padding: 16px 18px 0; font-family: "Source Serif 4", serif; font-size: 15px }
+.pop .x { position: absolute; right: 12px; top: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--sunk); color: var(--muted); display: grid; place-items: center; font: 14px Archivo }
+.pop .nav { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); margin: 14px -18px 0; padding: 9px 14px; font: 600 12px Archivo }
+.pop .btn { border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; background: var(--surface) }
+.pop .size { display: flex; gap: 8px; align-items: center; background: var(--sunk); border-radius: 999px; padding: 3px 10px; color: var(--muted); font-family: "JetBrains Mono", monospace }
+.toggle { margin: 0 0 18px; display: inline-flex; gap: 6px }
+.toggle button { font: 600 13px Archivo; border: 1px solid #555; background: #333; color: #ddd; border-radius: 999px; padding: 5px 12px; cursor: pointer }
+.toggle button.on { background: #ddd; color: #111 }
+.nopop .scrim, .nopop .pop { display: none }
+</style></head><body>
+<h1>Dark theme: grey options</h1>
+<p class="lead">The same screen in the current Blue theme and three grey options. Each shows the header, a figure, lesson points, and the popup over a blurred page. Hide the popup to compare the page on its own.</p>
+<div class="toggle"><button class="on" data-p="1">With popup</button><button data-p="0">Page only</button></div>
+<div class="grid" id="g"></div>
+<script>
+const T = [
+  ["t-blue", "Now · Blue", "navy, #070A12"],
+  ["t-warm", "A · Warm grey", "Claude-style, #262624 with a slight warm tint"],
+  ["t-neut", "B · Neutral grey", "ChatGPT / Discord-style, #1F1F1F"],
+  ["t-deep", "C · YouTube grey", "darker, #0F0F0F page with #212121 cards"],
+];
+const app = `
+<div class="top"><b>FM Rehearsal</b><span>6SENG005W</span><div class="modes"><i class="on">Lessons</i><i>Recall</i><i>Drill</i><i>Words</i></div></div>
+<div class="body">
+  <div><div class="fig"><div class="img">diagram</div>Equivalence relations and partial orders</div>
+  <div class="key">A pullback f ; R ; f~ copies an order from B onto A.</div></div>
+  <div class="steps">
+    <div class="step past"><span class="chip">8 / 14</span><br>A relation can be borrowed from another set.</div>
+    <div class="step cur"><span class="chip">9 / 14</span><br>Then <code>f ; R ; f~</code> orders the <b>tasks</b>.</div>
+    <div class="step">So t1 comes before t2 exactly when t1's time ≤ t2's time.</div>
+  </div>
+</div>
+<div class="scrim"></div>
+<div class="pop"><div class="x">×</div>Tasks have times, <code>f : TASK --&gt; TIME</code>,<br>and times are ordered by ≤ (call it R).<br>Then <code>f ; R ; f~</code> orders the <b>tasks</b>.
+  <div class="nav"><span class="btn">← Previous</span><span class="size">−&nbsp; 100% &nbsp;+</span><span class="btn">Next →</span></div></div>`;
+document.getElementById("g").innerHTML = T.map(([c, n, s]) => `<div><p class="lbl">${n}<small>${s}</small></p><div class="app ${c}">${app}</div></div>`).join("");
+document.querySelectorAll(".toggle button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".toggle button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("g").classList.toggle("nopop", b.dataset.p === "0");
+});
+</script>
+</body></html>

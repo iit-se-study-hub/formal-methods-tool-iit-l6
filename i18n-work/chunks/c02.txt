@@ -1,0 +1,114 @@
+<<59>>
+The «INVARIANT». It lists properties the variables must satisfy in every valid state.
+<<60>>
+Sets: bags of values
+<<61>>
+A set is a bag of marbles: order doesn't matter, and having the same marble twice doesn't count.
+<<62>>
+A set is an unordered collection with no duplicates. {1,2} = {2,1} = {1,1,2,1,2}. In B every element of a set must have the same type.
+<<63>>
+A [[set]] is a bag of things. If you tip the bag out, the order you see doesn't matter, and putting the same marble in twice doesn't give you two of it. A thing is either **in** the bag or **not**.
+<<64>>
+So «{1,2} = {2,1} = {1,1,2,1,2}». All three are the same set with two [[elements]].
+<<65>>
+Sets are the foundation of all maths. Orderings, functions and so on can all be defined as sets. B still gives you ready-made number sets so you don't have to build numbers from scratch.
+<<66>>
+A block marked 2, a glass box holding it, a bigger box holding that box, and a Multiples box holding four smaller boxes of number tiles.
+<<67>>
+2, {2} and {{2}} are three different things; Multiples is a set of sets.
+<<68>>
+Sets can contain other sets: «Multiples = {{2,4,6,8}, {3,6,9}, {5}, {7}}». And «2», «{2}», «{{2}}» are **all different things**: a number, a set holding that number, and a set holding that set.
+<<69>>
+A tray of three paint pots marked allowed in B, and a tray holding a paint pot, a number block and an empty box marked not allowed.
+<<70>>
+One type per set: {red, green, blue} is fine, {green, 8, {}} is not.
+<<71>>
+**B rule:** a set cannot mix types. «{green, 8, {}}» is fine in general maths but **not allowed in B**. This restriction makes sets easier to reason about and type-check.
+<<72>>
+Whiteboard sketch: bag A holding balls 1, 2, 3; ball 7 outside the bag; an empty bag labelled the empty set.
+<<73>>
+3 : A (3 is in A), 7 /: A (7 is not in A), {} is the empty set.
+<<74>>
+Membership: «x : A» means x ∈ A ("x is in A"); «x /: A» means x ∉ A. The empty set is «{}» (also written ∅).
+<<75>>
+Is «{3, 3, 1} = {1, 3}» true?
+<<76>>
+Yes. Order doesn't matter and duplicates don't count, so both are the set containing 1 and 3.
+<<77>>
+Set operations
+<<78>>
+Union \/ joins, intersection /\ keeps what's shared, difference - removes, card counts. <: is subset, <<: is strict subset.
+<<79>>
+Two friend groups, A and B. **Union** is everyone from either group. **Intersection** is the people in both. **Difference** «A - B» is A's people who are *not* in B.
+<<80>>
+Four Venn diagrams of A = {1,2,3,4,5} and B = {1,4,9}, shading union, intersection, A minus B and B minus A.
+<<81>>
+The shaded part is the answer: A \/ B, A /\ B, A - B, B - A.
+<<82>>
+With «A = {1,2,3,4,5}» and «B = {1,4,9}»: «A \/ B = {1,2,3,4,5,9}», «A /\ B = {1,4}», «A - B = {2,3,5}», «B - A = {9}», «card(A) = 5», «card(B) = 3».
+<<83>>
+Memory trick: «\/» looks like a cup (∪) that holds **everything**. «/\» is the cup upside-down (∩), so only the shared part fits under it.
+<<84>>
+Three circle diagrams: B = {1,4} inside A = {1,2,3,4,5}; A on top of itself; A beside B.
+<<85>>
+B <<: A; A <: A but not A <<: A; A /<: B.
+<<86>>
+[[Subset]] «A <: B» (⊆): every element of A is also in B. [[Strict subset]] «A <<: B» (⊂): a subset **and** not equal. Negated forms: «/<:» and «/<<:».
+<<87>>
+With «A = {1,2,3,4,5}», «B = {1,4}»: «3 : A» but «3 /: B»; «B <<: A» (so also «B <: A»); «A /<: B»; «A <: A» is true but «A <<: A» is false.
+<<88>>
+Exam trap: «A - B» and «B - A» are usually different. And «card» counts **distinct** elements only.
+<<89>>
+B = {1,4,7,9,10}, C = {2,4,6}. What is B \/ C?
+<<90>>
+«{1,2,4,6,7,9,10}». List every element from either set once.
+<<91>>
+Building sets: ranges, powersets, pairs, rules
+<<92>>
+Ways to make sets: list them {1,2,5}, a range 2..7, a power set POW(A) (all subsets), a product A*B (all pairs), or a rule {x | x:A & condition}.
+<<93>>
+**Ranges:** «2..7» means «{2,3,4,5,6,7}», both ends included.
+<<94>>
+Chalkboard diagram of all eight subsets of {1, 2, 4}, from the empty set up to {1, 2, 4}, joined by lines.
+<<95>>
+POW({1,2,4}) has 2³ = 8 subsets, including {} and the set itself.
+<<96>>
+[[Power set]] «POW(A)» is the set of **all subsets** of A, including «{}» and A itself. For «A = {1,2,4}»: «POW(A) = {{},{1},{2},{4},{1,2},{1,4},{2,4},{1,2,4}}». A set with n elements has 2ⁿ subsets.
+<<97>>
+A grid with rows red and green and columns 1, 2, 3, each cell holding one pair such as (red, 1).
+<<98>>
+A * B pairs every element of A with every element of B: 2 × 3 = 6 pairs.
+<<99>>
+[[Cartesian product]] «A*B» is the set of **all pairs** (one from A, one from B). For «A = {red, green}», «B = {1,2,3}» it has 2 × 3 = 6 pairs: (red,1), (red,2), (red,3), (green,1), (green,2), (green,3).
+<<100>>
+A conveyor carries numbered cubes from a NAT hopper through an x < 4 gate; 0 to 3 drop into a bin, 4 to 6 are rejected.
+<<101>>
+{x | x : NAT & x < 4} = {0, 1, 2, 3}, because NAT starts at 0 (the slide says {1,2,3}).
+<<102>>
+[[Set comprehension]] «{x | x:A & condition}» reads "all x from A that pass the condition". Example: «{x | x:NAT & x < 4}».
+<<103>>
+Slide check: the slide gives «{x | x : NAT & x < 4} = {1,2,3}». Because «NAT» includes 0, the correct answer is «{0,1,2,3}».
+<<104>>
+A number line from -3 to 5 with brackets for INTEGER, NAT from 0 and NAT1 from 1, plus pred and succ hops at 3.
+<<105>>
+INTEGER, NAT (from 0) and NAT1 (from 1); pred and succ step one left or right.
+<<106>>
+Number sets: «INTEGER» (ℤ, all whole numbers), «NAT» (ℕ, 0,1,2,…), «NAT1» (ℕ₁, 1,2,3,…). Arithmetic: «+ - * / mod **» (division «/» rounds down for naturals). «pred(x)» and «succ(x)» are x−1 and x+1; «/=» means ≠.
+<<107>>
+Write the even numbers below 20 as a set comprehension.
+<<108>>
+«{x | x : NAT & x < 20 & x mod 2 = 0}», which gives «{0,2,4,…,18}».
+<<109>>
+Kinds of sets: enumerated, deferred, derived
+<<110>>
+Enumerated sets list their elements ({yes, no}). Deferred sets leave elements unknown for now. Derived sets are built in CONSTANTS/PROPERTIES from other sets.
+<<111>>
+B machines can use three kinds of base sets: **built-in** (INTEGER, NAT, NAT1), **enumerated** ("here is the full list") and **deferred** ("there will be some, details later").
+<<112>>
+An [[enumerated set]] lists brand-new named values, like an [[enum]] in Java: «ANSWER = {yes, no}», «CURSOR_KEY = {Up_Key, Down_Key, Left_Key, Right_Key}».
+<<113>>
+A [[deferred set]] is just a name, e.g. «SETS Members». We don't say what's inside yet. This keeps the spec abstract; details are added later.
+<<114>>
+Comic: a card listing ANSWER = {yes, no}, and a sealed Members box whose Treasurer and Publicist tags point to the same person.
+<<115>>
+Enumerated sets list every value; deferred sets don't, and their constants could even be the same person.

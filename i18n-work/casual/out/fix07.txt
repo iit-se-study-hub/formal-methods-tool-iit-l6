@@ -1,0 +1,84 @@
+<<385>>
+Slide example එක: f = {1→a, 2→e, 3→b, 4→c}, g = {a→6, b→5, c→7, d→7, e→8}. එතකොට «f;g» = {1→6, 2→8, 3→5, 4→7} වෙනවා. මේක total වෙනවා, injective වෙනවා (g එහෙම නොවුණත්, මොකද c සහ d දෙකම 7 ට යන නිසා) වගේම {5,6,7,8} මත surjective වෙනවා (f එහෙම නොවුණත්, මොකද d පාවිච්චි වෙන්නේ නැති නිසා).
+<<386>>
+Phone books දෙකක් තියෙනවා f = {Ann |-> 111, Bob |-> 222, Cat |-> 333} සහ g = {Bob |-> 999, Dan |-> 444}. f <+ g දැම්මම Bob ට 999 හම්බවෙනවා (g දිනනවා); g <+ f දැම්මම Bob ට 222 හම්බවෙනවා (f දිනනවා). Ann, Cat සහ Dan කොයි විදිහට කළත් එකම විදිහට එළියට එන්නේ.
+<<387>>
+දකුණු පැත්තේ තියෙන එක තමයි දිනන්නේ, ඒ නිසා දෙකේම ඉන්න Bob විතරයි වෙනස් විදිහට එළියට එන්නේ.
+<<388>>
+Override එක function වලටත් වැඩ කරනවා. «f <+ g» වලදී, dom(g) එකේ තියෙන value එන්නේ g එකෙන්, අනිත් ඔක්කොම එන්නේ f එකෙන්. **«g <+ f» කියන්නේ වෙනස් එකක්**, මොකද දැන් දෙක overlap වෙන හැම තැනකදීම දිනන්නේ f නිසා.
+<<389>>
+Party-style cards: කලින් තිබ්බ age එක (Cindy 23), birthday(Cindy) වෙනුවෙන් cake එකක්, සහ Cindy 24 highlight කරපු පස්සේ age එක.
+<<390>>
+age := age <+ {Cindy |-> age(Cindy) + 1} එකෙන් replace වෙන්නේ Cindy ගේ pair එක විතරයි.
+<<391>>
+Birthday operation එක: «age := age <+ {fm |-> (age(fm) + 1)}». «{Alice|->21, Bob|->22, Cindy|->23}» වලින් පටන් ගත්තම, «birthday(Cindy)» දුන්නම «{Alice|->21, Bob|->22, Cindy|->24}» ලැබෙනවා.
+<<392>>
+Family.mch එකේ තියෙන HadBirthday operation එක: PRE person : PEOPLE, ඊට පස්සේ IF person : family THEN age := age <+ {person |-> (age(person) + 1)} || report := Success ELSE report := Error_NotAFamilyMember END. THEN branch එකෙන් member කෙනෙක්ගේ වයස එකකින් වැඩි කරනවා; ELSE branch එකෙන් age එකට මුකුත් නොකර error එකක් report කරනවා.
+<<393>>
+override line එක තියෙන්නේ THEN branch එක ඇතුළේ; member ලා නොවන අයට call එක block වෙනවා වෙනුවට error report එකක් හම්බවෙනවා.
+<<394>>
+Family.mch එකේ «HadBirthday» පාවිච්චි කරන්නේ හරියටම මේ line එකමයි, «IF person : family THEN … ELSE report := Error_NotAFamilyMember END» ඇතුළේ ඔතලා.
+<<395>>
+age := age <+ { fm |-> (age(fm) + 1) } line එකේ තැන් තුනක් box කරලා තියෙනවා: := ට වම් පැත්තේ තියෙන age තමයි වෙනස් වෙන දේ, <+ කියන්නේ මොන වගේ වෙනසක්ද කියන එක, { } ඇතුළේ තියෙන fm තමයි කවුද කියන එක. සාරාංශය: age එක ඇතුළේ, fm ගේ value එක එකකින් වැඩි කරන්න (age[fm]++).
+<<396>>
+:= ට වම් පැත්තේ තියෙන්නේ වෙනස් වෙන දේ, operator එකෙන් කියන්නේ මොන වගේ වෙනසක්ද කියන එක, { } ඇතුළේ තියෙන්නේ කවුද කියන එක.
+<<397>>
+shapes
+<<398>>
+set
+<<399>>
+set
+<<400>>
+fn
+<<401>>
+fn
+<<402>>
+fn
+<<403>>
+fn
+<<404>>
+fn
+<<405>>
+num
+<<406>>
+**Update lines තේරුම් ගැනීම**: හැම update එකක්ම «var := var OP thing» වගේ. තැන් තුනක් බලන්න. «:=» ට වම් පැත්තේ තියෙන variable එක තමයි **වෙනස් වෙන දේ** (වෙන කිසිම දෙයක් වෙනස් වෙන්නේ නෑ). මැද තියෙන operator එක තමයි **මොන වගේ වෙනසක්ද** කියන එක. «{ }» ඇතුළේ තියෙන item එක තමයි **කොයි එකද** කියන එක. ඊට පස්සේ මේ table එකෙන් operator එක හොයාගන්න (row colour = variable type).
+<<407>>
+Op
+<<408>>
+Line shape → මේකෙන් කරන දේ
+<<409>>
+මේකත් එක්ක යන PRE එක
+<<410>>
+«s := s \/ {x}» → x **එකතු කරන්න**
+<<411>>
+«s := s - {x}» → x **අයින් කරන්න**
+<<412>>
+«f := f \/ {x |-> y}» → y value එකත් එක්ක x කියලා **අලුත්** key එකක් **එකතු කරන්න**
+<<413>>
+«x /: dom(f)»
+<<414>>
+«f := f <+ {x |-> y}» → x ගේ value එක y විදිහට **set කරන්න හෝ වෙනස් කරන්න**
+<<415>>
+«x : dom(f)» (වෙනස් කරනකොට)
+<<416>>
+«f := f <+ {x |-> f(x) + 1}» → **පරණ value එක පාවිච්චි කරලා වෙනස් කරන්න** (birthday line එක)
+<<417>>
+«x : dom(f)»
+<<418>>
+«f := {x} <<| f» → x key එක **delete කරන්න**
+<<419>>
+«x : dom(f)»
+<<420>>
+«f := f |>> {y}» → value එක y වෙන **හැම key එකක්ම delete කරන්න**
+<<421>>
+මුකුත් ඕනේ නෑ
+<<422>>
+«n := n + 1» → **උඩට count කරන්න**
+<<423>>
+ගොඩක් වෙලාවට «n < limit»
+<<424>>
+Flow එක: Q1 variable එක මොන type එකේද (s <: THING set, f : A +-> B function, n : NAT number) → Q2 operation එකෙන් කරන්නේ add කරන එකද, remove කරන එකද නැත්නම් change කරන එකද → line එක සහ ඒකේ PRE එක. උදාහරණය: age : PERSON +-> NAT එක්ක p register කරන එකෙන් වෙන්නේ add වෙන එක, ඒ නිසා age := age \/ {p |-> 0} එක්ක PRE p /: dom(age) එනවා.
+<<425>>
+invariant එකෙන් type එක ගන්නවා, ඊට පස්සේ add / remove / change බැලුවම, line එකයි ඒකත් එක්ක යන PRE එකයි ලැබෙනවා.
+<<426>>
+තෝරන්න

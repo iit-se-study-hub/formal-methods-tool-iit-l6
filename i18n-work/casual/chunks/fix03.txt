@@ -1,0 +1,56 @@
+<<273>>
+Every total function is also a partial function. "Partial" means unmapped elements are **allowed**, not **required**. So «A --> B» is inside «A +-> B».
+<<274>>
+Three arrow patterns: one-to-one (1 → a, 2 → b) allowed; many-to-one (1 → a, 2 → a) allowed; one-to-many (1 → a and 1 → b) never allowed.
+<<275>>
+Many inputs may share an output; one input may never split into two outputs.
+<<276>>
+Allowed patterns (from the notes): a function can be **one-to-one** or **many-to-one**. It can **never** be one-to-many (one input, two outputs).
+<<277>>
+Is {1|->a, 2|->a, 3|->b} a function from {1,2,3,4}? Total or partial?
+<<278>>
+Yes, a function: each input has one output, and two inputs sharing «a» is fine. It is **partial**, because 4 has no value.
+<<279>>
+functions
+<<280>>
+Injective, surjective, bijective
+<<281>>
+Two letters, three mailboxes: each letter has its own box (injective), but one box stays empty (not surjective).
+<<282>>
+Injective (>->): no two inputs share an output. Surjective (-->>): every target value is used. Bijective (>->>): both, a perfect one-to-one pairing.
+<<283>>
+Four panels of numbered letters in lettered mailboxes. Injective: 3 letters in 5 boxes, no box has two, two boxes empty. Surjective: 4 letters in 3 boxes, box b has two, none empty. Bijective: 4 letters in 4 boxes, one each. Neither: 3 letters in 3 boxes, box a has two and box c is empty.
+<<284>>
+Letters = inputs, mailboxes = outputs. Injective: no box gets two letters. Surjective: no box is empty. Bijective: both. Neither: both go wrong.
+<<285>>
+Think of **letters** and **mailboxes**. Each letter is an input, each mailbox is an output, and the function drops every letter into one box. Only two things can go wrong: **two letters land in the same box** (a shared box), or **a box gets no letter at all** (an empty box). **Injective** = no shared box. **Surjective** = no empty box. **Bijective** = neither problem, so it is exactly one letter per box.
+<<286>>
+Three arrow diagrams: injective (1 → a, 2 → b, c unused: nobody shares), surjective (1 and 2 → a, 3 → b: nothing left over), bijective (1 → a, 2 → b, 3 → c: perfect pairs). Below: the size trick for finite sets.
+<<287>>
+Injective: nobody shares. Surjective: nothing left over. Bijective: perfect pairs, so the sets are the same size.
+<<288>>
+In plain words. **Injective:** different inputs always give different outputs, so nobody has to share. **Surjective:** every value in the target is hit by at least one input, so nothing is left over. **Bijective:** both at once, so inputs and outputs pair up perfectly and the two sets have the same size. Quick size trick for finite sets: more letters than boxes means it **can't** be injective; more boxes than letters means it **can't** be surjective.
+<<289>>
+A 2 × 2 grid: injective yes/no against surjective yes/no. The four boxes are bijective (>->>), only injective (>->), only surjective (-->>) and neither (-->), each with a small arrow example.
+<<290>>
+Two yes/no tests give four boxes, and every function lands in exactly one.
+<<291>>
+Injective and surjective are two **separate** tests. Bijective is not a third kind that is neither: it means passing **both** tests at once. Failing both is called **neither**. Every function lands in exactly one row.
+<<292>>
+Injective? (no output has 2+ inputs)
+<<293>>
+Surjective? (no output has 0 inputs)
+<<294>>
+**Bijective**
+<<295>>
+✓ yes
+<<296>>
+✓ yes
+<<297>>
+**Only injective**
+<<298>>
+✓ yes
+<<299>>
+✗ no
+<<300>>
+**Only surjective**

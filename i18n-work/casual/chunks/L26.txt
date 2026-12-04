@@ -1,0 +1,48 @@
+<<703>>
+A rainbow toy train split after the second carriage, and blocks 2, 3, 5, 7, 11 with first, last, front and tail marked.
+<<704>>
+/|\ keeps the first n, \|/ drops them; front drops the last, tail drops the first.
+<<705>>
+Split at position n: «s /|\ n» keeps the **first n** ([[prefix]]); «s \|/ n» **drops** the first n. With «c = [red, orange, yellow, green, blue, purple]»: «c /|\ 2 = [red, orange]», «c \|/ 2 = [yellow, green, blue, purple]». Always «(s /|\ n) ^ (s \|/ n) = s».
+<<706>>
+s = [a, b, c, d, e], n = 2. s /|\ 2, with an up arrow, takes up to 2: [a, b]. s \|/ 2, with a down arrow, drops past 2: [c, d, e]. Together (s /|\ n) ^ (s \|/ n) = s.
+<<707>>
+/|\ (up) keeps the first n; \|/ (down) throws them away and keeps the rest.
+<<708>>
+Memory trick: «/|\» points **up**, "take up to n". «\|/» points **down**, "drop down past n".
+<<709>>
+s = [a, b, c, d, e] as pairs 1 |-> a to 5 |-> e with n = 3. Domain restriction with 1..3 keeps the first three pairs (ticked) and drops 4 |-> d and 5 |-> e, giving [a, b, c].
+<<710>>
+(1..n) <| s keeps only the pairs at positions 1 to n, which is exactly s /|\ n.
+<<711>>
+DIY: «s /|\ n = (1..n) <| s». (The slide leaves «\|/» as a tutorial exercise.)
+<<712>>
+Insert: s = [1, 2, 4, 5]; s /|\ 2 = [1, 2], append 3 to get [1, 2, 3], then ^ s \|/ 2 = [4, 5] gives [1, 2, 3, 4, 5]. Remove: s = [1, 2, 3, 4, 5]; s /|\ 3 = [1, 2, 3] ^ s \|/ 4 = [5] gives [1, 2, 3, 5].
+<<713>>
+Cut s into two pieces, change the gap, and glue the pieces back with ^.
+<<714>>
+Insert 3 into the middle of «[1,2,4,5]»: «((s/|\2) <- 3) ^ (s\|/2) = [1,2,3] ^ [4,5] = [1,2,3,4,5]». Remove the 4th of «[1,2,3,4,5]»: «(s/|\3) ^ (s\|/4) = [1,2,3,5]».
+<<715>>
+seq = [1, 2, 3, 4, 3, 2, 1, 4, 2, 1, 3] with the odd values highlighted. Their positions form select = [1, 3, 5, 7, 10, 11]. Composing select ; seq looks each position up: 1→1, 3→3, 5→3, 7→1, 10→1, 11→3, giving [1, 3, 3, 1, 1, 3].
+<<716>>
+Collect the positions you want into select, then select ; seq turns each position back into its value.
+<<717>>
+Filtering by value: find the positions you want, make them into a sequence «select», then compose «select ; seq». For «[1,2,3,4,3,2,1,4,2,1,3]» the odd values are at positions «[1,3,5,7,10,11]», giving «[1,3,3,1,1,3]».
+<<718>>
+s = [a,b,c,d,e]. What are s /|\ 3 and s \|/ 3?
+<<719>>
+«[a,b,c]» and «[d,e]».
+<<720>>
+Why split a spec into several machines
+<<721>>
+One big state, cut into parts: each part gets its own machine, and a top machine joins them.
+<<722>>
+A real system's state has many parts. Give each part its own machine, then join them with structuring clauses. INCLUDES, PROMOTES and EXTENDS give **control**; SEES and USES give **read-only** access.
+<<723>>
+Left: the bank safes' state has three parts: whether each door is open (door_position), whether it is locked (lock_status), and which keys are in a door (keys_in). Right: a tree where Safes includes Locks and Keys, and Locks includes Doors.
+<<724>>
+One machine per part of the state; Safes joins them.
+<<725>>
+Most systems have a state made of many parts (sub-states, sub-sub-states…). Good practice is **modularisation**: model each part with its own B machine, and let one machine join them. The bank safes split into «Doors», «Locks», «Keys» and «Safes».
+<<726>>
+Think of Java classes: a big program is a set of classes linked together. A B specification is a set of **abstract machines** linked by structuring clauses.

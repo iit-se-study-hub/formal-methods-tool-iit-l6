@@ -1,0 +1,38 @@
+<<590>>
+Evaluating is recursive: evaluate the parts, then apply the operator. A single variable takes its value straight from the [[valuation]]. For «P1 op P2», first evaluate P1 and P2, then look up op in the truth table. «A & B or C» is ambiguous: it could mean «(A & B) or C» or «A & (B or C)». [[Precedence]] decides («&» before «or»), so B reads it as «(A & B) or C». The two readings can give different answers: try «A = F, B = F, C = T». The first gives T, the second gives F. If in doubt, **use brackets**.
+<<591>>
+Three truth tables: A & B has one T row (satisfiable, not valid); A or not A is T in every row (valid); A & not A is F in every row (unsatisfiable). Below: F is valid exactly when not F is unsatisfiable.
+<<592>>
+Some T in F's column: satisfiable. All T: valid. No T: unsatisfiable. F is valid exactly when not F is unsatisfiable.
+<<593>>
+[[Satisfiable]]: at least one [[valuation]] makes F true. [[Valid]]: every valuation makes F true. **Unsatisfiable**: no valuation makes F true. Each valuation is one row of the truth table, so look down F's column: some T means satisfiable, all T means valid, no T means unsatisfiable. For example, «A & B» is satisfiable (A = B = T) but not valid, «A or not A» is valid, and «A & not A» is unsatisfiable. Link between them: F is valid exactly when «not F» is unsatisfiable, because flipping an all-T column gives an all-F column. With n variables the table has 2ⁿ rows, which is why big formulas need a SAT solver.
+<<594>>
+P is false, Q is false. What is P => Q?
+<<595>>
+**True.** An implication is only false when the left side is true and the right side is false.
+<<596>>
+sat
+<<597>>
+Satisfiability: SAT, DPLL and SMT
+<<598>>
+SAT solving is cracking a combination lock: you could try every combination, or reason cleverly to rule most out.
+<<599>>
+Brute force tries 2^n combinations. SAT solvers like DPLL work on CNF: set forced values (unit clauses, pure literals), simplify, and only guess as a last resort. SMT adds theory solvers for maths like x<y.
+<<600>>
+A small robot faces a giant wall of light switches. Table: 3 variables give 8 rows, 10 give 1,024, 20 give about a million, 100 give about 10^30, thousands give about 10^301.
+<<601>>
+Rows double with every variable (2ⁿ), so trying them all is hopeless for real systems. SAT tools reason instead.
+<<602>>
+Is there **any** way to make this formula true? With n switches there are 2ⁿ combinations, which is fine for 3 but impossible for the thousands of variables in a real CPU model. So tools reason cleverly instead.
+<<603>>
+The formula (A or not B or C) & (not A or D) & B & (C or not D) drawn as four blue clause boxes joined by &. Panels define literal, clause and CNF, and say every clause must be true, each needing one true literal.
+<<604>>
+Each blue box is a clause (literals joined by or); the boxes are joined by &. The formula is true when every box has at least one true literal.
+<<605>>
+[[CNF]] (conjunctive normal form) is a big AND of small ORs: «(A or not B or C) & (not A or D) & B & (C or not D)».
+<<606>>
+Flowchart from the full formula: B = T, then C = T, then D = T, ending in satisfied.
+<<607>>
+DPLL: set forced values, simplify, repeat.
+<<608>>
+[[DPLL]] steps on that formula: **B** stands alone, so B = true → «(A or C) & (not A or D) & (C or not D)». **C** only appears un-negated, so C = true → «(not A or D)». **D** only appears un-negated, so D = true → nothing left. **Satisfied!**

@@ -1,0 +1,14 @@
+Translate the numbered blocks below from English into Sinhala for a beginner-friendly study app about Formal Methods (the B-Method). Sri Lankan university students will read it.
+
+Style:
+- Casual, friendly spoken Sinhala, the way a Sri Lankan tutor explains things to a friend (use "ඔයා", simple everyday words, short sentences). Not formal/literary Sinhala.
+- Keep technical keywords in ENGLISH, written in English letters (do not transliterate them into Sinhala script). For example: set, subset, element, relation, function, domain, range, maplet, invariant, operation, machine, precondition, variable, constant, sequence, union, intersection, override, injective, surjective, bijection, quantifier, truth table, type check, specification, ProB, Atelier B, B-Method. Sinhala grammar goes around them (e.g. "set එකක්", "function එක").
+
+Strict rules (the app parses this markup):
+1. Copy everything inside « » exactly, character for character. Never translate or change it.
+2. Copy every [[...]] exactly as it is, including what is inside. You may move it to fit Sinhala word order.
+3. Keep **...** bold markers; translate the words inside them unless they are keywords.
+4. Keep names, numbers, maths, B symbols (like <: \/ /\ |-> := <--), file names, slide references (L3-12) and operation names (setPlayers, nextGame...) unchanged.
+5. Keep every <<n>> marker on its own line, in the same order, one block per input block. Do not merge, split, skip or add blocks. Keep any line breaks inside a block.
+6. Output ONLY one code block (```text ... ```) holding all translated blocks. No notes before or after.
+

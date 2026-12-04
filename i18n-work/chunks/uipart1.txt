@@ -1,0 +1,218 @@
+<<9001>>
+{0} · slide {1}
+<<9002>>
+AMN sheet p.{0}
+<<9003>>
+L{0} notes p.{1}
+<<9004>>
+CW brief p.{0}
+<<9005>>
+Open this page to check it
+<<9006>>
+page
+<<9007>>
+Slide check: this page has a mistake
+<<9008>>
+Your browser's default voice
+<<9009>>
+Read this aloud
+<<9010>>
+Stop reading
+<<9011>>
+Domain restriction keeps the pairs whose left value is in the set. For example, A domain restriction R.
+<<9012>>
+topic {0} of {1}
+<<9013>>
+AI illustration (analogy only, not from the slides)
+<<9014>>
+Drawn from L1 slide 24's example
+<<9015>>
+Redrawn from L3 slide 21. Green shows the path e → 5 → purple
+<<9016>>
+Grey names have no arrows
+<<9017>>
+Try it in the Playground →
+<<9018>>
+Question: 
+<<9019>>
+Theory: 
+<<9020>>
+Answer worked out here, not printed on the sheet
+<<9021>>
+No tutorial questions for this topic yet. Use the "Check yourself" points.
+<<9022>>
+point {0} of {1}
+<<9023>>
+Show answer
+<<9024>>
+My own explanation or trick. Not printed on the slide, but the linked slide backs the idea.
+<<9025>>
+Enlarge diagram: 
+<<9026>>
+AI diagram, labels checked against the slide
+<<9027>>
+Every topic
+<<9028>>
+{0} / {1} nailed
+<<9029>>
+Nothing left in this filter. Every question here is marked as nailed.
+<<9030>>
+needs practice
+<<9031>>
+Answer worked out here, not printed on the sheet. Check it against the "Theory" slide.
+<<9032>>
+Bug in your file
+<<9033>>
+suggested answer, not in the file
+<<9034>>
+Examples:
+<<9035>>
+Set calculator
+<<9036>>
+Type two sets as comma lists (numbers or names). Every operator from Lecture 1 updates as you type.
+<<9037>>
+only shown when A has 5 or fewer elements
+<<9038>>
+({0} subsets = 2^{1})
+<<9039>>
+(too many to list)
+<<9040>>
+Relation &amp; function lab
+<<9041>>
+Click the grid to add or remove pairs. The diagram, the L3 operators and the L4 function checks all update at once. Pick some <b>left</b> values (S) and <b>right</b> values (T) to try the restrictions.
+<<9042>>
+Source set
+<<9043>>
+Target set
+<<9044>>
+Pairs: rows are source values, columns are target values
+<<9045>>
+S (left values)
+<<9046>>
+T (right values)
+<<9047>>
+Is it a function? (Lecture 4)
+<<9048>>
+(relation only)
+<<9049>>
+only asked for functions
+<<9050>>
+every left value has at most one arrow
+<<9051>>
+{0} has more than one arrow
+<<9052>>
+every source value is used
+<<9053>>
+no value for {0}
+<<9054>>
+no two arrows hit the same target
+<<9055>>
+{0} is hit more than once
+<<9056>>
+every target value is hit
+<<9057>>
+{0} is never hit
+<<9058>>
+Best type
+<<9059>>
+Override and compose
+<<9060>>
+Type two relations as maplets. Watch how «R <+ S» and «S <+ R» differ, and follow the arrows for «R ; S».
+<<9061>>
+R ; S: follow an R arrow, then an S arrow
+<<9062>>
+Equivalence / partial-order checker
+<<9063>>
+A relation on <b>one</b> set. Tick pairs and see which of the four properties hold, with a counter-example when one fails. All five Week 5 questions are loaded as examples.
+<<9064>>
+missing {0}
+<<9065>>
+every (x,x) is there
+<<9066>>
+{0} but no {1}
+<<9067>>
+{0} and {1} with different values
+<<9068>>
+{0} and {1} but no {2}
+<<9069>>
+Truth-table builder
+<<9070>>
+Type a formula with <code>not</code>, <code>&amp;</code>, <code>or</code>, <code>=&gt;</code>, <code>&lt;=&gt;</code> and brackets. This tool applies not first, then &amp;, then or, then =&gt;, then &lt;=&gt;. When in doubt, add brackets, as the slide says.
+<<9071>>
+use 6 variables or fewer
+<<9072>>
+Does the order of quantifiers matter?
+<<9073>>
+Lecture 5, slide 15. Edit the two sets and compare "for every x there is a y dividing it" with "there is one y dividing every x". The slide's own example, AA = {4, 6, 10}, makes both true (2 divides all three), so this starts with {4, 9, 10}. Try the slide's numbers to see.
+<<9074>>
+Source:
+<<9075>>
+slide's AA = {4, 6, 10}
+<<9076>>
+AA (numbers)
+<<9077>>
+BB (numbers)
+<<9078>>
+divided by {0}
+<<9079>>
+no y works
+<<9080>>
+fails for x = {0}
+<<9081>>
+divides every x
+<<9082>>
+Sequence lab
+<<9083>>
+Lecture 7's operators on any sequence. Positions start at 1.
+<<9084>>
+empty []
+<<9085>>
+t (for s ^ t)
+<<9086>>
+x (to insert)
+<<9087>>
+undefined for []
+<<9088>>
+n must be in {0}
+<<9089>>
+s as a function
+<<9090>>
+s is in iseq?
+<<9091>>
+s \/ t (set union!)
+<<9092>>
+not a function, so not a sequence
+<<9093>>
+Open this lesson
+<<9094>>
+Team selection
+<<9095>>
+Match setup
+<<9096>>
+Game play
+<<9097>>
+2nd team set
+<<9098>>
+restart (all games played)
+<<9099>>
+Enlarge illustration: 
+<<9100>>
+AI illustration
+<<9101>>
+{0} days left
+<<9102>>
+13:00, Tuesday 17 November 2026 · submit on Blackboard
+<<9103>>
+This section explains the design and gives hints you reveal one at a time. It doesn't give a finished machine. The brief (page 3) says marks depend mainly on how well you explain your own work in the viva, so write the .mch yourself and use the hints only when you're stuck.
+<<9104>>
+The brief, page by page
+<<9105>>
+Where the 100 marks are
+<<9106>>
+Each block is sized by its marks. Click one to jump to how to build it.
+<<9107>>
+{0} marks
+<<9108>>
+{0} marks in total. 30 marks (sets, constants, variables, invariant) come before any operation, so get the data model right first; every operation depends on it.
+<<9109>>
+What to master

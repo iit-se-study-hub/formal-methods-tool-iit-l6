@@ -1,0 +1,71 @@
+<<1007>>
+Six stages from Requirements to Maintenance: bug markers under the first three, magnifying glasses under the last three, and cost-to-fix bars rising steeply to the right.
+
+<<1008>>
+Errors creep in early but are found late, and the later they're found the more they cost to fix.
+
+<<1009>>
+Three panels: one speech bubble branching to three different shapes (Natural language), a class diagram with a question mark (UML), and a torch lighting two bugs on a dark grid while others stay hidden (Testing).
+
+<<1010>>
+Natural language is ambiguous, UML isn't formal, and testing only finds the bugs it happens to hit.
+
+<<1011>>
+A cabinet of six drawers, top to bottom: SETS, CONSTANTS / PROPERTIES, VARIABLES, INVARIANT (highlighted), INITIALISATION, OPERATIONS.
+
+<<1012>>
+The main clauses in order: types, fixed values, state, rules, start values, actions.
+
+<<1013>>
+Three gauges with a wall at budget = 1000: spend = 0 and spend = 600 are ticked, spend = 1200 breaks through the wall and is crossed.
+
+<<1014>>
+spend <= budget: 0 and 600 are valid states, 1200 breaks the invariant.
+
+<<1015>>
+Two friend groups on two rugs: union is everyone on either rug, intersection is the people in the overlap, and A - B is those only on A's rug.
+
+<<1016>>
+An 8 by 8 board numbered 1 to 8 with a white king on (5,1), eight black pawns along row 7, and the labels ChessBoard = 1..8 * 1..8, WhiteKingStart = (5,1), BlackPawnStart = 1..8 * {7}.
+
+<<1017>>
+Derived sets on a chessboard: the board is 1..8 * 1..8, the king starts at (5,1), the pawns fill row 7.
+
+<<1018>>
+Flowchart: C1 false leads to C2, C2 true leads to S2 (highlighted); S1 and ELSE: S are the other branches, and all three join at one end.
+
+<<1019>>
+C1 is false and C2 is true, so only S2 runs.
+
+<<1020>>
+Left, speaks: France to French, Canada to English and French, Spain to Spanish. Right, spoken_in: the same four arrows reversed.
+
+<<1021>>
+The inverse flips every pair: spoken_in = speaks~.
+
+<<1022>>
+Restriction is a gate on a belt of pairs: only the pairs that match go through, and R[A] then keeps just the right-hand values.
+
+<<1023>>
+An 8 by 8 grid numbered 1 to 8 on both axes, with only the diagonal cells from (1,1) to (8,8) filled amber, labelled id(1..8).
+
+<<1024>>
+id(1..8) is the main diagonal: every pair x |-> x.
+
+<<1025>>
+Left, for all: five students, each holding a pencil, with a tick under each. Right, there exists: five students, only the middle one holds a key.
+
+<<1026>>
+for all (!) needs every student to have a pencil; there exists (#) needs just one with a key.
+
+<<1027>>
+Top row: block x slides onto the front of z1, z2, z3 (x -> s). Bottom row: block y joins the back of z1, z2, z3 (s <- y).
+
+<<1028>>
+x -> s puts x at the front; s <- y adds y at the back.
+
+<<1029>>
+Three stacks: start with 3 and 5, push(9) puts 9 on top, pop leaves 3 and 5 and sets 9 aside as res = 9.
+
+<<1030>>
+push adds to the back (the top); pop returns last(stack) and keeps front(stack).

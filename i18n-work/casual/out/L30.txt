@@ -1,0 +1,40 @@
+<<779>>
+d1 කියන door එකටයි k1 කියන key එකටයි අදාළ whiteboard trace එකක්. පටන් ගන්නකොට: closed, locked, keys_in {}. insert(k1, d1): keys_in එක {k1} වෙනවා. unlock(d1): lock_status එක unlocked වෙනවා. opendoor(d1): door එක open වෙනවා. closedoor(d1): door එක closed වෙනවා. quicklock(d1): lock_status එක locked වෙලා keys_in එක {} වෙනවා. හැම row එකකින්ම පෙන්නන්නේ ඒකේ precondition එක හරි යන්නේ ඇයි කියලා.
+<<780>>
+Safes වල හැම operation එකකින්ම state එකේ එක කොටසක් වෙනස් වෙනවා, ඒ වගේම ඒකේ precondition එකෙන් invariants දෙකම true විදියට තියාගන්නවා.
+<<781>>
+Safes වලටම අයිති operations: «insert(kk, dd)» («unlocks(kk) = dd» ඕන වෙනවා, «insertkey» call කරනවා); «extract(kk, dd)» (door එක **locked** වෙලා තියෙන්නත් ඕනේ, «removekey» call කරනවා); «unlock(dd)» («unlocks~(dd) : keys_in» ඕන වෙනවා, «unlockdoor» call කරනවා); «quicklock(dd)» (door එක closed වෙලා තියෙන්න ඕනේ, «lockdoor(dd) || removekey(unlocks~(dd))» කරනවා).
+<<782>>
+«extract» වලට door එක locked වෙලා තියෙන්න ඕන වෙන්නේ ඇයි? unlock කරපු door එකකින් key එක එළියට අදින්න පුළුවන් වුණොත්, ඒ door එක ඇතුළේ key එක නැතුව unlock වෙලා තියෙයි, එතකොට Safes වල invariant එක කැඩෙනවා.
+<<783>>
+Slide check: 32–33 slides වල කියනවා Locks වලින් Doors වල «opendoor» promote කරන්නේ නෑ කියලා. Doors වලට «opendoor» එකක් නෑ; ඒකේ operation එක තමයි «opening». «opendoor» කියන්නේ Locks වලටම අයිති operation එකක්.
+<<784>>
+State එක: d1 closed සහ unlocked, keys_in = {k1}, unlocks(k1) = d1. extract(k1, d1) run කරන්න පුළුවන්ද?
+<<785>>
+බෑ. «extract» වලට «lock_status(d1) = locked» ඕන වෙනවා. මුලින්ම ඒක lock කරන්න («lockdoor» හෝ «quicklock», ඒකෙන් key එකත් අයින් වෙනවා).
+<<786>>
+SEES සහ USES: read-only access
+<<787>>
+Shared noticeboard එකක් වගේ: ගොඩක් අයට ඒක කියවලා ඒකේ තියෙන විදියට වැඩ කරන්න පුළුවන්, හැබැයි කාටවත් ඒක ආයේ ලියන්න බෑ.
+<<788>>
+M2 SEES M1 සහ M2 USES M1 කියන දෙකෙන්ම M2 ට M1 ගේ sets, constants සහ variables කියවන්නයි ඒකේ enquiry operations call කරන්නයි දෙනවා, හැබැයි කවදාවත් M1 වෙනස් කරන්න දෙන්නේ නෑ. වෙනස තමයි: USES විතරයි M2 ගේ INVARIANT එක ඇතුළේ M1 ගේ variables සඳහන් කරන්න දෙන්නේ, ඒ නිසා M2 ගේ state එක M1 මත depend වෙන්න පුළුවන්.
+<<789>>
+M1 ට උඩින් M2 තියෙන panels දෙකක්. දෙකේදීම, M2 ගේ operations වලට M1 ගේ variables කියවන්නයි query_op call කරන්නයි පුළුවන්, හැබැයි change_op බෑ. M2 SEES M1 එකේදී, M2 ගේ INVARIANT එකේ ඉඳන් M1 ගේ variables වලට link එකක් නෑ, ඒ නිසා M2 ගේ state එකට M1 මත depend වෙන්න බෑ. M2 USES M1 එකේදී, රතු ඊතලයකින් M2 ගේ INVARIANT එක M1 ගේ VARIABLES වලට link කරනවා, ඒ නිසා M2 ගේ state එකට M1 මත depend වෙන්න පුළුවන්.
+<<790>>
+SEES සහ USES දෙකෙන්ම දෙන්නේ එකම read access එක; USES විතරයි M2 ගේ invariant එක M1 ගේ variables වලට link කරන්නේ.
+<<791>>
+«MACHINE M2 SEES M1» සහ «MACHINE M2 USES M1»: M2 ට M1 ගේ sets, constants සහ variables වලට **read access** තියෙනවා, M1 ගේ **enquiry** operations (ඒකේ state එක වෙනස් නොකරන ඒවා) call කරන්න පුළුවන්, සහ M1 වෙනස් කරන්න **බෑ**. M1 තියෙන්නේ M2 ගේ control එක යටතේ නෙවෙයි.
+<<792>>
+[[SEES|sees]]: M1 ගේ variables කියවන්න පුළුවන් M2 ගේ «INITIALISATION» එකෙයි operations වලයි විතරයි, හැබැයි **M2 ගේ INVARIANT එකේ බෑ**. ඒ නිසා M2 ගේ state එකට M1 මත depend වෙන්න බෑ. SEES ගොඩක් වෙලාවට පාවිච්චි කරන්නේ **ගොඩක්** machines වලට එක component එකක් share කරගන්න පුළුවන් වෙන්න.
+<<793>>
+[[USES|uses]]: SEES වලින් දෙන හැමදේම, **ඊට අමතරව** M1 ගේ variables වලට M2 ගේ **INVARIANT** එක ඇතුළේ (සහ assignments වල දකුණු පැත්තේ) එන්න පුළුවන්. ඒකෙන් machine දෙකේ states අතර තියෙන relationship එකක් අල්ලගන්නවා. එක machine එකකට USES clauses කිහිපයක එන්න පුළුවන්.
+<<794>>
+USES එක්ක, M1 ගේ invariant එකෙන් කොටසක් M2 ට **"passed up"** කරන්න වෙනවා, මොකද M2 ගේ invariant එක දැන් M1 ගේ variables මත depend වෙන නිසා. SEES එක්ක මුකුත් pass up කරන්න ඕන නෑ.
+<<795>>
+M2 ගේ invariant එකට «M2_var <= M1_var» කියලා කියන්න ඕනේ, ඒ වගේම M2 විසින් M1 වෙනස් නොකළ යුතුයි. SEES ද USES ද?
+<<796>>
+«USES». USES විතරයි M2 ගේ INVARIANT එක ඇතුළේ M1 ගේ variables සඳහන් කරන්න දෙන්නේ. දෙකෙන්ම M1 වෙනස් කරන එක තහනම් කරනවා.
+<<797>>
+උදාහරණයක්: Registrar (Life, Marriage)
+<<798>>
+Registry office එකක්: උපත් සහ මරණ එක පොතක, විවාහ තවත් පොතක, සහ පොත් දෙකම එකට ගැලපෙන විදියට තියාගන්න registrar කෙනෙක්.

@@ -1,0 +1,178 @@
+<<504>>
+Something you can do to the machine: query or change its state.
+<<505>>
+What must be true before an operation may run. If it is false, the operation can't be called.
+<<506>>
+What must be true before an operation may run. If it is false, the operation can't be called.
+<<507>>
+What is true after the operation: which state changed and what was output.
+<<508>>
+An input to an operation, written in brackets after its name.
+<<509>>
+A value an operation returns, named before <--.
+<<510>>
+Do several assignments at the same time. Each one reads the old values.
+<<511>>
+The "do nothing" statement.
+<<512>>
+"Nothing bad ever happens", i.e. the system always stays in a good state.
+<<513>>
+"Something good eventually happens", i.e. a goal state is eventually reached.
+<<514>>
+Logic with operators about time, like "eventually" and "always".
+<<515>>
+A set of pairs linking elements of A to elements of B. Any number of links per element.
+<<516>>
+One pair in a relation: x is linked to y.
+<<517>>
+Two values where order matters: (1,2) ≠ (2,1).
+<<518>>
+The whole set on the left side of a relation's type.
+<<519>>
+The whole set on the right side of a relation's type.
+<<520>>
+The left-hand values that actually appear in R.
+<<521>>
+The right-hand values that actually appear in R.
+<<522>>
+Take the first or second part of a pair.
+<<523>>
+Keep only pairs whose left value is in A.
+<<524>>
+Keep only pairs whose right value is in B.
+<<525>>
+Remove pairs whose left value is in A. Also called domain subtraction.
+<<526>>
+Remove pairs whose right value is in B. Also called range subtraction.
+<<527>>
+The set of right-hand values reached from A. Values, not pairs.
+<<528>>
+R, but with S's pairs replacing R's for every left value S mentions.
+<<529>>
+The relation linking each x in A to itself.
+<<530>>
+Follow R, then S: x|->z when x|->y in R and y|->z in S.
+<<531>>
+R with every pair reversed.
+<<532>>
+A relation where each input has at most one output.
+<<533>>
+A function with a value for every element of the source.
+<<534>>
+A function that may leave some source elements without a value.
+<<535>>
+One-to-one: no two inputs share an output.
+<<536>>
+Onto: every target value is used by some input.
+<<537>>
+Both injective and surjective: a perfect pairing.
+<<538>>
+A reflexive, symmetric, transitive relation. It groups alike things.
+<<539>>
+Every element is related to itself.
+<<540>>
+If x relates to y, then y relates to x.
+<<541>>
+If x relates to y and y to x, then x = y.
+<<542>>
+If x→y and y→z then x→z.
+<<543>>
+A reflexive, anti-symmetric, transitive relation. It lets you sort, though some pairs may not be comparable.
+<<544>>
+Dictionary order: compare the first items; if they're equal, compare the next, and so on.
+<<545>>
+Copying a structure from B onto A through a function f : A --> B.
+<<546>>
+Shorthand macros for long expressions, used in invariants and preconditions.
+<<547>>
+A statement that is either true or false.
+<<548>>
+Logic whose basic statements are about data (x < y, x : S) instead of plain true/false variables.
+<<549>>
+A table giving a formula's value for every combination of true/false inputs.
+<<550>>
+"If P then Q". Only false when P is true and Q is false.
+<<551>>
+Which operator is applied first when there are no brackets (like × before + in arithmetic).
+<<552>>
+A choice of true or false for every variable.
+<<553>>
+True for at least one valuation.
+<<554>>
+True for every valuation. (Also: a "valid state" is one that satisfies the invariant.)
+<<555>>
+Conjunctive normal form: an AND of clauses, where each clause is an OR of variables or their negations.
+<<556>>
+A SAT algorithm: set forced values (unit clauses, pure variables), simplify, and guess and backtrack only when stuck.
+<<557>>
+The Boolean satisfiability problem: can this formula be made true?
+<<558>>
+Satisfiability Modulo Theories: a SAT solver plus theory solvers for arithmetic, sets and so on.
+<<559>>
+"For all" (∀) or "there exists" (∃).
+<<560>>
+"For all": P holds for every x in S.
+<<561>>
+"There exists": P holds for at least one x in S.
+<<562>>
+An ordered list that may repeat values. Formally a function from 1..n to values.
+<<563>>
+All sequences over S; non-empty ones (seq1); ones without repeats (iseq).
+<<564>>
+Join two sequences end to end.
+<<565>>
+The first n elements of s.
+<<566>>
+s without its first n elements.
+<<567>>
+s without its last element.
+<<568>>
+s without its first element.
+<<569>>
+The first or last element of s.
+<<570>>
+Add x at the front or at the back of s.
+<<571>>
+A table of test cases for an operation: inputs, state before, whether the precondition held, state after, outcome.
+<<572>>
+Your week-1 warm-up: one student with a name and a mark, plus two yes/no questions.
+<<573>>
+The machine's name. The file must be called Student.mch.
+<<574>>
+Two **enumerated** sets separated by «;». MESSAGE is the usual trick for returning Yes/No answers.
+<<575>>
+A constant and its rules: it is a natural number, and it equals 40.
+<<576>>
+The state is one name and one mark. The invariant types both and caps the mark at 100.
+<<577>>
+Start state, with both assignments joined by «||».
+<<578>>
+An output-only operation with no PRE. It always runs and answers Yes or No with an IF.
+<<579>>
+An input «age» with a precondition that types it, then an IF inside the body. Note this operation ignores the machine's state entirely.
+<<580>>
+A tiny machine showing the two kinds of declared set side by side.
+<<581>>
+«DAYS» is **enumerated** (we list every element). «COURSE» is **deferred** (just a name for now).
+<<582>>
+«weekday» and «weekend» are **derived sets** (subsets of DAYS). «SE» and «CS» are constants that live in the deferred set, so we know at least these two courses exist. Nothing says SE ≠ CS, so they could be equal.
+<<583>>
+The module's running example: a paper round that records which house numbers get a paper.
+<<584>>
+A ready-made yes/no set for enquiry operations.
+<<585>>
+The whole state is **one set of house numbers**. Every house number is ≥ 1 (NAT1), and it starts with nobody.
+<<586>>
+Precondition: a proper house number that isn't on the round yet. Body: add it with union. The test table checks inputs 1, 5, 10 (success) and 0, −1 (precondition failed).
+<<587>>
+Output only, no input and no PRE. «card» counts the houses. (The PDF handout writes «ans :=» here, which wouldn't type-check; the .mch file has it right.)
+<<588>>
+Tutorial 2, Exercise 1.6. Because «houseNumber : houseNumbers» is in the PRE, this can only be called for houses that **do** get papers, so it always returns 1. Tutorial 3's «haspaper» improves this with an IF returning YES/NO.
+<<589>>
+Exercise 1.7, the mirror image of addNewHouse: the house must be on the round, and it is removed with set difference.
+<<590>>
+Your own Week 3 practice machine: a relation between two enumerated sets.
+<<591>>
+The **source** and **target** sets.
+<<592>>
+The variable is typed as a relation, so any set of BOYS|->GIRLS pairs is allowed.

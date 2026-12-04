@@ -1,0 +1,90 @@
+<<116>>
+Deferred sets are often pinned down partly with constants: «CONSTANTS TechLead, Treasurer, Publicist» and «PROPERTIES TechLead : Members & …». **Careful:** unlike elements of an enumerated set, constants **can be equal** (Treasurer and Publicist could be one person) unless you add «TechLead /= Treasurer & …».
+<<117>>
+[[Derived sets]] are built from other sets in «CONSTANTS»/«PROPERTIES» using ∪ ∩ − × POW. Chess example: «ChessBoard = 1..8 * 1..8», «WhiteKingStart = (5,1)», «BlackPawnStart = 1..8 * {7}».
+<<118>>
+FamilyGatherings: «Conflict = {Beth, Carl}» and «PossibleMeetings = {S | S <: Family & Conflict /<: S}», meaning any group of family members **except** groups containing both Beth and Carl.
+<<119>>
+Slide check: CONSTANTS says «PossibleGatherings» but PROPERTIES uses «PossibleMeetings». The names must match in a real machine.
+<<120>>
+Your own **Sets.mch** shows both kinds: «DAYS={Mon,…,Sun}» is enumerated and «COURSE» is deferred, with constants «SE : COURSE & CS : COURSE».
+<<121>>
+In «SETS Members», can we tell how many members there are?
+<<122>>
+No. It is a **deferred** set; its elements are left open on purpose.
+<<123>>
+Variables, invariant, initialisation
+<<124>>
+VARIABLES are the state, the INVARIANT says which states are valid, INITIALISATION gives the start state. Separators: ; between declarations, commas in lists, & in predicates, || in initialisation.
+<<125>>
+Three clauses describe the state. **VARIABLES** give the current state, the **INVARIANT** defines the valid states, and **INITIALISATION** defines the starting state.
+<<126>>
+ColourText example: «VARIABLES foreground, background», «INVARIANT foreground : Colours & background : Colours», «INITIALISATION foreground := black || background := white».
+<<127>>
+Slide check: on this slide PROPERTIES ends with a stray «&», and «black/white» should be «Black/White» to match the SETS clause.
+<<128>>
+A code editor showing a machine's clauses with each separator highlighted: semicolons yellow, commas green, ampersands pink, double bars cyan.
+<<129>>
+; between declarations, , in lists, & between conditions, || between initial assignments.
+<<130>>
+**Which separator goes where** (a classic syntax-error source):
+• «SETS» and «OPERATIONS»: full declarations separated by «;»
+• «CONSTANTS» and «VARIABLES»: plain lists separated by «,»
+• «PROPERTIES» and «INVARIANT»: statements joined by «&»
+• «INITIALISATION»: assignments joined by «||» ([[parallel composition]])
+<<131>>
+Every variable needs a **type** in the INVARIANT (e.g. «x : NAT», «S <: PEOPLE», «r : A <-> B»). Without one, Atelier B's type checker complains.
+<<132>>
+Which separator joins the predicates in an INVARIANT?
+<<133>>
+«&» (logical and). Every line must be true at once.
+<<134>>
+Valid states and the invariant
+<<135>>
+A plane's invariant: if altitude > 0, every door is closed. Any state that breaks that rule is invalid.
+<<136>>
+The invariant splits all possible states into valid and invalid. Initial states must be valid, and every operation must take a valid state to a valid state.
+<<137>>
+A system's [[state]] is a snapshot of all its variables. For a plane: altitude, cabin pressure, which doors are open. The [[invariant]] is the rule that must always hold, e.g. "if altitude > 0 then every door is closed".
+<<138>>
+Target diagram: red outer ring of invalid states, green valid states, blue initial state, green arrows between valid states and a dashed red arrow out to an invalid one.
+<<139>>
+Good operations keep you inside the green; an error operation jumps into the red.
+<<140>>
+The big picture on the slide: an outer ring of **invalid states** (red, break the invariant), inside it the **valid states** (green), and inside those the **initial states** (blue). Good operations hop green → green; an error operation jumps green → red.
+<<141>>
+The whole goal: if **(1)** you start in a valid state and **(2)** every operation preserves validity, then the system is **always** valid. In this module there is a single initial state.
+<<142>>
+Comic: a tube taking a third block (allowed), a full tube refusing a fourth (blocked), an empty tube with nothing to take (blocked).
+<<143>>
+With max size 3, push needs room and pop needs at least one item.
+<<144>>
+Stack with a maximum size. Invariant: «0 ≤ number of items ≤ maxSize». The start state is the empty stack (valid). **Push** is only allowed when not full and **pop** only when not empty; otherwise you would reach an invalid state. Those conditions become the operations' [[preconditions]].
+<<145>>
+"Always in a good state" is a [[safety property]]. Others exist: **liveness** (we *eventually* reach a goal) and **responsiveness** (whenever X happens, the system eventually reacts). Those need [[temporal logic]].
+<<146>>
+A stack of max size 3 holds 3 items. Why must push have a precondition?
+<<147>>
+Pushing would give 4 items, breaking «items ≤ maxSize» (an invalid state). The precondition "stack not full" blocks the operation in that state.
+<<148>>
+Writing operations: PRE, THEN, outputs, IF
+<<149>>
+An operation has a name, optional inputs, optional outputs (out <-- name(in)), a precondition (PRE) that must hold, and a body (THEN) that changes state with :=.
+<<150>>
+Think of an operation as a button with a safety catch. The **precondition** is the catch ("only press when…"). The **body** says what happens when you press it.
+<<151>>
+Questions to ask when specifying an operation. **Pre-condition side:** what are the inputs, and what must be true of them and of the state? **Post-condition side:** what part of the state changes and how, what stays the same, and what are the outputs?
+<<152>>
+Shape: «out <-- name(in) = PRE condition THEN body END». No inputs means you drop the brackets entirely. Outputs go before «<--», and the body assigns them with «:=».
+<<153>>
+[[AMN]] has three ingredients: **predicate logic** (properties, e.g. invariants and preconditions), **expressions** (data values) and **substitutions** (state changes, like «:=»).
+<<154>>
+Building blocks: multiple assignment «xx,yy,zz := yy,zz,0» (same as «xx:=yy || yy:=zz || zz:=0»), «IF-THEN-ELSE-END», «SKIP» (do nothing), «BEGIN … END» (a block), and «||» (do in parallel).
+<<155>>
+«IF C1 THEN S1 ELSIF C2 THEN S2 … ELSE S END» checks the conditions in order and runs the **first** branch whose condition is true. If none are true, it runs ELSE (if there is one).
+<<156>>
+From PaperRound: «addNewHouse(newHouse) = PRE newHouse : NAT1 & newHouse /: houseNumbers THEN houseNumbers := houseNumbers \/ {newHouse} END». The output-only operation is «numbHouses <-- howManyHouses = BEGIN numbHouses := card(houseNumbers) END».
+<<157>>
+Left: a button locked under a cover (PRE fails). Right: a pressed button printing an error receipt (IF fails).
+<<158>>
+PRE false: you can't call it. IF false: it runs and reports the error.

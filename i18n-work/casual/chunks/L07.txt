@@ -1,0 +1,56 @@
+<<145>>
+People on one side, colours on the other. A relation is the set of links between them, and someone can have several links or none.
+<<146>>
+A relation between X and Y is just a set of pairs x |-> y. Its type is X <-> Y. dom = the left values actually used, ran = the right values actually used.
+<<147>>
+People Alice, Bob, Carl, Diane linked to Colours Black, Green, Blue, Red. Alice likes two colours, Bob one, Carl none, Diane one; Red is liked by nobody.
+<<148>>
+Each person can have any number of links (two, one or none), and so can each colour.
+<<149>>
+A [[relation]] links things from one set to things in another, like "who likes which colour". A person can like several colours, one, or none. It is just a **list of links**.
+<<150>>
+The maplet Alice |-> Green with Alice from People on the left and Green from Colours on the right. The whole relation Favourites is a set of such pairs, of type People <-> Colours.
+<<151>>
+|-> builds one ordered pair; a relation is a set of them, with type People <-> Colours.
+<<152>>
+Each link is a [[maplet]] (an ordered pair) written «Alice |-> Green». A relation is a **set of such pairs**. Its type is written «People <-> Colours».
+<<153>>
+The relation R = {1 |-> a, 2 |-> b, 3 |-> b} three ways: as a list of pairs, as three ticked cells of the 3 × 2 grid X*Y, and as one of the 64 elements of POW(X*Y).
+<<154>>
+R : X <-> Y, R <: X*Y and R : POW(X*Y) all say the same thing.
+<<155>>
+Three ways to say the same thing: a set of pairs (x,y) with x ∈ X, y ∈ Y; a subset of «X*Y»; an element of «POW(X*Y)».
+<<156>>
+Table: (Alice, green) is accepted by ProB but rejected by Atelier B; Alice |-> green is accepted by both.
+<<157>>
+Use |-> in every machine: it works in both ProB and Atelier B.
+<<158>>
+ProB also accepts «(Alice, green)» for a pair, but **Atelier B does not**. Use «|->» to be safe.
+<<159>>
+Source People contains dom(Favourites) = {Alice, Bob, Diane}, with Carl outside it. Target Colours contains ran(Favourites) = {Black, Green, Blue}, with Red outside it.
+<<160>>
+Source and target are the whole types; dom and ran are only the values that actually appear in pairs.
+<<161>>
+Four sets go with every relation. The **source** (People) and **target** (Colours) are the whole types. The [[domain]] «dom» and [[range]] «ran» are only the values that **actually appear** in pairs.
+<<162>>
+Arrow diagram from People to Colours with dom {Alice, Bob, Diane} and ran {Black, Green, Blue} bracketed; Carl, White and Red greyed out.
+<<163>>
+dom and ran are only the values that actually appear in pairs.
+<<164>>
+For «Favourites = {Alice|->Black, Alice|->Green, Bob|->Green, Diane|->Blue}»: «dom(Favourites) = {Alice, Bob, Diane}» (Carl likes nothing), «ran(Favourites) = {Black, Green, Blue}».
+<<165>>
+Slide check: slide 5 prints «dom(Favourites) = {Alice, Bob, Ellen}». Ellen isn't in the relation; it should be Diane.
+<<166>>
+Left, speaks: France to French, Canada to English and French, Spain to Spanish. Right, spoken_in: the same four arrows reversed.
+<<167>>
+The inverse flips every pair: spoken_in = speaks~.
+<<168>>
+A relation can be **within one set**, e.g. «parent : Person <-> Person». The [[inverse]] flips every pair: from «speaks : COUNTRY <-> LANGUAGE» we get «spoken_in : LANGUAGE <-> COUNTRY».
+<<169>>
+R = {1|->a, 1|->b, 3|->a} with source {1,2,3}. What are dom(R) and ran(R)?
+<<170>>
+«dom(R) = {1,3}» (2 is never used) and «ran(R) = {a,b}».
+<<171>>
+Picking pairs: restriction and image
+<<172>>
+restrict

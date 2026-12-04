@@ -1,0 +1,92 @@
+<<669>>
+Revise enumerated sets (L2 slide 5), constants with PROPERTIES (L2 slide 9) and bijections «>->>» (L4 slide 6).
+<<670>>
+You need four enumerated sets: players, teams, phases, reports. Then one constant for ability, typed in PROPERTIES and given its exact value as a set of maplets.
+<<671>>
+Shapes to use: «SETS PLAYERS = {Alice, Bob, …, Louis}; TEAMS = {red, blue, green}; …» and «PROPERTIES rank : PLAYERS >->> 1..12 & rank = {Alice |-> 1, Bob |-> 2, …}». Every element name must be unique across **all** your sets.
+<<672>>
+Atelier B type-checks with no errors.
+<<673>>
+In ProB's Eval window, «rank(Alice) < rank(Louis)» is TRUE.
+<<674>>
+Three empty benches, red, blue and green, with two blank panels under a glowing protective dome.
+<<675>>
+Everything starts empty, and the invariant (the dome) must hold in every state.
+<<676>>
+VARIABLES, INVARIANT, INITIALISATION
+<<677>>
+Current phase; members of each team (up to 4 each, initially none); scheduled matches (two players from different teams, up to 6 per player, up to 12 between each pair of teams, initially none, **order matters**); scores for each player and each team (initially 0).
+<<678>>
+Pick a type for each piece of data. The invariant should hold in **every** state, including halfway through team selection, so it holds the **limits** ("at most 4", "at most 6"), not the finishing targets ("exactly 6").
+<<679>>
+**Team membership, option A (recommended):** a partial function «teamOf : PLAYERS +-> TEAMS». Because it is a function, no player can be in two teams; you get that rule for free. A team's members are «teamOf~[{t}]».
+<<680>>
+**Team membership, option B:** «members : TEAMS --> POW(PLAYERS)». More direct, but then you must add an invariant saying different teams share no players.
+<<681>>
+**Matches:** the brief says the order matters (undo removes the newest, nextGame plays the oldest), so use a **sequence of pairs**: «matches : seq(PLAYERS * PLAYERS)». A set of pairs would lose the order.
+<<682>>
+**Scores:** total functions «playerScore : PLAYERS --> NAT» and «teamScore : TEAMS --> NAT». Keeping teamScore as its own variable avoids needing a sum operator, which the lectures don't cover.
+<<683>>
+**Name clash warning:** the brief's operations use a parameter called «team», so don't call a variable «team» as well. «teamOf» avoids that.
+<<684>>
+Revise L2 slides 12–15 (variables and valid states), partial vs total functions (L4 slide 4), sequences (L7 slide 3) and set comprehension with card (L1 slide 26).
+<<685>>
+Invariant ideas: each team has at most 4 members; every scheduled match is between players of different teams; no player has more than 6 matches; no pair of teams has more than 12. Count with «card» of a set comprehension, and give the counts names in DEFINITIONS so operations can reuse them.
+<<686>>
+Useful pieces: «card(teamOf~[{t}]) <= 4»; "match number i involves p" is «matches(i) : ({p} * PLAYERS) \/ (PLAYERS * {p})» (this avoids «prj1», which needs type arguments in Atelier B); a constant all-zero function is «PLAYERS * {0}»; the empty sequence is «[]» and the empty function is «{}».
+<<687>>
+Initialise in ProB: the invariant holds (no red "invariant violated").
+<<688>>
+Eval «card(teamOf~[{red}])» gives 0 after initialisation.
+<<689>>
+Figures walking through a gate onto team benches while more figures ride a conveyor to another bench.
+<<690>>
+Four players pass the checks onto one team; once the second team is full, the rest flow into the last team.
+<<691>>
+report <-- setPlayers(team, members)
+<<692>>
+Succeeds if: phase is team selection; the team has no players yet; exactly four players are given; none of them is already in a team. If this is the **second** team completed, the remaining 4 players go to the empty team automatically and the phase becomes match setup. Report «teamsCompleted», «success» or an error.
+<<693>>
+The parameter «members» is a **set** of players. Check each condition in order and report the first one that fails. On success, add the four players to the team. If one team was already full before this call, also fill the third team with everyone left over.
+<<694>>
+Use PRE only to give the parameters their types («team : TEAMS & members <: PLAYERS»). Check the business rules with IF/ELSIF so ProB still lets you call the operation and you can see the error report.
+<<695>>
+"Second team completed" can be tested with the **old** state: exactly one team already has members.
+<<696>>
+Filling the last team doesn't need you to name it: the set of still-empty teams has one element, and a product with that set gives the right maplets.
+<<697>>
+Revise IF/ELSIF (L2 slide 23), override and union on functions (L3 slide 16), inverse image (L3 slide 11) and «||» reading old values (L2 slide 22).
+<<698>>
+Conditions in words: phase is teamSelection · the team is not in the range of teamOf · card of members is 4 · members and dom(teamOf) share nothing. Success: teamOf gains members × {team}. If ran(teamOf) had exactly one team before, it also gains (the leftover players) × (the leftover team set), the phase changes, and you report teamsCompleted.
+<<699>>
+Pieces: «card(members) = 4», «members /\ dom(teamOf) = {}», «team /: ran(teamOf)», «card(ran(teamOf)) = 1», leftover players «PLAYERS - (dom(teamOf) \/ members)», leftover team «TEAMS - (ran(teamOf) \/ {team})», adding pairs with «\/» and «*».
+<<700>>
+setPlayers(red, {Alice, Dennis, Gabrielle, John}) → success
+<<701>>
+setPlayers(red, {Bob, Eloise, Hugo, Kate}) → error: team not empty
+<<702>>
+setPlayers(blue, {Bob, Eloise}) → error: not four players
+<<703>>
+setPlayers(blue, {Alice, Bob, Eloise, Hugo}) → error: Alice already in a team
+<<704>>
+setPlayers(blue, {Bob, Eloise, Hugo, Kate}) → teamsCompleted, green = the other 4, phase = matchSetup
+<<705>>
+Any setPlayers now → error: wrong phase
+<<706>>
+Red figures and blue figures on either side of a table, linked by a web of glowing lines.
+<<707>>
+Each match pairs two players from different teams.
+<<708>>
+report <-- setupMatch(players)
+<<709>>
+Add a match between the given pair if: they haven't been scheduled against each other yet; they're in different teams; neither already has 6 matches; fewer than 12 matches are scheduled between their two teams.
+<<710>>
+Treat «players» as a **pair** «p1 |-> p2». Check the four rules, then add the pair to the **end** of the matches sequence, so the order is kept for undo and nextGame.
+<<711>>
+"Not yet scheduled against each other" must check **both orders**: «p1 |-> p2» and «p2 |-> p1».
+<<712>>
+Also require the match-setup phase, even though the brief doesn't say so (see "Unclear parts" below), and say so in a comment.
+<<713>>
+Reuse the counting definitions from your invariant: games of a player, and games between two teams.
+<<714>>
+Revise sequences and «<-» (L7 slide 12), ran of a sequence (a sequence is a function: L7 slide 4) and DEFINITIONS (L4 slide 24).

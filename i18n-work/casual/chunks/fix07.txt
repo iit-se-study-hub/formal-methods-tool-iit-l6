@@ -1,0 +1,84 @@
+<<385>>
+Slide example: f = {1→a, 2→e, 3→b, 4→c}, g = {a→6, b→5, c→7, d→7, e→8}. So «f;g» = {1→6, 2→8, 3→5, 4→7}. It is total, injective (although g isn't, since c and d both go to 7) and surjective onto {5,6,7,8} (although f isn't, since d is unused).
+<<386>>
+Phone books f = {Ann |-> 111, Bob |-> 222, Cat |-> 333} and g = {Bob |-> 999, Dan |-> 444}. f <+ g gives Bob 999 (g wins); g <+ f gives Bob 222 (f wins). Ann, Cat and Dan come out the same either way.
+<<387>>
+The right-hand side wins, so only Bob, who is in both, comes out different.
+<<388>>
+Override works on functions too. In «f <+ g», values in dom(g) come from g and all others come from f. **«g <+ f» is different**, because now f wins wherever they overlap.
+<<389>>
+Party-style cards: age before (Cindy 23), a cake for birthday(Cindy), and age after with Cindy 24 highlighted.
+<<390>>
+age := age <+ {Cindy |-> age(Cindy) + 1} replaces only Cindy's pair.
+<<391>>
+Birthday operation: «age := age <+ {fm |-> (age(fm) + 1)}». Starting from «{Alice|->21, Bob|->22, Cindy|->23}», «birthday(Cindy)» gives «{Alice|->21, Bob|->22, Cindy|->24}».
+<<392>>
+The HadBirthday operation from Family.mch: PRE person : PEOPLE, then IF person : family THEN age := age <+ {person |-> (age(person) + 1)} || report := Success ELSE report := Error_NotAFamilyMember END. The THEN branch ages a member by one; the ELSE branch leaves age alone and reports an error.
+<<393>>
+The override line sits in the THEN branch; non-members get an error report instead of a blocked call.
+<<394>>
+Family.mch's «HadBirthday» uses exactly this line, wrapped in «IF person : family THEN … ELSE report := Error_NotAFamilyMember END».
+<<395>>
+The line age := age <+ { fm |-> (age(fm) + 1) } with three spots boxed: age left of := is what changes, <+ is what kind of change, fm inside { } is which one. Summary: in age, set fm's value to one more (age[fm]++).
+<<396>>
+Left of := is what changes, the operator is the kind of change, inside { } is which one.
+<<397>>
+shapes
+<<398>>
+set
+<<399>>
+set
+<<400>>
+fn
+<<401>>
+fn
+<<402>>
+fn
+<<403>>
+fn
+<<404>>
+fn
+<<405>>
+num
+<<406>>
+**Decoding update lines**: every update is «var := var OP thing». Read three spots. The variable left of «:=» is **what changes** (nothing else does). The operator in the middle is **what kind of change**. The item inside «{ }» is **which one**. Then find the operator in this table (row colour = variable type).
+<<407>>
+Op
+<<408>>
+Line shape → what it does
+<<409>>
+PRE that goes with it
+<<410>>
+«s := s \/ {x}» → **add** x
+<<411>>
+«s := s - {x}» → **remove** x
+<<412>>
+«f := f \/ {x |-> y}» → **add a new** key x with value y
+<<413>>
+«x /: dom(f)»
+<<414>>
+«f := f <+ {x |-> y}» → **set or change** x's value to y
+<<415>>
+«x : dom(f)» (when changing)
+<<416>>
+«f := f <+ {x |-> f(x) + 1}» → **change using the old value** (the birthday line)
+<<417>>
+«x : dom(f)»
+<<418>>
+«f := {x} <<| f» → **delete** key x
+<<419>>
+«x : dom(f)»
+<<420>>
+«f := f |>> {y}» → **delete every key** whose value is y
+<<421>>
+none needed
+<<422>>
+«n := n + 1» → **count up**
+<<423>>
+often «n < limit»
+<<424>>
+Flow: Q1 what type is the variable (s <: THING set, f : A +-> B function, n : NAT number) → Q2 does the operation add, remove or change → the line and its PRE. Example: register p with age : PERSON +-> NAT adds, so age := age \/ {p |-> 0} with PRE p /: dom(age).
+<<425>>
+Type from the invariant, then add / remove / change, gives the line and the PRE that goes with it.
+<<426>>
+pick

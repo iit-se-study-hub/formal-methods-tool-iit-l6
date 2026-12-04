@@ -1,0 +1,46 @@
+<<609>>
+(A or B) & (not B or C) & (not A or not C) & (not A or C) මත DPLL දාලා බලමු. A = T කියලා guess කළොත්: C ට F සහ T දෙකම වෙන්න force වෙනවා, ඒ කියන්නේ conflict එකක්. ආපහු A = F වලට backtrack කළොත්: B = T සහ C = T වෙන්න force වෙනවා, ඒක solution එකක්.
+<<610>>
+A = T කියලා guess කළාම clauses වලින් C ට දෙපැත්තටම force වෙනවා, ඒ නිසා backtrack කරන්න වෙනවා; A = F ගත්තම A = F, B = T, C = T කියන solution එකට යනවා.
+<<611>>
+මේ rules දෙකෙන් එකක්වත් apply වෙන්නේ නැත්නම්, DPLL එක value එකක් **guess කරනවා** වගේම ඒ guess එක fail වුණොත් **backtrack කරන්නත්** වෙන්න පුළුවන්.
+<<612>>
+x<y, x<z, y<x, y<z, z<x, z<y කියන atoms ටික P1 ඉඳන් P6 වෙනකන් බවට පත් වෙනවා. SAT solver එකක් විතරක් තිබුණොත් ඒක P1 = T සහ P3 = T කියලා තෝරගන්න ඉඩ තියෙනවා, ඒ කියන්නේ x<y සහ y<x දෙකම හරි කියන එක, ඒක වෙන්න බැරි දෙයක්නේ. මේක හදන්න (not P1 or not P3) කියලා අමතර clause එකක් දානවා.
+<<613>>
+Atoms ටික P1…P6 බවට හැරෙව්වම ඒවා අතර තියෙන සම්බන්ධය නැති වෙලා යනවා: x<y සහ y<x දෙකම true වෙන්න බැහැ, ඒ නිසා (not P1 or not P3) වගේ clause එකක් add කරන්නම වෙනවා.
+<<614>>
+«(x<y or x<z) & (y<x or y<z) & (z<x or z<y)» වගේ predicate formulas ටික P1…P6 කියන Booleans බවට හරවන්න පුළුවන්, හැබැයි මේ atoms එකිනෙකාගෙන් ස්වාධීන නැහැ (x<y සහ y<x දෙකම එකපාර වලංගු වෙන්න බැහැ).
+<<615>>
+Loop එක: SAT solver එක P1 = T, P3 = T, P5 = T කියලා යෝජනා කරනවා; theory solver එක අහනවා x<y සහ y<x දෙකම true වෙන්න පුළුවන්ද කියලා; ඒක බැහැ කියනවා, ඒ නිසා (not P1 or not P3) කියන clause එක add කරලා SAT solver එක ආයෙත් try කරනවා, theory එකෙන් ඔව් කියනකන්ම මේක වෙනවා.
+<<616>>
+SAT solver එක යෝජනා කරනවා, theory solver එක ඇත්ත maths එක්ක ඒක check කරනවා; හැම “impossible” එකක්ම අලුත් clause එකක් බවට පත් වෙනවා.
+<<617>>
+[[SMT]] solvers (Satisfiability Modulo Theories) කියන්නේ SAT solver එකක් එක්ක **theory solvers** (arithmetic, sets) එකතු කරපු එකක්. Theory එකකින් "impossible" කිව්වම, ඒගොල්ලෝ «(not P1 or not P3)» වගේ clause එකක් add කරලා ආයෙත් try කරනවා.
+<<618>>
+DPLL වලදී, un-negated විදියට විතරක් පේන variable එකක් අපිට true විදියට set කරන්න පුළුවන් ඇයි?
+<<619>>
+ඒක true විදියට set කළාම clauses true වෙන්න විතරයි පුළුවන්, කවදාවත් false වෙන්නේ නැහැ, ඒ නිසා ඒකෙන් කිසිම හානියක් වෙන්නේ නැහැ. මේක තමයි "pure literal" rule එක.
+<<620>>
+Predicate logic සහ quantifiers
+<<621>>
+'හැම desk එකකම pencil එකක් තියෙනවා' කියන්නේ for-all (∀) statement එකක්. 'යතුරක් තියෙනවා' කියන්නේ there-exists (∃) statement එකක්.
+<<622>>
+!(x).(x:S => P) කියන්නේ S ඇතුළේ ඉන්න හැම x කෙනෙක්ටම P වලංගුයි කියන එක. #(x).(x:S & P) කියන්නේ S ඇතුළේ P තියෙන අඩුම තරමේ එක x කෙනෙක් හරි ඉන්නවා කියන එක. ! එක්ක => පාවිච්චි කරන්න, # එක්ක & පාවිච්චි කරන්න. Quantifiers වල order එක ගොඩක් වැදගත්.
+<<623>>
+වම් පැත්තේ, for all: ළමයි පස් දෙනෙක් ඉන්නවා, හැමෝම අතේ pencil එක ගානේ තියෙනවා, හැමෝටම යටින් tick එකක් දාලා තියෙනවා. දකුණු පැත්තේ, there exists: ළමයි පස් දෙනෙක් ඉන්නවා, මැද ඉන්න එක්කෙනා අතේ විතරයි යතුරක් තියෙන්නේ.
+<<624>>
+for all (!) වලට හැම ළමයා ගාවම pencil එකක් තියෙන්න ඕනේ; there exists (#) වලට යතුරක් තියෙන එක්කෙනෙක් හිටියම හොඳටම ඇති.
+<<625>>
+"**හැම** ළමයා ගාවම pencil එකක් තියෙනවා" සහ "යතුරක් තියෙන ළමයෙක් **ඉන්නවා**" කියන්නේ [[quantifier]] වර්ග දෙක. **For all** (∀) සහ **there exists** (∃).
+<<626>>
+Propositional P & Q සහ predicate tests වන s < t සහ s : A අතර වෙනස. A = {1,2,3,4}, B = {2,3,4,5} එක්ක x : A & y : B & x+y : A /\ B උදාහරණය බලමු: x = 1, y = 2 ගත්තම T එනවා; x = 3, y = 4 ගත්තම F එනවා මොකද 7 කියන්නේ A /\ B ඇතුළේ නැති නිසා.
+<<627>>
+දැන් හැම කොටසක්ම data මත කරන ඇත්ත test එකක්. A /\ B = {2,3,4} එක්ක: x = 1, y = 2 ගත්තම මේක true වෙනවා; x = 3, y = 4 ගත්තම fail වෙනවා මොකද 7 කියන්නේ A /\ B ඇතුළේ නැති නිසා.
+<<628>>
+[[Predicate logic]] වලින් true/false variables වෙනුවට data ගැන කියන ඇත්ත statements ආදේශ කරනවා: «s < t» වගේ සැසඳීම් සහ «s : A» වගේ membership. උදාහරණය: «x : A & y : B & x+y : A /\ B».
+<<629>>
+Cards දෙකක්. # (exists): #(xx).(xx:SS & PP), SS ඇතුළේ ඉන්න සමහර xx කෙනෙක් PP සපුරාලනවා, set එක ඇතුළේ එක green dot එකක් තිබුණම ඇති. ! (for all): !(xx).(xx:SS => PP), SS ඇතුළේ ඉන්න හැම xx කෙනෙක්ම PP සපුරාලනවා, හැම dot එකක්ම green වෙන්න ඕනේ.
+<<630>>
+# වලට එක green dot එකක් තිබුණම ඇති (PP වලංගු වෙන SS ඇතුළේ තියෙන එක xx එකක්); ! වලට හැම dot එකක්ම green වෙන්න ඕනේ.
+<<631>>
+ASCII: [[existential]] ∃ කියන්නේ «#», [[universal]] ∀ කියන්නේ «!». මතක තියාගන්න ඕන templates: «#(xx).(xx:SS & PP)» කියන්නේ "SS ඇතුළේ ඉන්න සමහර xx කෙනෙක් PP සපුරාලනවා"; «!(xx).(xx:SS => PP)» කියන්නේ "SS ඇතුළේ ඉන්න හැම xx කෙනෙක්ම PP සපුරාලනවා".

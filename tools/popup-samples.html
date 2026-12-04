@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup Samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --sunk:#E8ECF3; --line:#D5DCE8; --fg:#0B1220; --muted:#586378;
+  --accent:#1D4ED8; --accent-soft:#DCE6FD; --good:#047857; --good-soft:#D7F2E6; --warn:#B45309; --warn-soft:#FDEBD3;
+  --f-display:"Archivo",Arial,sans-serif; --f-script:"Source Serif 4",Georgia,serif; --f-mono:"JetBrains Mono",Consolas,monospace;
+  --r:10px;
+  --ease-ios:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-display)}
+body{min-height:100vh}
+
+/* ---------- picker bar ---------- */
+.picker{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+  padding:14px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.picker b{font-size:14px;margin-right:4px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;position:relative}
+.seg button{position:relative;z-index:1;border:0;background:none;font:600 13px var(--f-display);padding:8px 16px;border-radius:999px;color:var(--muted);cursor:pointer;transition:color .3s}
+.seg button.on{color:var(--fg)}
+.seg .thumb{position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgb(0 0 0/.12);transition:left .45s var(--ease-ios),width .45s var(--ease-ios)}
+.hint{width:100%;text-align:center;font-size:13px;color:var(--muted);margin:2px 0 0}
+
+/* ---------- page that mimics the site ---------- */
+.stage{transform-origin:50% 0;transition:transform .55s var(--ease-ios),filter .55s var(--ease-ios),border-radius .55s var(--ease-ios)}
+.lesson{max-width:640px;margin:22px auto 80px;padding:0 16px}
+.lt{font:700 14px var(--f-display);margin:0 0 12px;color:var(--muted)}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 12px;cursor:zoom-in;
+  transition:transform .35s var(--ease-ios),box-shadow .35s var(--ease-ios),border-color .2s}
+.step:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgb(11 18 32/.08);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.step:active{transform:scale(.985)}
+.step.ghost{visibility:hidden}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.chip{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--sunk);color:var(--muted);padding:3px 7px;border-radius:5px}
+.idea .chip{background:var(--accent-soft);color:var(--accent)}
+.check .chip{background:var(--warn-soft);color:var(--warn)}
+.formal .chip{background:var(--good-soft);color:var(--good)}
+.src{margin-left:auto;font:500 11px var(--f-mono);color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:3px 7px;background:none}
+.body{font:400 17px/1.55 var(--f-script)}
+.ln{display:block}.ln.sb{margin-top:.6em}
+code{font:13px var(--f-mono);background:var(--sunk);padding:1px 5px;border-radius:4px}
+.term{border-bottom:1px dotted var(--accent)}
+
+/* ---------- shared overlay ---------- */
+.scrim{position:fixed;inset:0;z-index:20;background:rgb(11 18 32/0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
+  transition:background .5s var(--ease-ios),backdrop-filter .5s var(--ease-ios),-webkit-backdrop-filter .5s var(--ease-ios);pointer-events:none}
+.scrim.on{background:rgb(11 18 32/.32);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);pointer-events:auto}
+
+.pop{position:fixed;z-index:21;background:var(--surface);overflow:hidden;box-shadow:0 30px 80px rgb(11 18 32/.28),0 0 0 1px rgb(11 18 32/.06)}
+.pop .inner{padding:26px 34px 30px;height:100%;overflow:auto}
+.pop .sh{margin-bottom:16px;padding-right:44px}
+.pop .body{font-size:21px;line-height:1.6}
+.pop code{font-size:16px}
+.pop .ln{display:inline}            /* lines flow as one paragraph when there is room */
+.pop .ln::after{content:" "}
+.pop .ln.sb{display:block;margin-top:.8em}
+.pop.keep-lines .ln{display:block}
+.close{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:var(--sunk);color:var(--muted);
+  font:600 18px/34px var(--f-display);cursor:pointer;transition:transform .25s var(--ease-ios),background .2s}
+.close:hover{background:var(--line);transform:scale(1.08)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.nav button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font:600 13px var(--f-display);cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.fade{opacity:0;transform:translateY(8px)}
+.fade.in{opacity:1;transform:none;transition:opacity .35s ease .12s,transform .5s var(--ease-ios) .1s}
+
+/* ---------- B: sheet ---------- */
+body.sheet-open .stage{transform:scale(.93) translateY(14px);filter:brightness(.92);border-radius:18px;overflow:hidden}
+.pop.sheet{left:50%;bottom:0;width:min(980px,100%);height:min(86vh,760px);border-radius:22px 22px 0 0;transform:translate(-50%,105%);
+  transition:transform .6s var(--ease-ios)}
+.pop.sheet.on{transform:translate(-50%,0)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0;cursor:grab}
+.pop.sheet .inner{height:calc(100% - 15px);padding-top:18px}
+
+@media (max-width:640px){
+  .pop .inner{padding:22px 20px 26px}
+  .pop .body{font-size:19px}
+  .pop.sheet{height:92vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="picker">
+  <b>Style</b>
+  <div class="seg" id="seg">
+    <span class="thumb"></span>
+    <button data-v="A" class="on">A · Card zoom</button>
+    <button data-v="B">B · Sheet</button>
+  </div>
+  <div class="seg" id="lines">
+    <span class="thumb"></span>
+    <button data-v="flow" class="on">Lines flow</button>
+    <button data-v="keep">Keep line breaks</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</div>
+
+<div class="stage" id="stage">
+  <div class="lesson">
+    <p class="lt">Lecture 1 · Why formal methods?</p>
+
+    <article class="step">
+      <div class="sh"><span class="chip">The symbols</span><span class="src">L1 · slide 14</span></div>
+      <div class="body">
+        <span class="ln">A <span class="term">formal specification</span> is more abstract than code</span>
+        <span class="ln">(it says *what* an operation does, not *how*),</span>
+        <span class="ln">more precise than UML, and uses maths:</span>
+        <span class="ln">sets for data,</span>
+        <span class="ln">logic for the rules the data must always obey.</span>
+      </div>
+    </article>
+
+    <article class="step idea">
+      <div class="sh"><span class="chip">Everyday idea</span><span class="src">L1 · slide 15</span></div>
+      <div class="body">
+        <span class="ln">This module uses the <b>B-Method</b> with two tools:</span>
+        <span class="ln"><span class="term">Atelier B</span> (editor and type checker) and <span class="term">ProB</span></span>
+        <span class="ln">(simulator, or "animator").</span>
+        <span class="ln sb">Both use an ASCII version of the maths,</span>
+        <span class="ln">e.g. <code>A \/ B</code> for A ∪ B.</span>
+      </div>
+    </article>
+
+    <article class="step formal">
+      <div class="sh"><span class="chip">Formal</span><span class="src">L2 · slide 8</span></div>
+      <div class="body">
+        <span class="ln">An <b>invariant</b> is a predicate that must hold</span>
+        <span class="ln">in every reachable state of the machine.</span>
+        <span class="ln sb">Each operation gets a proof obligation:</span>
+        <span class="ln"><code>INV &amp; PRE =&gt; [S]INV</code></span>
+        <span class="ln">"if the invariant holds and the precondition is true,</span>
+        <span class="ln">then after running S the invariant still holds."</span>
+      </div>
+    </article>
+
+    <article class="step check">
+      <div class="sh"><span class="chip">Check yourself</span><span class="src">L1 · slide 12</span></div>
+      <div class="body">
+        <span class="ln">Why isn't thorough testing enough for a train signalling system?</span>
+      </div>
+    </article>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let variant='A', keepLines=false, open=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const HINTS={
+  A:'Click any block. It grows out of its own spot into a wide card (App Store style). ← → to step through blocks, Esc or click outside to close.',
+  B:'Click any block. The page sinks back and a wide sheet slides up from the bottom (iOS modal style). Drag the handle down, Esc or click outside to close.'
+};
+
+/* segmented controls with sliding thumb */
+function seg(el,cb){
+  const t=el.querySelector('.thumb'), bs=[...el.querySelectorAll('button')];
+  const place=b=>{t.style.left=b.offsetLeft+'px';t.style.width=b.offsetWidth+'px'};
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));place(b);cb(b.dataset.v)});
+  requestAnimationFrame(()=>place(el.querySelector('.on')));
+}
+seg($('#seg'),v=>{variant=v;$('#hint').textContent=HINTS[v]});
+seg($('#lines'),v=>{keepLines=v==='keep'});
+$('#hint').textContent=HINTS.A;
+
+/* damped spring sampled into a CSS linear() easing */
+function spring(stiff=170,damp=22,n=60){
+  const pts=[];let x=0,v=0,dt=1/60/1.0;const T=[];
+  for(let i=0;i<n;i++){const a=stiff*(1-x)-damp*v;v+=a*dt;x+=v*dt;pts.push(+x.toFixed(4))}
+  pts[pts.length-1]=1;return `linear(0, ${pts.join(', ')})`;
+}
+const SPRING=CSS.supports('animation-timing-function','linear(0, 1)')?spring():'cubic-bezier(.32,.72,0,1)';
+
+const steps=()=>$$('.lesson .step');
+
+function build(card,cls){
+  const pop=document.createElement('div');
+  pop.className='pop '+cls+(keepLines?' keep-lines':'');
+  pop.innerHTML=(cls==='sheet'?'<div class="grab"></div>':'')+
+    `<button class="close" aria-label="Close">×</button><div class="inner"><div class="fade">${card.innerHTML}${navHTML(card)}</div></div>`;
+  pop.querySelector('.close').onclick=close;
+  wireNav(pop,card);
+  return pop;
+}
+function navHTML(card){
+  const i=steps().indexOf(card),n=steps().length;
+  return `<div class="nav"><button data-d="-1" ${i===0?'disabled':''}>← Previous</button><span>${i+1} / ${n}</span><button data-d="1" ${i===n-1?'disabled':''}>Next →</button></div>`;
+}
+function wireNav(pop,card){
+  pop.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(+b.dataset.d));
+}
+
+/* swap content in place for prev/next, with a soft cross-slide */
+function go(d){
+  if(!open)return;
+  const list=steps(),i=list.indexOf(open.card)+d;
+  if(i<0||i>=list.length)return;
+  const next=list[i], f=open.pop.querySelector('.fade');
+  f.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-24*d}px)`}],{duration:160,easing:'ease-in'}).onfinish=()=>{
+    open.card.classList.remove('ghost');
+    if(variant==='A')next.classList.add('ghost');
+    open.card=next;
+    f.innerHTML=next.innerHTML+navHTML(next);wireNav(open.pop,next);
+    open.pop.querySelector('.inner').scrollTop=0;
+    if(open.pop.classList.contains('zoom')){            // resize the card smoothly to fit the new block
+      const p=open.pop,h0=p.offsetHeight,t0=p.offsetTop;
+      p.style.height='auto';const h1=Math.min(p.offsetHeight,innerHeight-64),t1=(innerHeight-h1)/2;
+      Object.assign(p.style,{height:h1+'px',top:t1+'px'});
+      p.animate([{height:h0+'px',top:t0+'px'},{height:h1+'px',top:t1+'px'}],{duration:480,easing:SPRING});
+    }
+    f.animate([{opacity:0,transform:`translateX(${24*d}px)`},{opacity:1,transform:'none'}],{duration:320,easing:SPRING});
+  };
+}
+
+/* ---------- A: card zoom (morph from the card's own rect) ---------- */
+function openA(card){
+  const r=card.getBoundingClientRect();
+  const W=Math.min(920,innerWidth-32);
+  const pop=build(card,'zoom');
+  document.body.appendChild(pop);
+  // measure natural height at final width
+  Object.assign(pop.style,{left:'-9999px',top:0,width:W+'px',height:'auto',borderRadius:'22px'});
+  const H=Math.min(pop.offsetHeight,innerHeight-64);
+  const to={left:(innerWidth-W)/2,top:(innerHeight-H)/2,width:W,height:H};
+  Object.assign(pop.style,{left:to.left+'px',top:to.top+'px',width:W+'px',height:H+'px'});
+  card.classList.add('ghost');
+  $('#scrim').classList.add('on');
+  const from={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'10px'};
+  const dest={left:to.left+'px',top:to.top+'px',width:W+'px',height:H+'px',borderRadius:'22px'};
+  pop.animate([from,dest],{duration:reduce?1:620,easing:SPRING});
+  requestAnimationFrame(()=>pop.querySelector('.fade').classList.add('in'));
+  open={pop,card,from};
+}
+function closeA(){
+  const {pop,card}=open;
+  const r=card.getBoundingClientRect();
+  const f=pop.querySelector('.fade');f.classList.remove('in');
+  $('#scrim').classList.remove('on');
+  const cur={left:pop.style.left,top:pop.style.top,width:pop.style.width,height:pop.style.height,borderRadius:'22px'};
+  const back={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'10px'};
+  pop.animate([cur,back],{duration:reduce?1:440,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'}).onfinish=()=>{card.classList.remove('ghost');pop.remove()};
+}
+
+/* ---------- B: sheet ---------- */
+function openB(card){
+  const pop=build(card,'sheet');
+  document.body.appendChild(pop);
+  document.body.classList.add('sheet-open');
+  $('#scrim').classList.add('on');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{pop.classList.add('on');pop.querySelector('.fade').classList.add('in')}));
+  // drag handle to dismiss
+  const g=pop.querySelector('.grab');let y0=null;
+  g.onpointerdown=e=>{y0=e.clientY;g.setPointerCapture(e.pointerId);pop.style.transition='none'};
+  g.onpointermove=e=>{if(y0==null)return;const dy=Math.max(0,e.clientY-y0);pop.style.transform=`translate(-50%,${dy}px)`};
+  g.onpointerup=e=>{const dy=e.clientY-y0;y0=null;pop.style.transition='';pop.style.transform='';if(dy>120)close()};
+  open={pop,card};
+}
+function closeB(){
+  const {pop}=open;
+  pop.classList.remove('on');
+  document.body.classList.remove('sheet-open');
+  $('#scrim').classList.remove('on');
+  pop.addEventListener('transitionend',()=>pop.remove(),{once:true});
+}
+
+function close(){if(!open)return;(open.pop.classList.contains('sheet')?closeB:closeA)();open=null}
+steps().forEach(c=>c.addEventListener('click',()=>{if(!open)(variant==='A'?openA:openB)(c)}));
+$('#scrim').onclick=close;
+addEventListener('keydown',e=>{
+  if(!open)return;
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowRight')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+</script>
+</body>
+</html>

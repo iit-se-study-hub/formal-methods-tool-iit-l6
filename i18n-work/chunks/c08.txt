@@ -1,0 +1,124 @@
+<<361>>
+Insert 3 into the middle of «[1,2,4,5]»: «((s/|\2) <- 3) ^ (s\|/2) = [1,2,3] ^ [4,5] = [1,2,3,4,5]». Remove the 4th of «[1,2,3,4,5]»: «(s/|\3) ^ (s\|/4) = [1,2,3,5]».
+<<362>>
+Filtering by value: find the positions you want, make them into a sequence «select», then compose «select ; seq». For «[1,2,3,4,3,2,1,4,2,1,3]» the odd values are at positions «[1,3,5,7,10,11]», giving «[1,3,3,1,1,3]».
+<<363>>
+s = [a,b,c,d,e]. What are s /|\ 3 and s \|/ 3?
+<<364>>
+«[a,b,c]» and «[d,e]».
+<<365>>
+A = {1,…,8}, B = {1,4,7,9,10}, C = {2,4,6}, D = 1..12. Evaluate card(B), C /\ 1..5, B \/ C and A - B.
+<<366>>
+«card(B) = 5» · «C /\ 1..5 = {2,4}» · «B \/ C = {1,2,4,6,7,9,10}» · «A - B = {2,3,5,6,8}».
+<<367>>
+Same sets. List POW(C) for C = {2,4,6}.
+<<368>>
+2³ = 8 subsets: «{}, {2}, {4}, {6}, {2,4}, {2,6}, {4,6}, {2,4,6}».
+<<369>>
+True or false: 5 : D, 4 : B, A <: D, B <: A, C <<: B, {2,4} : POW(C).
+<<370>>
+«5 : D» **T** · «4 : B» **T** · «A <: D» **T** (1..8 inside 1..12) · «B <: A» **F** (9, 10 not in A) · «C <<: B» **F** (2 and 6 not in B) · «{2,4} : POW(C)» **T** ({2,4} is a subset of C).
+<<371>>
+Using set comprehension, define the even numbers less than 20.
+<<372>>
+«{x | x : NAT & x < 20 & x mod 2 = 0}».
+<<373>>
+A = {1..10}, B = {2,4,6,8,10}, C = {3,4,5,6}. Evaluate B ∩ C and A − B.
+<<374>>
+Same sets. What is card(B * C)?
+<<375>>
+5 × 4 = **20** pairs. The size of a product is the product of the sizes.
+<<376>>
+Same sets. What is card({B, C})?
+<<377>>
+**2**. The set has two elements, and each element happens to be a set.
+<<378>>
+C = {3,4,5,6}. How many elements does POW(C) have? List a few.
+<<379>>
+Prime = {21,31}, Odd = {31,33,52,72,13}. Evaluate Prime ∩ Odd, Odd − Prime, card(Prime ∪ Odd), card({Prime, Odd}).
+<<380>>
+M = {x | x:NAT & x<=15 & x mod 3 = 0}, N = {y | y:NAT & y<=15 & y mod 2 = 1}. List M and N.
+<<381>>
+«M = {0,3,6,9,12,15}» (0 counts, NAT starts at 0) · «N = {1,3,5,7,9,11,13,15}».
+<<382>>
+True or false: (a) min(M) < max(N)  (b) ⋂P = {4} for P = {{2,4},{4,6,8},{8,10,12}}  (c) (3 : M) & (3 /: N)
+<<383>>
+(a) **True**: 0 < 15. (b) **False**: nothing is in all three sets, so ⋂P = {}. (c) **False**: 3 ∈ M, but 3 ∈ N too, so «3 /: N» fails.
+<<384>>
+True or false: (d) min(M) = min(N) or 3..9 <: N \/ M  (e) (M − N) /= (N − M)
+<<385>>
+(d) **False**: 0 ≠ 1, and 4 and 8 are missing from N ∪ M. (e) **True**: M − N = {0,6,12} and N − M = {1,5,7,11,13}.
+<<386>>
+ParkingLot PROPERTIES: «4 <= card(VEHICLES) & MaxParkingSpots : NAT1 & MaxParkingSpots < card(VEHICLES) & QueueLimit : NAT1 & QueueLimit <= MaxParkingSpots * 3». In plain English?
+<<387>>
+There are at least four vehicles. The number of parking spots is less than the number of vehicles. The queue can hold at most three times as many vehicles as there are spots.
+<<388>>
+ParkingLot INVARIANT: «parkedVehicles <: VEHICLES & waitingQueue <: VEHICLES & parkedVehicles /\ waitingQueue = {} & card(parkedVehicles) <= MaxParkingSpots & card(waitingQueue) <= QueueLimit». In plain English?
+<<389>>
+Parked and waiting vehicles are both drawn from VEHICLES. No vehicle is parked **and** waiting at once. Parked vehicles never exceed the spots. The queue never exceeds its limit.
+<<390>>
+LibraryManagement: write the invariant for availableBooks and borrowedBooks.
+<<391>>
+«availableBooks <: BOOKS & borrowedBooks <: BOOKS & availableBooks /\ borrowedBooks = {}». Initialise with «availableBooks := BOOKS || borrowedBooks := {}».
+<<392>>
+LibraryManagement: write borrowBook.
+<<393>>
+«borrowBook(bb) = PRE bb : BOOKS & bb : availableBooks THEN availableBooks := availableBooks - {bb} || borrowedBooks := borrowedBooks \/ {bb} END». It needs a parameter, and the precondition stops you borrowing a book that's already out.
+<<394>>
+LibraryManagement: write noOfBooksBorrowed.
+<<395>>
+«nn <-- noOfBooksBorrowed = BEGIN nn := card(borrowedBooks) END». No input parameter, one output.
+<<396>>
+PaperRound Exercise 1.6: add «ans <-- getsPapers(houseNumber)» that outputs 1 if the house gets papers.
+<<397>>
+From PaperRound_complete.mch: «answer <-- getsPapers(houseNumber) = PRE houseNumber : NAT1 & houseNumber : houseNumbers THEN answer := 1 END».
+<<398>>
+PaperRound Exercise 1.7: add «cancelPapers(houseNumber)».
+<<399>>
+«cancelPapers(houseNumber) = PRE houseNumber : NAT1 & houseNumber : houseNumbers THEN houseNumbers := houseNumbers - {houseNumber} END». It is the opposite of addNewHouse.
+<<400>>
+Test table: what happens when you call add(0) on PaperRound with houseNumbers = {1,5,10}?
+<<401>>
+The precondition «new : NAT1» is **false** (0 isn't in NAT1), so the state stays «{1,5,10}» and the outcome is **PC failed**.
+<<402>>
+Tutorial 3.5: only houses with a paper may get a magazine. Write that as an invariant line.
+<<403>>
+«magazines <: houseNumbers». Then operations like cancelPapers must also remove the house from magazines, or they would break it.
+<<404>>
+Tutorial 3.7: at most 10 houses can have deliveries. What changes?
+<<405>>
+Add «card(houseNumbers) <= 10» to the INVARIANT, add «card(houseNumbers) < 10» to addNewHouse's precondition, and «howmanymore» outputs «10 - card(houseNumbers)».
+<<406>>
+Favourites: write removeAllFavourites(person).
+<<407>>
+«removeAllFavourites(person) = PRE person : PEOPLE THEN favColor := {person} <<| favColor END». Domain anti-restriction removes every pair whose left side is that person.
+<<408>>
+Favourites: write getFavouriteColor(person), returning all their colours.
+<<409>>
+«cc <-- getFavouriteColor(person) = PRE person : PEOPLE THEN cc := favColor[{person}] END». Use **square brackets**: the relational image gives a set of colours.
+<<410>>
+Favourites: write getPeople(color).
+<<411>>
+«pp <-- getPeople(color) = PRE color : COLOR THEN pp := favColor~[{color}] END». Equivalently «dom(favColor |> {color})».
+<<412>>
+Favourites: write updateFavourites(person, color), replacing their existing colours.
+<<413>>
+«updateFavourites(person, color) = PRE person : PEOPLE & color : COLOR THEN favColor := favColor <+ {person |-> color} END». Override drops their old colours.
+<<414>>
+Favourites: getPeopleWithColors(colors) returns all maplets for some colours.
+<<415>>
+«mm <-- getPeopleWithColors(colors) = PRE colors <: COLOR THEN mm := favColor |> colors END». Range restriction keeps pairs whose colour is in the set.
+<<416>>
+Favourites = {Alice|->Black, Alice|->Green, Bob|->Green, Diane|->Blue}. What are dom and ran?
+<<417>>
+«dom = {Alice, Bob, Diane}», «ran = {Black, Green, Blue}». (The slide's "Ellen" is a typo.)
+<<418>>
+Given parent : Person <-> Person, define grandparent and sibling.
+<<419>>
+«grandparent = parent ; parent» and «sibling = parent ; parent~».
+<<420>>
+Write "no attorney represents both a plaintiff and a defendant in the same lawsuit".
+<<421>>
+«(plaintiffs ; attorney) /\ (defendants ; attorney) = {}».
+<<422>>
+owner : CAR <-> PERSON. Function? Which properties?

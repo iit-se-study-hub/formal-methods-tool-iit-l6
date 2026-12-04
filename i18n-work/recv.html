@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body style="font:14px sans-serif">waiting<script>
+/* Relay for the Gemini tab: {get: path} returns a local file, {name, text} saves text to out/<name>. */
+addEventListener("message", async (e) => {
+  if (e.origin !== "https://gemini.google.com") return;
+  const d = e.data || {};
+  if (d.get && /^[\w./-]+$/.test(d.get) && !d.get.includes("..")) {
+    const t = await (await fetch("/" + d.get)).text();
+    e.source.postMessage({ file: d.get, text: t }, e.origin); return;
+  }
+  if (!/^[\w.-]+$/.test(d.name || "")) return;
+  const r = await fetch("/save/" + d.name, { method: "POST", body: new Blob([d.text], { type: "text/plain;charset=utf-8" }) });
+  document.body.textContent = "saved " + d.name + " " + d.text.length + " " + r.status;
+  e.source.postMessage({ saved: d.name, n: d.text.length, status: r.status }, e.origin);
+});
+if (opener) opener.postMessage({ ready: true }, "https://gemini.google.com");
+</script>

@@ -1,0 +1,106 @@
+<<159>>
+**PRE vs IF:** if PRE fails, the operation simply **can't be called** (ProB greys it out). An IF inside the body lets the operation run and **report** an error instead (e.g. «report := Error_NotAFamilyMember» in Family.mch).
+<<160>>
+Write the header of an operation «pop» that returns the top item as «res».
+<<161>>
+«res <-- pop = PRE stack /= [] THEN … END». The output goes before «<--», and there are no input brackets.
+<<162>>
+Relations: sets of pairs
+<<163>>
+Favourites : People <-> Colours (from L3 slide 5)
+<<164>>
+People on one side, colours on the other. A relation is the set of links between them, and someone can have several links or none.
+<<165>>
+A relation between X and Y is just a set of pairs x |-> y. Its type is X <-> Y. dom = the left values actually used, ran = the right values actually used.
+<<166>>
+A [[relation]] links things from one set to things in another, like "who likes which colour". A person can like several colours, one, or none. It is just a **list of links**.
+<<167>>
+Each link is a [[maplet]] (an ordered pair) written «Alice |-> Green». A relation is a **set of such pairs**. Its type is written «People <-> Colours».
+<<168>>
+Three ways to say the same thing: a set of pairs (x,y) with x ∈ X, y ∈ Y; a subset of «X*Y»; an element of «POW(X*Y)».
+<<169>>
+ProB also accepts «(Alice, green)» for a pair, but **Atelier B does not**. Use «|->» to be safe.
+<<170>>
+Four sets go with every relation. The **source** (People) and **target** (Colours) are the whole types. The [[domain]] «dom» and [[range]] «ran» are only the values that **actually appear** in pairs.
+<<171>>
+Arrow diagram from People to Colours with dom {Alice, Bob, Diane} and ran {Black, Green, Blue} bracketed; Carl, White and Red greyed out.
+<<172>>
+dom and ran are only the values that actually appear in pairs.
+<<173>>
+For «Favourites = {Alice|->Black, Alice|->Green, Bob|->Green, Diane|->Blue}»: «dom(Favourites) = {Alice, Bob, Diane}» (Carl likes nothing), «ran(Favourites) = {Black, Green, Blue}».
+<<174>>
+Slide check: slide 5 prints «dom(Favourites) = {Alice, Bob, Ellen}». Ellen isn't in the relation; it should be Diane.
+<<175>>
+A relation can be **within one set**, e.g. «parent : Person <-> Person». The [[inverse]] flips every pair: from «speaks : COUNTRY <-> LANGUAGE» we get «spoken_in : LANGUAGE <-> COUNTRY».
+<<176>>
+R = {1|->a, 1|->b, 3|->a} with source {1,2,3}. What are dom(R) and ran(R)?
+<<177>>
+«dom(R) = {1,3}» (2 is never used) and «ran(R) = {a,b}».
+<<178>>
+Picking pairs: restriction and image
+<<179>>
+features (from L3 slide 11)
+<<180>>
+A <| R keeps pairs whose LEFT is in A. R |> B keeps pairs whose RIGHT is in B. <<| and |>> do the opposite (remove). R[A] gives just the right-hand values reached from A.
+<<181>>
+Think of a spreadsheet with two columns (animal, feature). **Restriction** is a filter. Filter on the left column, or filter on the right column. **Anti-restriction** is the same filter set to "is NOT".
+<<182>>
+Memory trick from the study notes: the **arrow points at the side the set sits on**. In «A <| R» the set A sits on the left, so you filter by the left value. In «R |> B» the set B sits on the right, so you filter by the right value. A double bar «<<|» / «|>>» means "remove".
+<<183>>
+[[Domain restriction]] «A <| R»: keep pairs x|->y where **x ∈ A**. «{Crocodile} <| features = {Crocodile|->Teeth, Crocodile|->Scales}».
+<<184>>
+[[Range restriction]] «R |> B»: keep pairs where **y ∈ B**. «features |> {Wings} = {Bat|->Wings, Moth|->Wings}».
+<<185>>
+[[Domain anti-restriction]] «A <<| R»: keep pairs where x is **NOT** in A. «{Crocodile, Bat} <<| features = {Lion|->Teeth, Moth|->Wings}».
+<<186>>
+Four copies of the features arrow diagram, each keeping different arrows in green for <|, |>, <<| and |>>.
+<<187>>
+Green arrows are the pairs each operator keeps.
+<<188>>
+[[Range anti-restriction]] «R |>> B»: keep pairs where y is **NOT** in B. «features |>> {Teeth, Wings} = {Crocodile|->Scales}».
+<<189>>
+Notebook sketch: {Lion, Moth} <| features gives two pair cards; features[{Lion, Moth}] gives a bag holding Teeth and Wings.
+<<190>>
+<| keeps pairs; R[A] keeps only the right-hand values.
+<<191>>
+[[Relational image]] «R[A]» gives **only the y values** reached from A, not pairs. «features[{Crocodile}] = {Teeth, Scales}», «features[{Lion, Moth}] = {Teeth, Wings}».
+<<192>>
+Under the hood, with [[projections]] «prj1(p)» (left part) and «prj2(p)» (right part): «A <| R = {p | p:R & prj1(p):A}» and «R |> B = {p | p:R & prj2(p):B}». Grid example: «Row1 = {1} <| Grid», «Column3 = Grid |> {3}».
+<<193>>
+[[Identity]] «id(A)» is every pair «x|->x» for x in A, e.g. the main diagonal of a grid: «MainDiag = id(1..8)».
+<<194>>
+Exam trap: «<|» and «<<|» return **pairs** (a relation). «R[A]» returns a **set of values**. Using «f({x})» instead of «f[{x}]» is a common bug; your own Favourites.mch has it (see Machines).
+<<195>>
+What is {Lion, Bat} <<| features?
+<<196>>
+Remove every Lion and Bat pair: «{Crocodile|->Teeth, Crocodile|->Scales, Moth|->Wings}».
+<<197>>
+Changing a relation: override <+
+<<198>>
+Pinning a new photo over an old one: the spots you cover change, everything else stays put. That is R <+ S.
+<<199>>
+R <+ S: for every left value that appears in S, throw away its old pairs in R and use S's. Everything else in R stays. Assign it back with := to change a variable.
+<<200>>
+On a cork board, pinning a new photo **on top of** an old one replaces just that spot. [[Override]] «<+» does the same to a relation: it updates **some** people and leaves the rest alone.
+<<201>>
+In «R <+ S»: for values in «dom(S)», their pairs in R are **replaced** by S's pairs. All other values **keep** their pairs from R.
+<<202>>
+Cork board: five before cards, two sticky notes for Bob and Dina, six after cards with Bob changed to green and Dina added.
+<<203>>
+Override replaces Bob's pairs and adds Dina; everyone else is untouched.
+<<204>>
+If «favourites = {Alice|->black, Alice|->green, Bob|->red, Carl|->blue, Ellen|->green}», then «favourites <+ {Bob|->green, Dina|->red}» = «{Alice|->black, Alice|->green, Bob|->green, Carl|->blue, Dina|->red, Ellen|->green}». Only Bob changed, and Dina was added.
+<<205>>
+«<+» just **computes** a new value. To actually change the variable you assign it: «favourites := favourites <+ {…}».
+<<206>>
+Note that Bob's old **red** disappeared entirely; override replaces **all** of Bob's pairs, it doesn't add to them. To add without removing, use union «\/».
+<<207>>
+f = {1|->a, 3|->d, 4|->e}, g = {1|->b, 2|->c, 4|->d}. What is f <+ g?
+<<208>>
+«{1|->b, 2|->c, 3|->d, 4|->d}». g wins for 1, 2 and 4; 3 is only in f, so it keeps d.
+<<209>>
+Relational algebra: identity, composition, inverse
+<<210>>
+Composition is a train journey with a change: take R to the middle station, then Q onwards. R;Q is the direct ticket.
+<<211>>
+R;S follows R then S: x|->z is in it if some y has x|->y in R and y|->z in S. R~ flips every arrow. id(A) is x|->x for all x.

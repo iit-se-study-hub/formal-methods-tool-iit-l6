@@ -1,0 +1,46 @@
+<<250>>
+case1 has plaintiff Ann and defendant Bob. If both have attorney Zoe, plaintiffs;attorney and defendants;attorney both contain case1 |-> Zoe, so the intersection is not empty and the rule is broken. If Bob's attorney is Yan, the intersection is {} and the rule holds.
+<<251>>
+Compose to find which attorney acts in which case, then /\ catches anyone on both sides.
+<<252>>
+Since relations are sets, set operators work on them. Lawsuit rule "no attorney represents both sides": «(plaintiffs ; attorney) /\ (defendants ; attorney) = {}».
+<<253>>
+R = {a|->1, b|->2}, S = {1|->x, 1|->y, 3|->z}. What is R;S?
+<<254>>
+«{a|->x, a|->y}». b goes to 2, but S has nothing leaving 2.
+<<255>>
+functions
+<<256>>
+Functions: total and partial
+<<257>>
+A cloakroom: each hook holds exactly one coat. A function gives each input at most one output.
+<<258>>
+A function is a relation where each left value has at most ONE right value. Total (-->): every element of the source has one. Partial (+->): some may have none.
+<<259>>
+Left: age maps Ann to 19, Bob to 23, Cat to 19, one arrow out of every person, so it is a function. Right: favourite colours maps Ann to both Black and Green, so it is not a function.
+<<260>>
+Look at the left side: if any input has two outputs, it's a relation but not a function. Sharing an output is fine.
+<<261>>
+A [[function]] is a relation with a strict rule: **each input gets at most one output**. Your age is a function of you; "favourite colours" is not, because one person may have two.
+<<262>>
+square drawn as arrows 1 → 1, 2 → 4, 3 → 9, 4 → 16, each labelled as a maplet. Beside it: read as a rule f(3) = 9 or as a set 3 |-> 9 : f; each x appears on the left exactly once.
+<<263>>
+f(3) = 9 and 3 |-> 9 : f say the same thing; in a total function every x appears on the left exactly once.
+<<264>>
+«f : A --> B» maps each x in A to one value «f(x)» in B. Mathematically f is a set of pairs where **each x occurs exactly once**. Example: «square = {1|->1, 2|->4, 3|->9, …}». (That's where the «|->» notation comes from.)
+<<265>>
+Blueprint panels: 1 with two arrows (not a function), 4 with no arrow (partial), every input with one arrow (total).
+<<266>>
+Not a function, partial (+->) and total (-->) side by side.
+<<267>>
+[[Total function]] «-->»: **every** element of A has a value. [[Partial function]] «+->»: some elements may have **no** value. Examples: «age : People --> NAT1» (everyone has an age) and «owns : People +-> Vehicle» (not everyone owns one).
+<<268>>
+Three cards: x / y works for 10 / 2 but not 10 / 0; min works for {4, 7} but not {}; s(i) for s = 2, 3, 5, 7, 11 works for s(3) but not s(6). Below, the sequence is the finite map {1|->2, …, 5|->11}, a partial function NAT1 +-> NAT.
+<<269>>
+Division by 0, min of the empty set and positions past the end have no output, so these are partial functions.
+<<270>>
+Partial functions turn up naturally: division by 0 and the minimum of an empty set are undefined. The sequence 2,3,5,7,11 is the finite map «{1|->2, 2|->3, 3|->5, 4|->7, 5|->11}» from NAT1, undefined above 5.
+<<271>>
+Nested boxes: A --> B (total functions) inside A +-> B (partial functions) inside A <-> B (relations). With A = {1, 2, 3}: {1|->a, 2|->b, 3|->a} is total, {1|->a, 3|->a} is partial only, {1|->a, 1|->b} is only a relation.
+<<272>>
+A --> B <: A +-> B <: A <-> B. Partial allows missing inputs; it doesn't require them.

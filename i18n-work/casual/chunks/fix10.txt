@@ -1,0 +1,46 @@
+<<609>>
+DPLL on (A or B) & (not B or C) & (not A or not C) & (not A or C). Guess A = T: C is forced to be both F and T, a conflict. Backtrack to A = F: B = T and C = T are forced, a solution.
+<<610>>
+Guess A = T and the clauses force C both ways, so backtrack; A = F leads to the solution A = F, B = T, C = T.
+<<611>>
+If neither rule applies, DPLL **guesses** a value and may have to **backtrack** if the guess fails.
+<<612>>
+Atoms x<y, x<z, y<x, y<z, z<x, z<y become P1 to P6. A SAT solver alone might pick P1 = T and P3 = T, meaning x<y and y<x, which is impossible. The fix is the extra clause (not P1 or not P3).
+<<613>>
+Turning atoms into P1…P6 loses the link between them: x<y and y<x can't both be true, so a clause like (not P1 or not P3) must be added.
+<<614>>
+Predicate formulas like «(x<y or x<z) & (y<x or y<z) & (z<x or z<y)» can be turned into Booleans P1…P6, but the atoms aren't independent (x<y and y<x can't both hold).
+<<615>>
+Loop: the SAT solver proposes P1 = T, P3 = T, P5 = T; the theory solver asks whether x<y and y<x can both be true; it says no, so the clause (not P1 or not P3) is added and the SAT solver retries, until the theory says yes.
+<<616>>
+The SAT solver proposes, the theory solver checks it against real maths; each “impossible” becomes a new clause.
+<<617>>
+[[SMT]] solvers (Satisfiability Modulo Theories) combine a SAT solver with **theory solvers** (arithmetic, sets). When a theory says "impossible", they add a clause such as «(not P1 or not P3)» and retry.
+<<618>>
+In DPLL, why can we set a variable that appears only un-negated to true?
+<<619>>
+Setting it true can only make clauses true, never false, so it never hurts. This is the "pure literal" rule.
+<<620>>
+Predicate logic and quantifiers
+<<621>>
+'Every desk has a pencil' is a for-all (∀) statement. 'There is a key' is a there-exists (∃) statement.
+<<622>>
+!(x).(x:S => P) means for ALL x in S, P holds. #(x).(x:S & P) means there EXISTS an x in S with P. Use => with !, & with #. Order of quantifiers matters.
+<<623>>
+Left, for all: five students, each holding a pencil, with a tick under each. Right, there exists: five students, only the middle one holds a key.
+<<624>>
+for all (!) needs every student to have a pencil; there exists (#) needs just one with a key.
+<<625>>
+"**Every** student has a pencil" and "**There is** a student with a key" are the two kinds of [[quantifier]]. **For all** (∀) and **there exists** (∃).
+<<626>>
+Propositional P & Q versus predicate tests s < t and s : A. Example x : A & y : B & x+y : A /\ B with A = {1,2,3,4}, B = {2,3,4,5}: x = 1, y = 2 gives T; x = 3, y = 4 gives F because 7 is not in A /\ B.
+<<627>>
+Each part is now a real test on the data. With A /\ B = {2,3,4}: x = 1, y = 2 makes it true; x = 3, y = 4 fails because 7 isn't in A /\ B.
+<<628>>
+[[Predicate logic]] replaces true/false variables with real statements about data: comparisons «s < t» and membership «s : A». Example: «x : A & y : B & x+y : A /\ B».
+<<629>>
+Two cards. # (exists): #(xx).(xx:SS & PP), some xx in SS satisfies PP, one green dot in the set is enough. ! (for all): !(xx).(xx:SS => PP), every xx in SS satisfies PP, every dot must be green.
+<<630>>
+# needs one green dot (one xx in SS where PP holds); ! needs every dot green.
+<<631>>
+ASCII: [[existential]] ∃ is «#», [[universal]] ∀ is «!». Templates to memorise: «#(xx).(xx:SS & PP)» means "some xx in SS satisfies PP"; «!(xx).(xx:SS => PP)» means "every xx in SS satisfies PP".

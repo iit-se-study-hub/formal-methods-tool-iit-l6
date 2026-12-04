@@ -1,0 +1,50 @@
+<<21>>
+An abstract machine is similar to a **class** in programming: it [[encapsulates]] some data plus the operations on it. It has a **name**, a **local state** (its variables) and an **interface** (its operations).
+<<22>>
+A cabinet of six drawers, top to bottom: SETS, CONSTANTS / PROPERTIES, VARIABLES, INVARIANT (highlighted), INITIALISATION, OPERATIONS.
+<<23>>
+The main clauses in order: types, fixed values, state, rules, start values, actions.
+<<24>>
+The main parts (not all are always present): «SETS» — new types · «CONSTANTS» / «PROPERTIES» — fixed values and their rules · «VARIABLES» — the state · «INVARIANT» — rules the state must always satisfy · «INITIALISATION» — starting values · «OPERATIONS» — what you can do.
+<<25>>
+Three gauges with a wall at budget = 1000: spend = 0 and spend = 600 are ticked, spend = 1200 breaks through the wall and is crossed.
+<<26>>
+spend <= budget: 0 and 600 are valid states, 1200 breaks the invariant.
+<<27>>
+Example from the slide: «INVARIANT spend : NAT & budget : NAT & spend <= budget» with «INITIALISATION spend := 0 || budget := 1000». The invariant is the rule "never spend more than the budget".
+<<28>>
+**FamilyMeeting** keeps a set «Invited». The invariant «Invited <: Family» says only family members can be invited. It starts empty («Invited := {}»), and «addInvite(new)» adds one person with «Invited := Invited \/ {new}».
+<<29>>
+Slide check: this example spells the set «Family» in SETS but «FAMILY» in the precondition. B is case-sensitive, so the two must match.
+<<30>>
+Which clause holds the rule "the number of parked cars never exceeds the number of spaces"?
+<<31>>
+The «INVARIANT». It lists properties the variables must satisfy in every valid state.
+<<32>>
+Sets: bags of values
+<<33>>
+A set is a bag of marbles: order doesn't matter, and having the same marble twice doesn't count.
+<<34>>
+A set is an unordered collection with no duplicates. {1,2} = {2,1} = {1,1,2,1,2}. In B every element of a set must have the same type.
+<<35>>
+A [[set]] is a bag of things. If you tip the bag out, the order you see doesn't matter, and putting the same marble in twice doesn't give you two of it. A thing is either **in** the bag or **not**.
+<<36>>
+So «{1,2} = {2,1} = {1,1,2,1,2}». All three are the same set with two [[elements]].
+<<37>>
+Sets are the foundation of all maths. Orderings, functions and so on can all be defined as sets. B still gives you ready-made number sets so you don't have to build numbers from scratch.
+<<38>>
+A block marked 2, a glass box holding it, a bigger box holding that box, and a Multiples box holding four smaller boxes of number tiles.
+<<39>>
+2, {2} and {{2}} are three different things; Multiples is a set of sets.
+<<40>>
+Sets can contain other sets: «Multiples = {{2,4,6,8}, {3,6,9}, {5}, {7}}». And «2», «{2}», «{{2}}» are **all different things**: a number, a set holding that number, and a set holding that set.
+<<41>>
+A tray of three paint pots marked allowed in B, and a tray holding a paint pot, a number block and an empty box marked not allowed.
+<<42>>
+One type per set: {red, green, blue} is fine, {green, 8, {}} is not.
+<<43>>
+**B rule:** a set cannot mix types. «{green, 8, {}}» is fine in general maths but **not allowed in B**. This restriction makes sets easier to reason about and type-check.
+<<44>>
+Whiteboard sketch: bag A holding balls 1, 2, 3; ball 7 outside the bag; an empty bag labelled the empty set.
+<<45>>
+3 : A (3 is in A), 7 /: A (7 is not in A), {} is the empty set.

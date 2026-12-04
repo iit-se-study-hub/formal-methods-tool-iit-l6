@@ -1,0 +1,54 @@
+<<358>>
+From the slide: «f(x)=2*x» is total, injective, **not** surjective (you never get 1). «f(x)=x/2» (rounding down) is total, **not** injective (f(2)=f(3)=1), surjective. «min(S)» is **not** total (empty S), not injective, surjective.
+<<359>>
+Left: f from A = {1, 2, 3, 4} to B = {a, b, c, d} with 1 and 2 going to a and 3 going to b. dom(f) = {1, 2, 3} is highlighted inside A, and 4 has no output, so f is not total. ran(f) = {a, b} is highlighted inside B, and c and d are never hit, so f is not surjective. Right: the same arrows drawn from dom(f) to ran(f) only, where every input has an output and every output is hit, so it is a total surjection.
+<<360>>
+dom(f) = the inputs f actually uses, ran(f) = the outputs f actually hits. Shrink both sides to them and nothing is left out, so f is a total surjection dom(f) -->> ran(f).
+<<361>>
+Using dom and ran: two quick checks. Here «dom(f)» = the inputs that have an arrow, and «ran(f)» = the outputs that get hit. **Total** means no input is left out (every input of the source is in «dom(f)»). **Surjective** means no output is left out (every output of the target is in «ran(f)»). Now throw away the unused inputs and the outputs that are never hit. Nothing is left out on either side, so any f becomes a total surjection «dom(f) -->> ran(f)».
+<<362>>
+Question
+<<363>>
+Check
+<<364>>
+In the picture
+<<365>>
+Total?
+<<366>>
+«dom(f)» = whole source?
+<<367>>
+Surjective?
+<<368>>
+«ran(f)» = whole target?
+<<369>>
+After shrinking
+<<370>>
+«dom(f) -->> ran(f)»
+<<371>>
+✓ total and surjective
+<<372>>
+Is PassportNo : PERSON <-> NAT1 a function? Which kind?
+<<373>>
+Usually a **partial injective** function «PERSON >+-> NAT1». Not everyone has a passport (partial); no two people share a number (injective); most numbers are unused (not surjective). (This is my own reading of the L4 exercise; the slides give no answer.)
+<<374>>
+Functions in action: inverse, composition, override
+<<375>>
+Functions as parcel routes: two hops chain into one direct route (composition), and re-routing one parcel leaves the rest unchanged (override).
+<<376>>
+f~ is a function only if f is injective. f;g of functions is a function. f <+ {x |-> v} updates one value. The birthday operation: age := age <+ {fm |-> age(fm)+1}.
+<<377>>
+Left: f(x) = x / 2 rounded down maps 2 and 3 to 1, so f~ maps 1 to both 2 and 3 and is not a function. Right: an injective g = {1|->a, 2|->b, 3|->c} has g~ = {a|->1, b|->2, c|->3}, a function.
+<<378>>
+Reversing a shared output gives one input two arrows, so f~ is a function only when f is injective.
+<<379>>
+The inverse «f~» is usually **not** a function. If f(x)=x/2, then «f~» has both (1,2) and (1,3). It **is** a function when f is injective.
+<<380>>
+f = {1|->a, 2|->b, 3|->b} and g = {a|->x, b|->y, c|->z} drawn in three columns; f;g = {1|->x, 2|->y, 3|->y}. f never reaches c, so g's value at c doesn't matter.
+<<381>>
+Each input follows one path, so f;g is a function; f;g can be total even if g isn't defined where f never goes.
+<<382>>
+Composing functions «f;g» always gives a function. If both are total, injective or surjective, so is «f;g». The reverse is **not** guaranteed: f;g may be total even if g isn't.
+<<383>>
+Whiteboard: columns 1–4, a–e and 5–8 with blue f arrows and green g arrows; d is circled because f never reaches it.
+<<384>>
+f ; g = {1 |-> 6, 2 |-> 8, 3 |-> 5, 4 |-> 7}: total, injective and surjective.

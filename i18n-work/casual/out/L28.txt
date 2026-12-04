@@ -1,0 +1,36 @@
+<<745>>
+TopLevel එක Machine_One ව extend කරනවා, ඒ වගේම Machine_Two සහ Machine_Three ව include කරනවා. Other කියලා තව machine එකක් Machine_Three ව include කරන්න හැදුවොත් ඒක කපලා දාලා තියෙන්නේ, මොකද Machine_Three ව දැනටමත් include කරගත්ත කෙනෙක් ඉන්න නිසා. හැබැයි Bigger කියන machine එකට TopLevel ව include කරන්න පුළුවන්.
+<<746>>
+හැම machine එකකටම ඉන්න පුළුවන් උපරිම එක includer කෙනෙක් හරි extender කෙනෙක් හරි විතරයි, හැබැයි උඩින්ම තියෙන machine එක තවත් තැනක include කරන්න පුළුවන්.
+<<747>>
+**නීතිය:** machine එකක් include (හෝ extend) කරන්න පුළුවන් **උපරිම එක** machine එකකට විතරයි, එතකොට controller ලා දෙන්නෙක්ට එක්කෙනෙක්ගෙ invariant එක අනිත් එක්කෙනාට කඩන්න බැරි වෙනවා. slide 23 එකේ, වෙන කාටවත් «Machine_One», «Machine_Two» හෝ «Machine_Three» ව INCLUDE හරි EXTEND හරි කරන්න බෑ, හැබැයි «TopLevel» එකම වෙන තැනක include කරන්න පුළුවන්.
+<<748>>
+එක machine එකකට එකපාර clause කිහිපයක් පාවිච්චි කරන්න පුළුවන්: «TopLevel EXTENDS Machine_One INCLUDES Machine_Two, Machine_Three PROMOTES M_Two_Op_1, M_Three_Op_3, M_Three_Op_4». මේකෙ interface එකට අයිති වෙන්නේ ඒකෙම තියෙන operations, Machine_One එකේ තියෙන ඔක්කොම operations, සහ promote කරපු operations තුන.
+<<749>>
+M2 එක M1 ව INCLUDES කරනවා හැබැයි PROMOTES කරලා නෑ. එතකොට M2 පාවිච්චි කරන user කෙනෙක්ට M1 එකේ operations කෙලින්ම call කරන්න පුළුවන්ද?
+<<750>>
+බෑ. M2 එකේම operations වලට ඒවා call කරන්න පුළුවන් වුණාට, ඒවා M2 එකේ interface එකේ නෑ. ඒවා එළියට පෙන්නන්න නම් «PROMOTES» (සමහර ඒවා) හරි «EXTENDS» (ඔක්කොම) හරි පාවිච්චි කරන්න ඕනේ.
+<<751>>
+Include කරපු operations ආරක්ෂිතව call කරන විදිහ
+<<752>>
+කොටසක බට්න් එකක් ඔබන එක ප්‍රශ්නයක් නෑ, හැබැයි ඔයා ඒ කොටසේ precondition එක සපුරන්න ඕනේ වගේම ඊට පස්සෙත් ඔයාගේම නීති ටික එහෙම්මම රැකෙන්න ඕනේ.
+<<753>>
+Include කරපු operation එකක් call කරද්දී ඒකෙ formal parameters වෙනුවට actual ඒවා ආදේශ වෙනවා, ඊට පස්සේ ඒකෙ precondition එක true වෙන්නම ඕනේ. Promote කරපු operation එකක් නිසා include කරපු machine එකේ invariant එක රැකෙන්න ඕනේ; එහෙම නොවෙන්න ඉඩක් තියෙනවා නම්, IF එකක් දාලා ඔයාගේම operation එකක් ඇතුළේ ඒක wrap කරන්න.
+<<754>>
+Locks වල opendoor(dd1) එකෙන් opening(dd1) ව call කරනවා. Doors වල opening(dd0) define කරලා තියෙන්නේ PRE dd0 : DOOR THEN door_position(dd0) := open විදිහට. ඊතලයකින් පෙන්නන්නේ dd0 වෙනුවට dd1 ආදේශ වෙනවා කියන එක, ඉතින් ඒ call එකෙන් කියවෙන්නේ PRE dd1 : DOOR THEN door_position(dd1) := open END කියන එකයි. opendoor එකේම PRE එකේ දැනටමත් dd1 : DOOR කියලා තියෙන නිසා, මේ call එක ආරක්ෂිතයි.
+<<755>>
+Actual parameter එක වෙන dd1 මගින් formal parameter එක වෙන dd0 ව replace කරනවා, ඒ වගේම copy වෙලා ආපු precondition එක true කරන්න caller වග බලාගන්න ඕනේ.
+<<756>>
+Include කරන machine එකේ operation එකක් මගින් include කරපු එකක operation එකක් call කරද්දී, **formal** parameters වෙනුවට **actual** ඒවා ආදේශ වෙනවා. «opendoor(dd1)» මගින් «opening(dd1)» ව call කරනවා, ඉතින් «opening» එකේ body එක ඇතුළේ «dd0» වෙනුවට «dd1» ආදේශ වෙනවා.
+<<757>>
+Include කරපු operation එකේ **precondition එකත් ඒත් එක්කම එනවා**. Call එක වෙන වෙලාවට ඒක true කියලා caller තහවුරු කරන්න ඕනේ: «opening» එකේ «dd0 : DOOR» කියන එක «dd1 : DOOR» බවට පත් වෙනවා, ඒක «opendoor» එකේම PRE එකෙන් දැනටමත් තහවුරු කරලා තියෙන්නේ.
+<<758>>
+M2 එකේ invariant එක M0_var <= M2_var. කලින්: M0_var = 50, M2_var = 120, මේක හරි. 100 ක් එකතු කරන M0_modify_M0_var එක promote කළොත්, 150 <= 120 වෙනවා, ඒක false. M2_SAFE wrapper එක මුලින්ම IF M0_var + 100 <= M2_var කියලා check කරනවා; 150 <= 120 කියන එක false නිසා, ELSE branch එකෙන් report එක විතරක් set කරනවා, M0_var එක 50 විදිහටම තියෙනවා.
+<<759>>
+Promote කරපු operation එකකට includer ගේ invariant එක කඩන්න පුළුවන්; IF එකක් තියෙන wrapper එකකින් මුලින්ම ඒක check කරනවා.
+<<760>>
+Promote කරපු operation එකකට **include කරන machine එකේ invariant එක කඩන්න** පුළුවන්. Tutorial එකේදී, M2 එක M0 ව «INVARIANT M0_var <= M2_var» එක්ක include කරනවා, ඒ වගේම M0 එකේ «M0_modify_M0_var» එකෙන් «M0_var := M0_var + 100» කරනවා, ඒකෙන් M0_var එක M2_var ට වඩා වැඩි වෙන්න පුළුවන්.
+<<761>>
+විසඳුම: **ඒක promote කරන්න එපා**. Invariant එකෙන් guard කරපු M2 operation එකක් ඇතුළේ ඒක call කරන්න: «report <-- M2_SAFE_M0_modify_M0_var = BEGIN IF M0_var + 100 <= M2_var THEN M0_modify_M0_var || report := M2_INVARIANT_MAINTAINED ELSE report := WOULD_INVALIDATE_M2_INVARIANT END END».
+<<762>>
+Slide check: slide 19 එකේ operations ලියලා තියෙන්නේ «status(dd1)» සහ «position(dd0)» එක්ක. Safes machines වල variables වෙන්නේ «lock_status» සහ «door_position».

@@ -1,0 +1,32 @@
+<<763>>
+Locks' opendoor(dd1) calls Doors' opening(dd1). Whose job is it to make sure dd1 : DOOR is true?
+<<764>>
+The **caller**, Locks. The included precondition is copied in with «dd1» for «dd0», and opendoor's own PRE «dd1 : DOOR & lock_status(dd1) = unlocked» guarantees it.
+<<765>>
+Example: the bank safes (4 machines)
+<<766>>
+A bank vault of safes: a key must be in the lock before the door unlocks, and only an unlocked door can open.
+<<767>>
+Doors records open/closed, Keys records which keys are in, Locks (INCLUDES Doors) records locked/unlocked, and Safes (INCLUDES Locks, Keys) adds the key-to-door bijection unlocks. The invariants chain: open ⊆ unlocked ⊆ doors whose key is in.
+<<768>>
+Safes contains Keys (keys_in, with hidden operations insertkey and removekey) and Locks (lock_status, with opendoor and lockdoor promoted and unlockdoor hidden). Locks contains Doors (door_position, with opening hidden and closedoor promoted twice). Safes' own operations are insert, extract, unlock and quicklock. Safes' interface has 7 operations.
+<<769>>
+Safes includes Locks and Keys; Locks includes Doors. Green operations are callable from outside Safes.
+<<770>>
+Four machines: **Doors** (open/closed), **Keys** (which keys are in a door), **Locks** (locked/unlocked, «INCLUDES Doors»), **Safes** («INCLUDES Locks, Keys», «PROMOTES opendoor, lockdoor, closedoor», plus which key opens which door).
+<<771>>
+**Doors**: «SETS DOOR; POSITION = {open, closed}», «door_position : DOOR --> POSITION», initially «DOOR * {closed}». Operations «opening(dd0)» and «closedoor(dd0)». **Keys**: «SETS KEY», «keys_in <: KEY», initially «{}». Operations «insertkey(kk0)» (add with «\/») and «removekey(kk0)» (remove with «-»).
+<<772>>
+Left, a valid state: d1 open and unlocked, d2 closed and unlocked, d3 closed and locked. The open doors {d1} are a subset of the unlocked doors {d1, d2}. Right, not allowed: d3 is open but locked, so the open doors {d1, d3} are not a subset of {d1, d2}.
+<<773>>
+door_position~[{open}] <: lock_status~[{unlocked}]: every open door is unlocked.
+<<774>>
+**Locks**: «STATUS = {locked, unlocked}», «lock_status : DOOR --> STATUS», all locked at the start. Its invariant «door_position~[{open}] <: lock_status~[{unlocked}]» says the open doors are among the unlocked doors: **only an unlocked door can be open**. It uses Doors' «DOOR» and «door_position» because it includes Doors.
+<<775>>
+Locks' operations: «opendoor(dd1)» needs «lock_status(dd1) = unlocked» and calls «opening(dd1)»; «unlockdoor(dd1)» sets unlocked; «lockdoor(dd1)» needs «door_position(dd1) = closed» and sets locked. «closedoor» is promoted from Doors.
+<<776>>
+unlocks maps k1 to d1, k2 to d2 and k3 to d3, a bijection. With keys_in = {k1, k2}, unlocks[keys_in] = {d1, d2}. The unlocked doors are {d1}, and {d1} is a subset of {d1, d2}. Trying unlock(d3) fails because its precondition needs unlocks~(d3) = k3 in keys_in.
+<<777>>
+A door can be unlocked only while its own key is in: lock_status~[{unlocked}] <: unlocks[keys_in].
+<<778>>
+**Safes**: «CONSTANTS unlocks», «PROPERTIES unlocks : KEY >->> DOOR» (a [[bijection]]: one key per door). Invariant «lock_status~[{unlocked}] <: unlocks[keys_in]»: every unlocked door has **its key inserted**.

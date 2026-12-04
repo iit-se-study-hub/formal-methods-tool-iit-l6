@@ -1,0 +1,92 @@
+<<669>>
+Enumerated sets (L2 slide 5), PROPERTIES තියෙන constants (L2 slide 9) සහ bijections «>->>» (L4 slide 6) මතක් කරගන්න.
+<<670>>
+enumerated sets හතරක් ඕන වෙනවා: players, teams, phases, reports. ඊට පස්සේ ability සඳහා constant එකක්, PROPERTIES වල type කරලා maplets set එකක් විදිහට ඒකේ නියම අගය දෙන්න.
+<<671>>
+පාවිච්චි කරන්න ඕන හැඩතල: «SETS PLAYERS = {Alice, Bob, …, Louis}; TEAMS = {red, blue, green}; …» සහ «PROPERTIES rank : PLAYERS >->> 1..12 & rank = {Alice |-> 1, Bob |-> 2, …}». හැම element එකකම නම **ඔක්කොම** sets අතරේ වෙනස් වෙන්න ඕනේ (unique වෙන්න ඕනේ).
+<<672>>
+Atelier B එකේ කිසිම error එකක් නැතුව type-check වෙනවා.
+<<673>>
+ProB ගේ Eval window එකේ, «rank(Alice) < rank(Louis)» කියන එක TRUE වෙනවා.
+<<674>>
+රතු, නිල් සහ කොළ පාට හිස් bench තුනක්, බැබළෙන ආරක්ෂක 돔 එකක් යට හිස් පැනල් දෙකක් ඇතුව.
+<<675>>
+모든 දේ පටන් ගන්නේ හිස්ව, ඒ වගේම invariant එක (돔 එක) හැම state එකකම රැකෙන්න ඕනේ.
+<<676>>
+VARIABLES, INVARIANT, INITIALISATION
+<<677>>
+දැනට තියෙන phase එක; හැම team එකකම ඉන්න members ලා (teams වලට උපරිම 4 යි, මුලින් කවුරුත් නෑ); షെഡ്യൂල් කරපු matches (විවිධ teams වල ක්‍රීඩකයන් දෙන්නෙක්, ක්‍රීඩකయෙක්ට උපරිම 6 යි, teams pair එකක් අතර උපරිම 12 යි, මුලින් කිසිවක් නෑ, **පිළිවෙළ වැදගත්**); හැම ක්‍රීඩකයාගේ සහ team එකේ ලකුණු (මුලින් 0 යි).
+<<678>>
+ဒත්ත වල එක එක කොටසට type එකක් තෝරන්න. Team selection අතරතුර මැදදී වුණත් invariant එක හැම state එකකම **ඇත්ත වෙන්න ඕනේ**, ඒ නිසා අවසාන ඉලක්ක ("හරියටම 6 යි") නොවී **සීමාවන්** ("උපරිම 4 යි", "උපරිම 6 යි") තමයි invariant එකේ තියෙන්න ඕනේ.
+<<679>>
+**Team membership, option A (නිර්දේශිතයි):** partial function එකක් «teamOf : PLAYERS +-> TEAMS». ඒක function එකක් වන නිසා, කිසිම ක්‍රීඩකයෙක්ට teams දෙකක ඉන්න බෑ; ඒ නීතිය ඔයාට නිකම්ම ලැබෙනවා. Team එකක members ලා වෙන්නේ «teamOf~[{t}]» කියන එකයි.
+<<680>>
+**Team membership, option B:** «members : TEAMS --> POW(PLAYERS)». වඩාත් සරලයි, හැබැයි වෙනස් teams වල ක්‍රීඩකයන් හවුලේ ඉන්නේ නෑ කියලා ඔයා invariant එකට එකතු කරන්න ඕනේ.
+<<681>>
+**Matches:** brief එකෙන් කියනවා පිළිවෙළ වැදගත් කියලා (undo මගින් අලුත්ම එක අයින් කරනවා, nextGame මගින් පරණම එක ක්‍රීඩා කරනවා), ඒ නිසා **ජෝඩු වල sequence එකක්** පාවිච්චි කරන්න: «matches : seq(PLAYERS * PLAYERS)». ජෝඩු set එකක් පාවිච්චි කළොත් පිළිවෙළ නැති වී යනවා.
+<<682>>
+**Scores:** total functions වන «playerScore : PLAYERS --> NAT» සහ «teamScore : TEAMS --> NAT». TeamScore එක වෙනම variable එකක් ලෙස තබා ගැනීමෙන් sum operator එකක අවශ්‍යතාව මඟ හැරෙනවා (sum operator එක lectures වල උගන්වලා නෑ).
+<<683>>
+**Name clash අවවාදය:** brief එකේ operations වල «team» කියලා parameter එකක් පාවිච්චි කරනවා, ඒ නිසා variable එකකිනුත් «team» කියලා නම් කරන්න එපා. «teamOf» පාවිච්චි කිරීමෙන් ඒක මඟ හැරෙනවා.
+<<684>>
+L2 slides 12–15 (variables සහ valid states), partial vs total functions (L4 slide 4), sequences (L7 slide 3) සහ card සමඟ set comprehension (L1 slide 26) මතක් කරගන්න.
+<<685>>
+Invariant අදහස්: හැම team එකකටම උපරිම members ලා 4 යි; షെഡ്യൂල් කරපු හැම match එකක්ම වෙනස් teams වල ක්‍රීඩකයන් අතරයි; කිසිම ක්‍රීඩකයෙක්ට matches 6 කට වඩා නෑ; කිසිම team pair එකකට matches 12 කට වඩා නෑ. Set comprehension එකක «card» පාවිච්චි කරලා ගණන් කරන්න, ඒ වගේම operations වලට ඒවා පාවිච්චි කරන්න පුළුවන් වෙන්න DEFINITIONS වලට ඒ count වලට නම් දෙන්න.
+<<686>>
+ප්‍රයෝජනවත් කොටස්: «card(teamOf~[{t}]) <= 4»; "i වෙනි match එකට p සම්බන්ධ වෙනවා" කියන එක «matches(i) : ({p} * PLAYERS) \/ (PLAYERS * {p})» (Atelier B වල type arguments අවශ්‍ය වන «prj1» මේකෙන් මඟ හැරෙනවා); හැම ලකුණක්ම බිංදුව වන function එකක් වෙන්නේ «PLAYERS * {0}»; හිස් sequence එක «[]» සහ හිස් function එක «{}».
+<<687>>
+ProB වල initialised කරන්න: invariant එක රැකෙනවා (රතු පාට "invariant violated" එන්නේ නෑ).
+<<688>>
+Eval «card(teamOf~[{red}])» මගින් initialisation එකෙන් පස්සේ 0 දෙනවා.
+<<689>>
+රූප (figures) ගේට්ටුවක් හරහා team benches වලට ඇවිදගෙන යන අතරතුර, තවත් රූප conveyor පටියක් උඩ තවත් bench එකකට යනවා.
+<<690>>
+ක්‍රීඩකයන් හතර දෙනෙක් චෙක් කිරීම් පාස් කරලා එක team එකකට යනවා; දෙවෙනි team එක පිරුණට පස්සේ, ඉතුරු අය ස්වයංක්‍රීයව අන්තිම team එකට යනවා.
+<<691>>
+report <-- setPlayers(team, members)
+<<692>>
+සාර්ථක වෙන්නේ: phase එක team selection නම්; team එකේ තාම ක්‍රීඩකයන් නැත්නම්; හරියටම ක්‍රීඩකයන් හතර දෙනෙක් දීලා තියෙනවා නම්; ඔවුන්ගෙන් කිසිම කෙනෙක් තාම team එකක නැත්නම්. මේක සම්පූර්ණ වන **දෙවෙනි** team එක නම්, ඉතුරු ක්‍රීඩකයන් 4 දෙනා ස්වයංක්‍රීයව හිස් team එකට යනවා වගේම phase එක match setup බවට පත් වෙනවා. «teamsCompleted», «success» හෝ error එකක් report කරන්න.
+<<693>>
+Parameter එක වන «members» කියන්නේ ක්‍රීඩකයන්ගේ **set** එකක්. පිළිවෙළට හැම කොන්දේසියක්ම චෙක් කරලා අසාර්ථක වන පළවෙනි එක report කරන්න. සාර්ථක වුණොත්, ක්‍රීඩකයන් හතර දෙනා team එකට එකතු කරන්න. මේ කෝල් එකට කලින්ම එක team එකක් පිරිලා තිබුණ නම්, ඉතුරු වෙච්ච හැමෝම දාලා තුන්වෙනි team එකත් පුරවන්න.
+<<694>>
+Parameters වලට types දෙන්න විතරක් PRE පාවිච්චි කරන්න («team : TEAMS & members <: PLAYERS»). ProB මගින් operation එක කෝල් කරන්න ඉඩ දෙන විදිහට සහ error report එක ඔයාට බලාගන්න පුළුවන් වෙන්න business rules ටික IF/ELSIF වලින් චෙක් කරන්න.
+<<695>>
+"දෙවෙනි team එක සම්පූර්ණ වුණා" කියන එක **පරණ** state එක පාවිච්චි කරලා ටෙස්ට් කරන්න පුළුවන්: දැනටමත් හරියටම එක team එකක විතරක් members ලා ඉන්නවා.
+<<696>>
+අන්තිම team එක පුරවන්න ඒකට නමක් දෙන්න ඕනේ නැහැ: තාමත් හිස්ව තියෙන teams set එකේ එක element එකක් තියෙනවා, ඒ set එකත් එක්ක product එකක් කිරීමෙන් නිවැරදි maplets ලැබෙනවා.
+<<697>>
+IF/ELSIF (L2 slide 23), functions මත override සහ union (L3 slide 16), inverse image (L3 slide 11) සහ පරණ අගයන් කියවන «||» (L2 slide 22) මතක් කරගන්න.
+<<698>>
+වචන වලින් කොන්දේසි: phase එක teamSelection · team එක teamOf ගේ range එකේ නැහැ · members වල card එක 4 යි · members සහ dom(teamOf) අතර පොදු කිසිම දෙයක් නැහැ. සාර්ථකයි: teamOf එකට members × {team} එකතු වෙනවා. මේ කෝල් එකට කලින් ran(teamOf) එකේ හරියටම එක team එකක් තිබුණ නම්, ඒකට (ඉතුරු ක්‍රීඩකයන්) × (ඉතුරු team set) එකත් එකතු වෙනවා, phase එක වෙනස් වෙනවා, සහ ඔයා teamsCompleted report කරනවා.
+<<699>>
+කොටස්: «card(members) = 4», «members /\ dom(teamOf) = {}», «team /: ran(teamOf)», «card(ran(teamOf)) = 1», ඉතුරු ක්‍රීඩකයන් «PLAYERS - (dom(teamOf) \/ members)», ඉතුරු team එක «TEAMS - (ran(teamOf) \/ {team})», «\/» සහ «*» පාවිච්චි කරලා ජෝඩු එකතු කිරීම.
+<<700>>
+setPlayers(red, {Alice, Dennis, Gabrielle, John}) → success
+<<701>>
+setPlayers(red, {Bob, Eloise, Hugo, Kate}) → error: team not empty
+<<702>>
+setPlayers(blue, {Bob, Eloise}) → error: not four players
+<<703>>
+setPlayers(blue, {Alice, Bob, Eloise, Hugo}) → error: Alice already in a team
+<<704>>
+setPlayers(blue, {Bob, Eloise, Hugo, Kate}) → teamsCompleted, green = the other 4, phase = matchSetup
+<<705>>
+ඊට පස්සේ ඕනෑම setPlayers කෝල් එකක් → error: wrong phase
+<<706>>
+මේසයක දෙපැත්තේ රතු සහ නිල් රූප, බැබළෙන ඉරි ජාලයකින් සම්බන්ධ කරලා තියෙනවා.
+<<707>>
+හැම match එකක්ම වෙනස් teams වල ක්‍රීඩකයන් දෙන්නෙක් ජෝඩු කරනවා.
+<<708>>
+report <-- setupMatch(players)
+<<709>>
+පහත කොන්දේසි යටතේ දීපු ජෝඩුව අතර match එකක් එකතු කරන්න: ඔවුන් මීට කලින් එකිනෙකට එරෙහිව matches ഷെഡ്യൂල් කරලා නැත්නම්; ඔවුන් වෙනස් teams වල ඉන්නවා නම්; ඔවුන්ගෙන් කිසිම කෙනෙක්ට තවම matches 6 කට වඩා නැත්නම්; ඔවුන්ගේ teams දෙක අතර షെഡ്യൂල් කරපු matches ගාණ 12 කට වඩා අඩු නම්.
+<<710>>
+«players» කියන එක «p1 |-> p2» කියන **ජෝඩුවක්** විදිහට සලකන්න. නීති හතරම චෙක් කරලා, ඊට පස්සේ undo සහ nextGame සඳහා පිළිවෙළ රැකෙන විදිහට matches sequence එකේ **අගට** (end) ඒ ජෝඩුව එකතු කරන්න.
+<<711>>
+"තවම එකිනෙකට එරෙහිව షെഡ്യൂල් කරලා නැහැ" කියන එක සඳහා **පිළිවෙළ දෙකම** චෙක් කරන්න ඕනේ: «p1 |-> p2» සහ «p2 |-> p1».
+<<712>>
+brief එකෙන් කියලා නැතත්, match-setup phase එකත් ඉල්ලන්න (පහත "අಸ್ಪષ્ટ කොටස්" බලන්න), සහ comment එකකින් ඒ බව සඳහන් කරන්න.
+<<713>>
+Invariant එකේ හදපු count definitions නැවත පාවිච්චි කරන්න: ක්‍රීඩකයාගේ games, සහ teams දෙකක් අතර games.
+<<714>>
+Sequences සහ «<-» (L7 slide 12), sequence එකක ran එක (sequence එකක් කියන්නේ function එකක්: L7 slide 4) සහ DEFINITIONS (L4 slide 24) මතක් කරගන්න.

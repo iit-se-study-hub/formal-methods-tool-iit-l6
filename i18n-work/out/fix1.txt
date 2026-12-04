@@ -1,0 +1,114 @@
+<<106>>
+Number sets: «INTEGER» (ℤ, ඔක්කොම පූර්ණ සංඛ්‍යා), «NAT» (ℕ, 0,1,2,…), «NAT1» (ℕ₁, 1,2,3,…). Arithmetic: «+ - * / mod **» (naturals වලදී division «/» එකෙන් ලැබෙන්නේ අඩු පැත්තට වටයපු අගය). «pred(x)» සහ «succ(x)» කියන්නේ x−1 සහ x+1; «/=» කියන්නේ ≠.
+<<378>>
+C = {3,4,5,6}. POW(C) එකේ elements කීයක් තියෙනවද? කීපයක් list කරන්න.
+<<393>>
+«borrowBook(bb) = PRE bb : BOOKS & bb : availableBooks THEN availableBooks := availableBooks - {bb} || borrowedBooks := borrowedBooks \/ {bb} END». මේකට parameter එකක් ඕනෙ වෙනවා, ඒ වගේම දැනටමත් අරන් ගියපු පොතක් ඔයා borrow කරන එක precondition එකෙන් නවත්තනවා.
+<<396>>
+PaperRound Exercise 1.6: ගෙදරට papers ලැබෙනවා නම් 1 output කරන «ans <-- getsPapers(houseNumber)» එක add කරන්න.
+<<403>>
+«magazines <: houseNumbers». එතකොට cancelPapers වගේ operations වලින් ඒ ගෙදර magazines වලින් අයින් කරන්නත් ඕනෙ, නැත්නම් ඒකෙන් මේක break වෙයි.
+<<497>>
+constants ගැන කරුණු & වලින් join කරලා කියන clause එක.
+<<513>>
+"කවදාහරි හොඳ දෙයක් වෙනවා", ඒ කියන්නේ අන්තිමේදී goal state එකකට ළඟා වෙනවා.
+<<534>>
+සමහර source elements වලට value එකක් නැතුව තියන්න පුළුවන් function එකක්.
+<<548>>
+නිකන්ම true/false variables වෙනුවට data (x < y, x : S) ගැන මූලික statements තියෙන logic.
+<<553>>
+අඩුම තරමේ එක valuation එකකට හරි true වෙනවා.
+<<555>>
+Conjunctive normal form: clauses වල AND එකක්, මෙතනදී හැම clause එකක්ම variables වල හෝ ඒවගේ negations වල OR එකක්.
+<<572>>
+ඔයාගේ week-1 warm-up එක: නමකුයි mark එකකුයි තියෙන එක student කෙනෙක්, තව yes/no ප්‍රශ්න දෙකක්.
+<<573>>
+machine එකේ නම. file එක Student.mch වෙන්නම ඕනෙ.
+<<596>>
+pair එකක් add කරන්න union පාවිච්චි කරනවා. දැනටමත් තියෙන pair එකක් ආයේ add කරන එක precondition එකෙන් නවත්තනවා.
+<<602>>
+board එක **Cartesian product** එකක්: කොටු 9 ක් pairs (row, column) විදිහට ලියලා තියෙනවා.
+<<623>>
+Deliver
+<<657>>
+කිසිම B එකක් ලියන්න කලින් tournament එක තේරුම් ගන්න
+<<659>>
+මුලින්ම arithmetic ටික හදන්න; ඉවර වුණු schedule එකක් මොන වගේද කියලා ඒකෙන් ඔයාට තේරෙයි. එක teams pair එකක් matches **12** ක් play කරනවා, teams pairs 3 ක් තියෙන නිසා ඔක්කොම **matches 36** යි. එක player කෙනෙක් **6** ක් play කරනවා: 12 players × 6 ÷ match එකකට 2 players = 36 ✓. 4 දෙනෙක් ඉන්න teams දෙකක් අතරේ 4 × 4 = 16 ක pairings හැදෙන්න පුළුවන්; ඔයා ඒකෙන් 12 ක් තෝරගන්නවා.
+<<660>>
+phase cycle එක (පහළින්) ඇඳලා, phases අතරේ මාරු වෙන්නේ මොන operation එකෙන්ද කියලා note කරගන්න: «setPlayers» (දෙවෙනි team එක complete වුණාම) → match setup, «proceed» → game play, «restart» → team selection.
+<<664>>
+players, එයාලගේ relative ability, team names, phases, සහ operations වලින් report කරන messages නිරූපණය කරන්න.
+<<665>>
+නම් වල fixed list එකක් තියෙන හැමදේම **enumerated set** එකක් වෙනවා. "Ability" එකත් fixed, ඒ නිසා ඒක PROPERTIES වල විස්තර කරපු **constant** එකක්.
+<<674>>
+දිලිසෙන protective dome එකක් යට හිස් panels දෙකක් එක්ක රතු, නිල් සහ කොළ පාට හිස් benches තුනක්.
+<<675>>
+හැමදේම හිස්ව පටන් ගන්නවා, ඒ වගේම invariant එක (dome එක) හැම state එකකදීම hold වෙන්න ඕනෙ.
+<<677>>
+දැනට තියෙන phase එක; හැම team එකකම members ලා (එකකට 4 දෙනෙක් දක්වා, මුලින් කවුරුත් නෑ); schedule කරපු matches (වෙනස් teams වල players ලා දෙන්නෙක්, player කෙනෙකුට 6 ක් දක්වා, එක teams pair එකක් අතරේ 12 ක් දක්වා, මුලින් මොකුත් නෑ, **order එක වැදගත්**); හැම player කෙනෙකුටම සහ හැම team එකකටම scores (මුලින් 0).
+<<678>>
+හැම data කෑල්ලකටම type එකක් තෝරන්න. team selection එක මැදදි වුණත්, invariant එක **හැම** state එකකදීම hold වෙන්න ඕනෙ. ඒ නිසා ඒකෙන් තියාගන්නේ **limits** ("උපරිම 4", "උපරිම 6") මිසක්, ඉවර වෙන targets ("හරියටම 6") නෙවෙයි.
+<<685>>
+Invariant අදහස්: හැම team එකකටම උපරිම members ලා 4 යි; schedule කරපු හැම match එකක්ම තියෙන්නේ වෙනස් teams වල players ලා අතරේ; කිසිම player කෙනෙකුට matches 6 කට වඩා නෑ; කිසිම teams pair එකකට 12 කට වඩා නෑ. set comprehension එකක «card» එකෙන් count කරන්න, operations වලට reuse කරන්න පුළුවන් වෙන්න DEFINITIONS වල ඒ counts වලට නම් දෙන්න.
+<<709>>
+දීලා තියෙන pair එක අතරේ match එකක් add කරන්න මෙහෙම නම්: එයාලා තවම එකිනෙකාට විරුද්ධව schedule කරලා නැත්නම්; එයාලා ඉන්නේ වෙනස් teams වල නම්; දෙන්නගෙන් කාටවත් දැනටමත් matches 6 ක් නැත්නම්; එයාලගේ teams දෙක අතරේ schedule කරලා තියෙන්නේ matches 12 කට වඩා අඩුවෙන් නම්.
+<<711>>
+"තවම එකිනෙකාට විරුද්ධව schedule කරලා නෑ" කියන එකේදී **orders දෙකම** check කරන්න ඕනෙ: «p1 |-> p2» සහ «p2 |-> p1».
+<<712>>
+brief එකේ එහෙම කියලා නැතත් (පහළ "Unclear parts" බලන්න), match-setup phase එකත් require කරන්න, ඒක comment එකක සඳහන් කරන්න.
+<<715>>
+schedule කරපු pairs වෙන්නේ «ran(matches)». "Different teams" වලින් හැම player කෙනෙක්ගෙම teamOf සසඳනවා. counts ලැබෙන්නේ ඔයාගේ definitions වලින්. success වුණොත් pair එක append වෙනවා.
+<<716>>
+Pieces: PRE එකේ «players : PLAYERS * PLAYERS»; Atelier B වල «prj1»/«prj2» වලට types ඕනෙ වෙනවා: «prj1(PLAYERS, PLAYERS)(players)»; «(p2 |-> p1) /: ran(matches)»; «matches := matches <- players».
+<<717>>
+valid pair එකක් → success
+<<718>>
+ඒ pair එකම ආයෙත්, නැත්නම් reverse වෙලා → error: already scheduled
+<<719>>
+එකම team එකේ players ලා දෙන්නෙක් → error: same team
+<<720>>
+එක් player කෙනෙකුට 7 වෙනි match එකක් → error: player full
+<<721>>
+teams දෙකක් අතරේ 13 වෙනි match එකක් → error: teams full (tip: පහළ තියෙන schedule එක පාවිච්චි කරන්න)
+<<722>>
+වක්‍ර ඊතලයක් දිගේ අන්තිම card එක ආපස්සට flip වෙන, දිලිසෙන cards පහක පේළියක්.
+<<723>>
+undo එකෙන් sequence එකේ අග තියෙන අලුත්ම match එක අයින් කරනවා.
+<<724>>
+report <-- undo
+<<725>>
+මෑතකදීම schedule කරපු match එකක් තියෙනවා නම් undo කරන්න. අඩුම තරමේ එක match එකක් හරි schedule කරලා තියෙනවා නම් succeed වෙනවා.
+<<726>>
+අලුත්ම match එක තමයි sequence එකේ **last** element එක. ඒක අයින් කරන එක එක sequence operator එකයි.
+<<727>>
+match setup එකෙන් පිටත undo කරන්න ඉඩ දෙනවද කියලා තීරණය කරන්න. game play එක අතරතුර undo කරොත් දැනටමත් play කරන schedule එකක් වෙනස් වෙන නිසා, ඒක match setup එකට විතරක් restrict කරලා, comment එකකින් ඒක කියන්න.
+<<728>>
+«front» සහ «last» revise කරගන්න (L7 slide 9).
+<<729>>
+sequence එක හිස් නැත්නම්, ඒකෙ අන්තිම element එක අයින් කරලා replace කරන්න; නැත්නම් failure report කරන්න.
+<<730>>
+Pieces: «matches /= []», «front(matches)».
+<<731>>
+matches නැතුව undo කරනවා → failure
+<<732>>
+A schedule කරනවා, ඊළඟට B, ඊටපස්සේ undo → A විතරක් ඉතුරු වෙනවා
+<<733>>
+ඇරලා තියෙන, දිලිසෙන gateway එකකට යන, දල්වපු පහන් පේළි දෙකක්.
+<<734>>
+හැම player කෙනෙක්ගෙම schedule එක full, ඒ නිසා game play එකට තියෙන gate එක ඇරෙනවා.
+<<735>>
+proceed
+<<736>>
+හැම player කෙනෙකුටම schedule කරපු matches 6 ක් තියෙනවා නම් සහ එක teams pair එකක් අතරේ 12 ක් තියෙනවා නම් game play එකට enter වෙන්න. success හෝ failure report කරන්න.
+<<737>>
+මේවා "for every…" conditions, ඒ නිසා මේවා **universal quantifiers**. "හරියටම 6" සහ "හරියටම 12" කියන targets අයිති වෙන එකම තැන මේකයි.
+<<738>>
+brief එකේ heading එකේ output එකක් පෙන්නන්නේ නැති වුණාට, ඒකේ text එකෙන් කියන්නේ operation එකෙන් "reports success or failure" කියලා. ඒකට «report <--» දෙන එක තමයි වඩාත්ම ආරක්ෂිත විදිහ (පහළ "Unclear parts" බලන්න).
+<<739>>
+quantifiers revise කරගන්න (L5 slides 11–12): «!(x).(x:S => P)».
+<<740>>
+Condition: phase එක matchSetup, සහ සියලුම players p ලාට games(p) = 6, සහ සියලුම teams t1 ≠ t2 වලට gamesBetween(t1, t2) = 12. ඊටපස්සේ phase එක gamePlay වලට set කරන්න.
+<<741>>
+Pieces: «!(pp).(pp : PLAYERS => …)», «!(t1, t2).(t1 : TEAMS & t2 : TEAMS & t1 /= t2 => …)».
+<<742>>
+schedule එක full වෙන්න කලින් proceed කරනවා → failure

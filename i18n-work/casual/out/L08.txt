@@ -1,0 +1,50 @@
+<<173>>
+features (L3 slide 11 එකෙන්)
+<<174>>
+Restriction කියන්නේ pairs යන belt එකක තියෙන gate එකක් වගේ: ගැලපෙන pairs විතරක් එතනින් එහාට යනවා, ඊටපස්සේ R[A] වලින් දකුණු පැත්තේ තියෙන values ටික විතරක් තියාගන්නවා.
+<<175>>
+A <| R වලින් වම් පැත්ත A එකේ තියෙන pairs තියාගන්නවා. R |> B වලින් දකුණු පැත්ත B එකේ තියෙන pairs තියාගන්නවා. <<| සහ |>> වලින් කරන්නේ ඒකේ අනිත් පැත්ත (අයින් කරන එක). R[A] වලින් දෙන්නේ A වල ඉඳන් යන්න පුළුවන් දකුණු පැත්තේ values ටික විතරයි.
+<<176>>
+කාඩ් වගයකින් කිහිපයක් විතරක් පහළට යන්න දෙන funnel එකක්, ඒ ළඟින්ම විදි දෙකකට filter කරපු features sheet එක තියෙනවා: animal එක Crocodile නම් Crocodile තියෙන rows දෙක තියාගන්නවා; feature එක Wings නම් Bat සහ Moth තියාගන්නවා. Anti-restriction කියන්නේ ඒ filter එකම "is NOT" විදිහට දාන එක.
+<<177>>
+Restriction වලින් එක column එකකින් filter කරලා මුළු rows ටිකම තියාගන්නවා; anti-restriction (<<|, |>>) වලින් ඒ වෙනුවට ගැලපෙන ඒවා අයින් කරලා දානවා.
+<<178>>
+Columns දෙකක් (animal, feature) තියෙන spreadsheet එකක් ගැන හිතන්න. **Restriction** කියන්නේ filter එකක්. වම් පැත්තේ column එකෙන් හරි, දකුණු පැත්තේ column එකෙන් හරි filter කරන්න පුළුවන්. **Anti-restriction** කියන්නේ ඒ filter එකම "is NOT" වලට දාන එක.
+<<179>>
+කාඩ් හතරක් තියෙනවා: A <| R සහ A <<| R වලින් වම් පැත්තේ value එක x check කරනවා (set එක තියෙන්නේ වම් පැත්තේ); R |> B සහ R |>> B වලින් දකුණු පැත්තේ value එක y check කරනවා (set එක තියෙන්නේ දකුණු පැත්තේ). Double bar එකක් තියෙනවා කියන්නේ අයින් කරනවා කියන එක.
+<<180>>
+Set එක තියෙන්නේ pair එකේ ඔයා check කරන පැත්තේ; double bar එකකින් තියාගන්න එක අයින් කරන එකකට හරවනවා.
+<<181>>
+Study notes වල තියෙන මතක තියාගන්න trick එක: **ඊතලය දික් වෙලා තියෙන්නේ set එක තියෙන පැත්තට**. «A <| R» වල set A තියෙන්නේ වම් පැත්තේ, ඒ නිසා ඔයා filter කරන්නේ වම් පැත්තේ value එකෙන්. «R |> B» වල set B තියෙන්නේ දකුණු පැත්තේ, ඒ නිසා ඔයා filter කරන්නේ දකුණු පැත්තේ value එකෙන්. Double bar එකක් «<<|» / «|>>» තියෙනවා කියන්නේ "අයින් කරන්න" කියන එක.
+<<182>>
+{Crocodile} <| features වලින් filter කරපු features table එක: Crocodile rows දෙක තියාගෙන Lion, Bat සහ Moth rows ටික කපලා දාලා, {Crocodile |-> Teeth, Crocodile |-> Scales} ලැබෙනවා.
+<<183>>
+වම් පැත්තේ value එක A එකේ තියෙන හැම pair එකක්ම තියාගන්න.
+<<184>>
+[[Domain restriction]] «A <| R»: **x ∈ A** වෙන x|->y pairs තියාගන්න. «{Crocodile} <| features = {Crocodile|->Teeth, Crocodile|->Scales}».
+<<185>>
+features |> {Wings} වලින් filter කරපු features table එක: Bat සහ Moth rows විතරක් තියාගෙන, {Bat |-> Wings, Moth |-> Wings} ලැබෙනවා.
+<<186>>
+දකුණු පැත්තේ value එක B එකේ තියෙන හැම pair එකක්ම තියාගන්න.
+<<187>>
+[[Range restriction]] «R |> B»: **y ∈ B** වෙන pairs තියාගන්න. «features |> {Wings} = {Bat|->Wings, Moth|->Wings}».
+<<188>>
+{Crocodile, Bat} <<| features වලින් filter කරපු features table එක: Crocodile සහ Bat rows කපලා දාලා, {Lion |-> Teeth, Moth |-> Wings} ඉතුරු වෙනවා.
+<<189>>
+වම් පැත්තේ value එක A එකේ තියෙන හැම pair එකක්ම අයින් කරන්න; ඉතුරු ටික තියාගන්න.
+<<190>>
+[[Domain anti-restriction]] «A <<| R»: x කියන එක A එකේ **නැති** pairs තියාගන්න. «{Crocodile, Bat} <<| features = {Lion|->Teeth, Moth|->Wings}».
+<<191>>
+Features arrow diagram එකේ කොපි හතරක් තියෙනවා, ඒ හැම එකකම <|, |>, <<| සහ |>> වලට අදාළව වෙනස් ඊතල කොළ පාටින් තියාගෙන තියෙනවා.
+<<192>>
+කොළ පාට ඊතල කියන්නේ ඒ ඒ operator එකෙන් තියාගන්න pairs ටික.
+<<193>>
+[[Range anti-restriction]] «R |>> B»: y කියන එක B එකේ **නැති** pairs තියාගන්න. «features |>> {Teeth, Wings} = {Crocodile|->Scales}».
+<<194>>
+Notebook sketch එක: {Lion, Moth} <| features වලින් pair cards දෙකක් දෙනවා; features[{Lion, Moth}] වලින් Teeth සහ Wings දාපු බෑග් එකක් දෙනවා.
+<<195>>
+<| වලින් pairs තියාගන්නවා; R[A] වලින් දකුණු පැත්තේ values විතරක් තියාගන්නවා.
+<<196>>
+[[Relational image]] «R[A]» වලින් දෙන්නේ A වල ඉඳන් යන්න පුළුවන් **y values විතරයි**, pairs නෙවෙයි. «features[{Crocodile}] = {Teeth, Scales}», «features[{Lion, Moth}] = {Teeth, Wings}».
+<<197>>
+prj1(France |-> French) = France සහ prj2 = French. 8 × 8 grid එකක Row1 = {1} <| Grid කියන එක row 1 දිගේ shade කරලා, Column3 = Grid |> {3} කියන එක column 3 දිගේ පහළට shade කරලා, දෙකම cell (1, 3) එකේදී හම්බවෙනවා.

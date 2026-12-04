@@ -1,0 +1,36 @@
+<<572>>
+**Symmetric** විතරයි. Reflexive නෙවෙයි: මොකද loops කිසිම එකක් නෑ. Anti-symmetric නෙවෙයි: 1 සහ 2 දෙපැත්තටම point වෙනවා. Transitive නෙවෙයි: (1,2), (2,1) කියන chain එකට (1,1) කියන shortcut එක ඕනේ, ඒත් ඒක නෑ.
+<<573>>
+Propositional logic සහ truth tables
+<<574>>
+Switches කියන්නේ true/false values; bulb එක තමයි formula එක. Bulb එක පත්තු වෙන්නේ කොයි වෙලාවටද කියලා logic වලින් කියලා දෙනවා.
+<<575>>
+Propositional logic: & (and), or, not, => (implies), <=> (iff) වලින් එකතු කරපු true/false variables. Truth tables වලින් තමයි ඒකේ value එක දෙන්නේ. P => Q false වෙන්නේ P true වෙලා Q false වුණොත් විතරයි.
+<<576>>
+වම් පැත්තේ: "it is raining" කියන proposition P එක true, ඒක පෙන්නලා තියෙන්නේ on කරපු switch එකක් විදියට; "it is cold" කියන proposition Q එක false, ඒක off කරපු switch එකක්. දකුණු පැත්තේ: bulb එකකට wire කරපු switches. P & Q series විදියට: bulb එක off වෙලාම තියෙනවා (F). P or Q parallel විදියට: bulb එක පත්තු වෙනවා (T). not P ඒක අනිත් පැත්ත හරවනවා: off (F).
+<<577>>
+හැම proposition එකක්ම switch එකක් වගේ: on = true, off = false. & වලට switches දෙකම on වෙන්න ඕනේ, or වලට එකක් විතරක් තිබ්බම ඇති, not වලින් උත්තරේ අනිත් පැත්ත හරවනවා.
+<<578>>
+Light switches එක්කෝ on නැත්නම් off. [[proposition]] එකක් කියන්නේ "it is raining" වගේ එක්කෝ **true** නැත්නම් **false** වෙන statement එකක්. Logic වලින් අපිට ඒවා එකතු කරන්න පුළුවන්, හරියට "raining **and** cold" වගේ.
+<<579>>
+Operators පහේ maths symbol එක, B වල ASCII spelling එක, කියවන වචනය, එක එක true වෙන වෙලාව සහ false වෙන වෙලාව තියෙන table එක: and, or, not, implies, if and only if.
+<<580>>
+තේරුම එකයි, spellings තුනයි. B වලදී ඔයා type කරන්නේ ASCII ටික: &, or, not, =>, <=>.
+<<581>>
+Operators (maths / ASCII): ∧ «&» and · ∨ «or» or · ¬ «not» not · ⇒ «=>» [[implies]] · ⇔ «<=>» if and only if.
+<<582>>
+P1 සහ P2 වෙනුවෙන් not P1, P1 & P2, P1 or P2, P1 => P2 සහ P1 <=> P2 කියන columns තියෙන පාට කරපු truth table එක. &, or සහ => columns වල තියෙන එකම වෙනස් cell එක රවුම් කරලා තියෙනවා.
+<<583>>
+& එක T වෙන්නේ T,T වලට විතරයි; or එක F වෙන්නේ F,F වලට විතරයි; => එක F වෙන්නේ T,F වලට විතරයි; <=> එක T වෙන්නේ දෙකම සමාන වුණාම.
+<<584>>
+Slide එකේ තියෙන [[truth table]] එක (P1, P2 →): **T,T** → not P1 = F, & = T, or = T, => = T, <=> = T · **T,F** → F, F, T, **F**, F · **F,T** → T, F, T, T, F · **F,F** → T, F, F, T, T.
+<<585>>
+ඔයා drive කරනවා නම් ඔයාට licence එකක් තියෙන්නම ඕනේ කියන නීතියට අදාළ truth table එක, එක row එකකට එක cartoon එක ගානේ: licence එකක් ඇතුව drive කරන එක, licence එකක් නැතුව drive කරන එක (police officer කෙනෙක් නවත්තගෙන ඉන්නවා), licence එකක් ඇතුව පයින් යන එක, සහ licence එකක් නැතුව පයින් යන ළමයෙක්. නීතිය කැඩෙන්නේ licence එකක් නැතුව drive කරන එකෙන් විතරයි.
+<<586>>
+P => Q false වෙන්නේ P true වෙලා Q false වුණොත් විතරයි: ඒ කියන්නේ licence එකක් නැතුව drive කරන එක. ඔයා drive කරන්නේ නැත්නම්, නීතිය කඩන්න විදියක් නෑ.
+<<587>>
+ගොඩක් අය වරද්දගන්න එක තමයි «=>». Police officer කෙනෙක් check කරන නීතියක් ගැන හිතන්න: "ඔයා drive කරනවා නම්, ඔයාට licence එකක් තියෙන්නම ඕනේ". ඒක **කැඩෙන්නේ** ඔයා licence එකක් නැතුව drive කළොත් විතරයි. ඔයා drive කරන්නේ නැත්නම්, ඒ නීතියෙන් ඔයා ගැන මොකුත් කියන්නේ නෑ, ඒ නිසා ඒක කැඩෙන්න විදියක් නෑ, එතකොට result එක true.
+<<588>>
+A = F, B = F, C = T වෙද්දී A & B or C වෙනුවෙන් තියෙන evaluation trees දෙකක්. වම් පැත්තේ, precedence එකෙන් තෝරගන්න (A & B) or C: & වලින් F දෙනවා, ඊට පස්සේ or වලින් T දෙනවා. දකුණු පැත්තේ, A & (B or C): or වලින් T දෙනවා, ඊට පස්සේ & වලින් F දෙනවා.
+<<589>>
+යට ඉඳන් උඩට evaluate කරන්න. A & B or C කියන්නේ (A & B) or C කියන එකයි, මොකද or වලට කලින් & bind වෙන නිසා; අනිත් විදියට brackets දැම්මොත් වෙනස් උත්තරයක් එන්න පුළුවන්.

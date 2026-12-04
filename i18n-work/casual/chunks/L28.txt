@@ -1,0 +1,36 @@
+<<745>>
+TopLevel extends Machine_One and includes Machine_Two and Machine_Three. A machine called Other trying to include Machine_Three is crossed out, because Machine_Three already has an includer. A machine called Bigger may include TopLevel.
+<<746>>
+Each machine has at most one includer or extender, but the top machine can itself be included.
+<<747>>
+**Rule:** a machine may be included (or extended) by **at most one** machine, so two controllers can't break each other's invariant. In slide 23, nobody else may INCLUDE or EXTEND «Machine_One», «Machine_Two» or «Machine_Three», but «TopLevel» itself may be included elsewhere.
+<<748>>
+One machine can use several clauses at once: «TopLevel EXTENDS Machine_One INCLUDES Machine_Two, Machine_Three PROMOTES M_Two_Op_1, M_Three_Op_3, M_Three_Op_4». Its interface is its own operations, all of Machine_One's, and the three promoted ones.
+<<749>>
+M2 INCLUDES M1 but has no PROMOTES. Can a user of M2 call M1's operations directly?
+<<750>>
+No. M2's own operations can call them, but they are not on M2's interface. Use «PROMOTES» (some) or «EXTENDS» (all) to expose them.
+<<751>>
+Calling included operations safely
+<<752>>
+Pressing a part's button is fine, as long as you meet that part's precondition and your own rules still hold afterwards.
+<<753>>
+Calling an included operation replaces its formal parameters with the actual ones, and its precondition must then be true. A promoted operation must keep the including machine's invariant; if it might not, wrap it in your own operation with an IF.
+<<754>>
+Locks' opendoor(dd1) calls opening(dd1). Doors defines opening(dd0) with PRE dd0 : DOOR THEN door_position(dd0) := open. An arrow shows dd1 replacing dd0, so the call means PRE dd1 : DOOR THEN door_position(dd1) := open END. opendoor's own PRE already says dd1 : DOOR, so the call is safe.
+<<755>>
+The actual parameter dd1 replaces the formal dd0, and the caller must make the copied precondition true.
+<<756>>
+When an operation of the including machine calls an included one, the **formal** parameters are replaced by the **actual** ones. «opendoor(dd1)» calls «opening(dd1)», so «dd1» replaces «dd0» in «opening»'s body.
+<<757>>
+The included operation's **precondition comes with it**. The caller must guarantee it is true at the call: «opening»'s «dd0 : DOOR» becomes «dd1 : DOOR», which «opendoor»'s own PRE already ensures.
+<<758>>
+M2's invariant is M0_var <= M2_var. Before: M0_var = 50, M2_var = 120, which holds. Promoting M0_modify_M0_var, which adds 100, gives 150 <= 120, which is false. The wrapper M2_SAFE checks IF M0_var + 100 <= M2_var first; 150 <= 120 is false, so the ELSE branch only sets report and M0_var stays 50.
+<<759>>
+A promoted operation can break the includer's invariant; a wrapper with an IF checks first.
+<<760>>
+A promoted operation can **break the including machine's invariant**. In the tutorial, M2 includes M0 with «INVARIANT M0_var <= M2_var», and M0's «M0_modify_M0_var» does «M0_var := M0_var + 100», which can push M0_var above M2_var.
+<<761>>
+Fix: **don't promote it**. Call it inside an M2 operation guarded by the invariant: «report <-- M2_SAFE_M0_modify_M0_var = BEGIN IF M0_var + 100 <= M2_var THEN M0_modify_M0_var || report := M2_INVARIANT_MAINTAINED ELSE report := WOULD_INVALIDATE_M2_INVARIANT END END».
+<<762>>
+Slide check: slide 19 writes the operations with «status(dd1)» and «position(dd0)». In the Safes machines the variables are «lock_status» and «door_position».
