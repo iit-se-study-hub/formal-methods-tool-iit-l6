@@ -674,6 +674,9 @@ function drillQ(s) {
     else { if (code.length) flush(); prose.push(l); }
   }
   flush();
+  /* The last line of wording after the definitions is the actual ask ("Evaluate: …"): bold it, as CP Rehearsal does. */
+  const k = parts.length - 1;
+  if (k > 0 && parts[k].startsWith(`<span class="qtext`)) parts[k] = parts[k].replace(/^<span class="qtext( sb)?"/, `<span class="qtext q-ask"`);
   return parts.join("");
 }
 

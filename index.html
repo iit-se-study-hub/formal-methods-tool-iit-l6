@@ -574,8 +574,13 @@ body.rc-resizing, body.rc-resizing * { user-select: none !important; cursor: inh
 /* Blocks split into short lines; a new sentence gets a little extra space */
 .ln { display: block }
 /* Drill questions: set definitions and expressions as a code block */
-#qa-q .qtext { display: block }
-#qa-q .qtext.sb { margin-top: .45em }
+/* As in CP Rehearsal: the question reads as body text (serif, regular weight, short lines), not a heading; the closing ask is bold. */
+#qa-q { font-family: var(--f-script); font-size: 19px; font-weight: 400; line-height: 1.6; margin: 10px 0 18px; text-wrap: pretty }
+#qa-q .qtext { display: block; max-width: 62ch }
+#qa-q .qtext.sb { margin-top: .7em }
+#qa-q .qtext.q-ask { font-weight: 600; margin-top: .7em }
+#qa-q code { font-size: 15px }
+#qa-q .cheat-row { font-size: 16px; font-weight: 400 }
 #qa-q .qcode { display: block; white-space: pre; overflow-x: auto; margin: .5em 0; padding: 10px 14px; background: var(--sunk); border: 1px solid var(--line);
   border-radius: 8px; font: 400 clamp(14px, 1.7vw, 16px)/1.75 var(--f-mono); font-variant-ligatures: none; color: var(--fg); tab-size: 2 }
 .ln.sb { margin-top: .45em }
