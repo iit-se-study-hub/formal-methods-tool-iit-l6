@@ -175,6 +175,8 @@ svg .unused { fill: var(--muted) }
 .sh .srcwrap { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap }
 .step .body { font-family: var(--f-script); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere }
 .step .body code { font-size: 13.5px }
+/* A code chip in a lesson point stays in one piece: it moves to the next line whole instead of splitting mid-chip (it still wraps inside if longer than the line). */
+.step .body code:not(.cblk) { display: inline-block; max-width: 100%; box-sizing: border-box; line-height: 1.45; margin: 1px 0 }
 .step.flag { background: var(--warn-soft); border-color: var(--warn) }
 .step.flag .chip.layer { background: var(--warn); border-color: var(--warn); color: var(--surface) }
 .step.memo { background: var(--accent-soft); border-color: var(--accent); border-left: 5px solid var(--accent) }

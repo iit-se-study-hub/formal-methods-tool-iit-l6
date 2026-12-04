@@ -32,7 +32,7 @@
     cursor: auto !important; padding: 28px 36px 18px !important; transform: none !important }
   .zc-pop .zc-fade > .step .sh { margin-bottom: 14px; padding-right: 44px }
   .zc-pop .zc-fade > .step .body { font-size: calc(21px * var(--zc-s, 1)); line-height: 1.6 }
-  .zc-pop .zc-fade > .step .body code { font-size: calc(16px * var(--zc-s, 1)) }
+  .zc-pop .zc-fade > .step .body code { font-size: calc(18px * var(--zc-s, 1)) }
   .zc-pop .zc-fade > .chunk pre { font-size: calc(15px * var(--zc-s, 1)) }
   .zc-pop .zc-fade > .chunk .cn, .zc-pop .zc-fade > .w dd { font-size: calc(18px * var(--zc-s, 1)); line-height: 1.6 }
   .zc-pop .zc-fade > .w dt { font-size: calc(22px * var(--zc-s, 1)); padding-right: 44px }
@@ -64,6 +64,7 @@
   .zc-nav .zc-lay[aria-pressed="true"] { background: var(--accent); color: var(--surface) }
   .zc-pop.zc-side .zc-fade > .step .body.zc-hasfig { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start }
   .zc-pop.zc-side .body.zc-hasfig > figure { order: -1; margin: 0 !important }
+  .zc-pop.zc-side.zc-tight .zc-fade > .step .body.zc-hasfig { display: block }   /* little room left beside the AI chat */
   @media (max-width: 760px) { .zc-pop.zc-side .zc-fade > .step .body.zc-hasfig { display: block } .zc-nav .zc-layg { display: none } }
   /* Liquid glass bar (Apple-style): see-through tinted glass with a strong blur, a bright top edge, a soft sheen and
      glass pills inside. Follows each theme through --surface / --fg / --accent. Without backdrop-filter the solid bar above stays. */
@@ -270,18 +271,26 @@
     paintSize();
     open.pop.querySelector(".zc-scroll").scrollTop = 0;
   }
+  /* Width the card can use: the whole window, or the part left of the AI chat panel (ask.js) when that is open
+     at the side, so the chat never covers the card. A bottom sheet (phones) doesn't count. */
+  function room() {
+    const ap = document.querySelector(".ak-panel");
+    if (ap && !ap.hidden && ap.offsetWidth && ap.offsetLeft > 480 && ap.offsetHeight > innerHeight * 0.5) return ap.offsetLeft;
+    return innerWidth;
+  }
   function size() {
-    const wide = side && hasFig(open.card) && innerWidth > 760;
-    const W = Math.min(wide ? 1320 : innerWidth >= 1100 ? 980 : 920, innerWidth - 24);
-    const p = open.pop; p.style.width = W + "px"; p.style.height = "auto";
+    const VW = room();
+    const wide = side && hasFig(open.card) && VW > 760;
+    const W = Math.min(wide ? 1320 : VW >= 1100 ? 980 : 920, VW - 24);
+    const p = open.pop; p.style.width = W + "px"; p.style.height = "auto"; p.classList.toggle("zc-tight", VW < innerWidth && W < 760);
     /* The bar is fixed at the bottom; the card is centred in the space above it. */
     /* The bar keeps the normal card width in every layout, so it never changes size. */
-    const BW = Math.min(innerWidth >= 1100 ? 980 : 920, innerWidth - 24);
-    const b = open.bar; b.style.left = (innerWidth - BW) / 2 + "px"; b.style.width = BW + "px";
+    const BW = Math.min(VW >= 1100 ? 980 : 920, VW - 24);
+    const b = open.bar; b.style.left = (VW - BW) / 2 + "px"; b.style.width = BW + "px";
     glass(b);
     const top0 = 24, bot0 = b.getBoundingClientRect().top - 12;
     const H = Math.min(p.offsetHeight, bot0 - top0);
-    return { left: (innerWidth - W) / 2, top: top0 + Math.max(0, (bot0 - top0 - H) / 2), width: W, height: H };
+    return { left: (VW - W) / 2, top: top0 + Math.max(0, (bot0 - top0 - H) / 2), width: W, height: H };
   }
   /* Liquid glass refraction for the bar: an SVG filter bends the live backdrop inward around the pill's rounded rim,
      and shifts red, green and blue by slightly different amounts there, which gives the coloured edge fringe
@@ -483,4 +492,5 @@
   }, true);
 
   addEventListener("resize", () => { if (open) place(size()); });
+  addEventListener("ak:layout", () => { if (open) place(size()); });   /* the AI chat opened, closed or was resized */
 })();
