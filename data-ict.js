@@ -34,7 +34,7 @@ const ICT = [
   built_in : CAR --> COUNTRY
   built_in = { Ford |-> USA, Toyota |-> Japan, Mini |-> UK, Nissan |-> Japan, Renault |-> France, Ferrari |-> Italy, Fiat |-> Italy, RollsRoyce |-> UK, AstonMartin |-> UK }
 
-Evaluate: (a) LuxuryCars /\ { Mini, AstonMartin } (b) card(built_in) (c) built_in(AstonMartin) (d) BudgetCars - { Ford, Toyota, Nissan, Ferrari } (e) dom(built_in) (f) built_in |> { UK } (g) P(LuxuryCars)`,
+Evaluate: (a) LuxuryCars /\ { Mini, AstonMartin } (b) card(built_in) (c) built_in(AstonMartin) (d) BudgetCars - { Ford, Toyota, Nissan, Ferrari } (e) dom(built_in) (f) built_in |> { UK } (g) POW(LuxuryCars)`,
     lab: ["(a)", "(b)", "(c)", "(d)", "(e)", "(f)", "(g)"],
     o: ["«{AstonMartin}» · 9 · UK · «{Fiat, Renault}» · CAR (all 9) · «{Mini|->UK, RollsRoyce|->UK, AstonMartin|->UK}» · 8 subsets",
       "«{Mini, AstonMartin}» · 9 · UK · «{Fiat, Renault}» · CAR (all 9) · «{Mini, RollsRoyce, AstonMartin}» · 8 subsets",

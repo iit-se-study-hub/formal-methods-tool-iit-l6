@@ -59,6 +59,6 @@ const DRILL_MCQ = [
 const DRILL_LABELS = {
   0: { parts: ["card(B)", "C /\\ 1..5", "B \\/ C", "A - B"] },
   2: { sep: ", ", parts: ["5 : D", "4 : B", "A <: D", "B <: A", "C <<: B", "{2,4} : POW(C)"] },
-  8: { parts: ["Prime ∩ Odd", "Odd − Prime", "card(Prime ∪ Odd)", "card({Prime, Odd})"] },
+  8: { parts: ["Prime /\\ Odd", "Odd - Prime", "card(Prime \\/ Odd)", "card({Prime, Odd})"] },
   46: { parts: ["colSequence(4)", "first", "last"] }
 };

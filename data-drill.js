@@ -2,7 +2,7 @@
    own: true marks answers worked out here because the sheet gives none. */
 const DRILL = [
   /* Lecture 1 in-class set exercise */
-  { topic: "setops", src: "L1-29", see: "L1-24", own: true, q: R`A = {1,…,8},
+  { topic: "setops", src: "L1-29", see: "L1-24", own: true, q: R`A = 1..8,
 B = {1,4,7,9,10},
 C = {2,4,6},
 D = 1..12.
@@ -15,7 +15,7 @@ Evaluate
   { topic: "setdefs", src: "L1-29", see: "L1-26", own: true, q: R`C = {2,4,6}.
 
 List «POW(C)».`, a: R`2³ = 8 subsets: «{}, {2}, {4}, {6}, {2,4}, {2,6}, {4,6}, {2,4,6}».` },
-  { topic: "setops", src: "L1-29", see: "L1-25", own: true, q: R`A = {1,…,8},
+  { topic: "setops", src: "L1-29", see: "L1-25", own: true, q: R`A = 1..8,
 B = {1,4,7,9,10},
 C = {2,4,6},
 D = 1..12.
@@ -30,13 +30,13 @@ True or false:
   { topic: "setdefs", src: "L1-29", see: "L1-26", own: true, q: R`Using set comprehension, define the even numbers less than 20.`, a: R`«{x | x : NAT & x < 20 & x mod 2 = 0}».` },
 
   /* Weekly ICT 1 */
-  { topic: "setops", src: "Q1-01", see: "L1-24", q: R`A = {1,…,10},
+  { topic: "setops", src: "Q1-01", see: "L1-24", q: R`A = 1..10,
 B = {2,4,6,8,10},
 C = {3,4,5,6}.
 
 Evaluate
-  B ∩ C and
-  A − B.`, a: R`«B /\ C = {4,6}» · «A - B = {1,3,5,7,9}».` },
+  B /\ C and
+  A - B.`, a: R`«B /\ C = {4,6}» · «A - B = {1,3,5,7,9}».` },
   { topic: "setdefs", src: "Q1-01", see: "L1-26", q: R`B = {2,4,6,8,10},
 C = {3,4,5,6}.
 
@@ -53,9 +53,9 @@ List a few.`, a: R`2⁴ = **16**: «{}, {3}, {4}, {5}, {6}, {3,4}, …, {3,4,5,6
 Odd = {31,33,52,72,13}.
 
 Evaluate
-  Prime ∩ Odd,
-  Odd − Prime,
-  card(Prime ∪ Odd),
+  Prime /\ Odd,
+  Odd - Prime,
+  card(Prime \/ Odd),
   card({Prime, Odd}).`, a: R`«{31}» · «{33,52,72,13}» · **6** («{21,31,33,52,72,13}») · **2**.` },
 
   /* Weekly ICT 2 */
@@ -68,14 +68,14 @@ N = {y | y:NAT & y<=15 & y mod 2 = 1}.
 
 True or false:
   (a) min(M) < max(N)
-  (b) ⋂P = {4} for P = {{2,4},{4,6,8},{8,10,12}}
-  (c) (3 : M) & (3 /: N)`, a: R`(a) **True**: «0 < 15». (b) **False**: nothing is in all three sets, so «⋂P = {}». (c) **False**: 3 ∈ M, but 3 ∈ N too, so «3 /: N» fails.` },
+  (b) inter(P) = {4} for P = {{2,4},{4,6,8},{8,10,12}}
+  (c) (3 : M) & (3 /: N)`, a: R`(a) **True**: «0 < 15». (b) **False**: nothing is in all three sets, so «inter(P) = {}». (c) **False**: «3 : M», but «3 : N» too, so «3 /: N» fails.` },
   { topic: "setops", src: "Q2-01", see: "L1-25", q: R`M = {x | x:NAT & x<=15 & x mod 3 = 0},
 N = {y | y:NAT & y<=15 & y mod 2 = 1}.
 
 True or false:
   (d) min(M) = min(N) or 3..9 <: N \/ M
-  (e) (M − N) /= (N − M)`, a: R`(d) **False**: 0 ≠ 1, and 4 and 8 are missing from N ∪ M. (e) **True**: «M − N = {0,6,12}» and «N − M = {1,5,7,11,13}».` },
+  (e) (M - N) /= (N - M)`, a: R`(d) **False**: «0 /= 1», and 4 and 8 are missing from «N \/ M». (e) **True**: «M - N = {0,6,12}» and «N - M = {1,5,7,11,13}».` },
 
   /* Weekly ICT 3 */
   { topic: "variables", src: "Q3-01", see: "L2-13", q: R`ParkingLot PROPERTIES:
