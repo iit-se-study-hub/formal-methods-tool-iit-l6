@@ -43,31 +43,6 @@ def graph(gx, gy, names, loops=(), edges=(), sc=1.0, bad_loops=(), node_fill=Non
     for n in names: node(*P[n], n, *(node_fill or {}).get(n, ("white", INK)))
     return P
 
-# ---------------- part 1: the three tests ----------------
-section(135, 1, "The three tests   (draw the pairs as arrows: (x,y) is an arrow x → y)")
-cols = [
-    ("Reflexive", "id(A) <: R", "Every x has a loop (x,x).", "Fails if any x is missing its loop.",
-     dict(loops="123"), "loops on 1, 2, 3",
-     dict(loops="12", bad_loops="3"), "(3,3) is missing  (Q38)"),
-    ("Symmetric", "R~ = R", "Every arrow (x,y) has its way back (y,x).", "Fails if an arrow has no way back.",
-     dict(edges=[("1", "2", INK, True), ("1", "3", INK, True)]), "1 ↔ 2 and 1 ↔ 3",
-     dict(edges=[("1", "2", INK, True), ("2", "3", INK, False, False, -7), ("3", "2", RED, False, True, -7)]), "2 → 3 but no 3 → 2"),
-    ("Transitive", "(R ; R) <: R", "Every 2-step path x → y → z has the shortcut x → z.", "Fails if a path has no shortcut.",
-     dict(edges=[("2", "1"), ("1", "3"), ("2", "3", GRN)]), "2 → 1 → 3, and 2 → 3 is there",
-     dict(edges=[("2", "1"), ("1", "3"), ("2", "3", RED, False, True)]), "2 → 1 → 3 but no 2 → 3  (Q39)"),
-]
-for i, (name, formula, look, fail, ok, okcap, bad, badcap) in enumerate(cols):
-    x0 = 30 + i * 413; cx = x0 + 200
-    p.box((x0, 170, x0 + 400, 660), "#FAFAFD", LINE, 2, 18)
-    p.t((cx, 200), name, B(25), PUR)
-    p.chip(cx, 240, formula, M(21), PUR, "white", PUR, h=36, pad=14)
-    y = p.wrap(cx, 285, look, R(18), 360, INK, center=True)
-    p.wrap(cx, y + 2, fail, R(17), 360, RED, center=True)
-    for gx, spec, cap, ok_ in ((x0 + 105, ok, okcap, True), (x0 + 295, bad, badcap, False)):
-        p.mixed(gx, 368, [("✓ passes" if ok_ else "✗ fails", B(18), GRN if ok_ else RED)], center=True)
-        graph(gx, 480, ["1", "2", "3"], sc=0.8, **spec)
-        p.wrap(gx, 575, cap, R(16), 175, GRN if ok_ else RED, center=True)
-
 # ---------------- part 2: grid check ----------------
 section(712, 2, "Check it with a grid   (Q39:  R = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)})")
 p.box((30, 742, 1250, 1135), PANELS[3], None, 0, 18)
@@ -144,4 +119,95 @@ p.box((20, y0, 1260, 1772), "#F1EFFB", None, 0, 16)
 p.mixed(640, y0 + 32, [("Equivalence:  ", B(20), PUR), ("id(A) <: R   &   R~ = R   &   (R ; R) <: R", M(20), INK)], center=True)
 p.mixed(640, y0 + 74, [("loops everywhere", R(18), INK), ("  ·  ", R(18), MUT), ("every arrow has a way back", R(18), INK),
                        ("  ·  ", R(18), MUT), ("every 2-step path has a shortcut", R(18), INK)], center=True)
+# ---------------- part 1 (redrawn): the three tests, one row each ----------------
+SHIFT = 130                      # part 1 grew by this much; parts 2-3 move down
+old = p
+p = Pic(1280, old.H + SHIFT)
+p.img.paste(old.img.crop((0, 0, 1280, 105)), (0, 0))
+p.img.paste(old.img.crop((0, 680, 1280, old.H)), (0, 680 + SHIFT))
+
+GR = 22  # node radius for part 1
+
+def gnode(xy, s, fill="white", col=INK):
+    x, y = xy
+    p.d.ellipse((x - GR, y - GR, x + GR, y + GR), fill=fill, outline=col, width=3)
+    p.t((x, y + 1), s, M(21), col)
+
+def garrow(a, b, col=INK, dash=False, off=0):
+    (x1, y1), (x2, y2) = a, b
+    ang = math.atan2(y2 - y1, x2 - x1); nx, ny = -math.sin(ang) * off, math.cos(ang) * off
+    s_ = (x1 + GR * math.cos(ang) + nx, y1 + GR * math.sin(ang) + ny)
+    e_ = (x2 - (GR + 3) * math.cos(ang) + nx, y2 - (GR + 3) * math.sin(ang) + ny)
+    p.arrow(s_, e_, col, 3, 13, dash)
+
+def gloop(xy, col=INK, dash=False):
+    x, y = xy; box = (x - 15, y - GR - 30, x + 15, y - GR + 4)
+    if dash:
+        for a0 in range(150, 390, 30): p.d.arc(box, a0, a0 + 15, fill=col, width=3)
+    else: p.d.arc(box, 150, 390, fill=col, width=3)
+    hx, hy = x + 13, y - GR - 4
+    p.d.polygon([(hx + 1, hy + 9), (hx - 6, hy - 3), (hx + 8, hy - 3)], fill=col)
+
+def tri(cx, cy, edges=(), green=(), missing=(), loops="", miss_loops="", hl=""):
+    pos = {"1": (cx - 62, cy + 36), "2": (cx, cy - 36), "3": (cx + 62, cy + 36)}
+    E = set(edges) | set(green) | set(missing)
+    for group, col, dash in ((edges, INK, False), (green, GRN, False), (missing, RED, True)):
+        for a_, b_ in group: garrow(pos[a_], pos[b_], col, dash, 7 if (b_, a_) in E else 0)
+    for n in loops: gloop(pos[n])
+    for n in miss_loops: gloop(pos[n], RED, True)
+    for n in "123": gnode(pos[n], n, REDS if n in hl else "white", RED if n in hl else INK)
+
+def pairs_txt(ps): return "{" + ", ".join(f"({a_},{b_})" for a_, b_ in ps) + "}"
+
+section(135, 1, "The three tests   (draw the pairs as arrows: (x,y) is an arrow x → y)")
+p.t((1250, 135), "dashed red = missing arrow", R(17), RED, "rm")
+
+rows = [
+    ("Reflexive", "id(A) <: R", "Every x has a loop (x,x).", "Fails if any x is missing its loop.", 'no "if": every x',
+     dict(loops="123"), [("1","1"),("2","2"),("3","3")], "1, 2, 3 all have a loop",
+     dict(loops="12", miss_loops="3", hl="3"), [("1","1"),("2","2")], "(3,3) is missing  (Q38)"),
+    ("Symmetric", "R~ = R", "Every arrow (x,y) has its way back (y,x).", "Fails if an arrow has no way back.", '"if" rule',
+     dict(edges=[("1","2"),("2","1"),("1","3"),("3","1")]), [("1","2"),("2","1"),("1","3"),("3","1")], "every arrow has its way back",
+     dict(edges=[("1","2"),("2","1"),("2","3")], missing=[("3","2")]), [("1","2"),("2","1"),("2","3")], "(3,2) is missing"),
+    ("Transitive", "(R ; R) <: R", "Every 2-step path x → y → z has the shortcut x → z.", "Fails if a path has no shortcut.", '"if" rule',
+     dict(edges=[("2","1"),("1","3")], green=[("2","3")]), [("2","1"),("1","3"),("2","3")], "shortcut 2 → 3 is there",
+     dict(edges=[("2","1"),("1","3")], missing=[("2","3")]), [("2","1"),("1","3")], "no shortcut 2 → 3  (Q39)"),
+]
+RH, RG, Y0 = 196, 14, 172
+for i, (name, formula, look, fail, tag, ok, okp, okc, bad, badp, badc) in enumerate(rows):
+    y0 = Y0 + i * (RH + RG); y1 = y0 + RH
+    p.box((30, y0, 410, y1), "#FAFAFD", LINE, 2, 16)
+    p.t((220, y0 + 30), name, B(25), PUR)
+    p.chip(220, y0 + 68, formula, M(20), PUR, "white", PUR, h=34, pad=14)
+    yy = p.wrap(220, y0 + 100, look, R(17), 340, INK, center=True)
+    yy = p.wrap(220, yy + 2, fail, R(16), 340, RED, center=True)
+    for bx, spec, ps, cap, good in ((425, ok, okp, okc, True), (840, bad, badp, badc, False)):
+        col, soft = (GRN, GRNS) if good else (RED, REDS)
+        p.box((bx, y0, bx + 410, y1), "white", col, 3, 16)
+        p.box((bx + 12, y0 + 12, bx + 102, y0 + 42), soft, None, 0, 10)
+        p.mixed(bx + 24, y0 + 27, [("✓ " if good else "✗ ", SY(18), col), ("passes" if good else "fails", B(18), col)])
+        tri(bx + 132, y0 + 110, **spec)
+        tx = bx + 312
+        p.t((tx, y0 + 62), "R =", R(16), MUT)
+        full = pairs_txt(ps)
+        if len(ps) > 3:
+            cut = full.index("(1,3)")
+            p.t((tx, y0 + 88), full[:cut].rstrip(), M(15), INK); p.t((tx, y0 + 108), full[cut:], M(15), INK)
+        else: p.t((tx, y0 + 95), full, M(15), INK)
+        p.wrap(tx, y0 + 138, cap, R(17), 180, col, center=True)
+# ---------------- part 4: worked examples (equivalence vs partial order) ----------------
+import subprocess, tempfile
+from PIL import Image
+tmp = tempfile.mkdtemp()
+subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "eqexamples.py"), tmp], check=True, stdout=subprocess.DEVNULL)
+ex = Image.open(os.path.join(tmp, "examples.png")).convert("RGB")
+ex = ex.crop((0, 92, ex.width, ex.height))
+CUT = 1775                                   # end of part 3, start of the footer
+top, foot = p.img.crop((0, 0, 1280, CUT)), p.img.crop((0, CUT, 1280, p.H))
+p2 = Pic(1280, CUT + 60 + ex.height + foot.height)
+p2.img.paste(top, (0, 0))
+p = p2
+section(CUT + 32, 4, "Equivalence vs partial order: two worked examples on A = {1, 2, 3}")
+p.img.paste(ex, (0, CUT + 60))
+p.img.paste(foot, (0, CUT + 60 + ex.height))
 print(p.save(out))
