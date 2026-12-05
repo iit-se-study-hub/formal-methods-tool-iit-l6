@@ -620,7 +620,7 @@ const SI = {"DECKS.L1.name":"Lecture 1 · හැඳින්වීම සහ set
 "LESSONS.21.pts.2.fig.alt":"වම් පැත්තේ: s = [2, 3, 5, 7, 11] pairs විදියට; dom(s) - {5} = {1, 2, 3, 4}, ඒ නිසා <| එකෙන් මුල් pairs හතර තියාගෙන [2, 3, 5, 7] දෙනවා. දකුණු පැත්තේ: succ එකෙන් හැම position i එකක්ම i+1 ට map කරනවා, ඊට පස්සේ s ඒක බලනවා: 1→2→3, 2→3→5, 3→4→7, 4→5→11, සහ 5→6 ට value එකක් නෑ, ඒ නිසා [3, 5, 7, 11] ලැබෙනවා.",
 "LESSONS.21.pts.2.fig.cap":"front එකෙන් s වල අන්තිම position එක ඇරෙන්න අනිත් හැම position එකකටම s restrict කරනවා; tail එකෙන් succ පාවිච්චි කරලා හැම position එකක්ම එකකින් පහළට shift කරලා, ඊට පස්සේ s කියවනවා.",
 "LESSONS.21.pts.3.t":"ඉස්සරහින් insert කරන එක: «x -> [z1,…,zn] = [x,z1,…,zn]». පිටිපස්සෙන් append කරන එක: «[z1,…,zn] <- y = [z1,…,zn,y]». එතකොට «s = front(s) <- last(s)» සහ «s = first(s) -> tail(s)» වෙනවා.",
-"LESSONS.21.pts.4.t":"**Stack machine**: «stack : seq(NAT)», «stack := []». පිටිපස්ස තමයි උඩ වෙන්නේ. «push(num) = PRE num : NAT THEN stack := stack <- num END». «res <-- pop = PRE stack /= [] THEN stack := front(stack) || res := last(stack) END».",
+"LESSONS.21.pts.4.t":"**Stack machine**: «stack : seq(NAT)», «stack := []». පිටිපස්ස තමයි උඩ වෙන්නේ. Operations දෙක:",
 "LESSONS.21.pts.5.t":"«isEmpty» වලින් «IF stack = [] THEN res := Yes ELSE res := No END» පාවිච්චි කරලා «SETS ANSWER = {Yes, No}» එකෙන් «Yes» හෝ «No» return කරනවා.",
 "LESSONS.21.pts.5.fig.alt":"SETS ANSWER = {Yes, No} සහ IF stack = [] THEN res := Yes ELSE res := No END තියෙන isEmpty operation එකේ code එක. හිස් stack එකකින් res := Yes දෙනවා; [4, 7, 9] කියන stack එකෙන් res := No දෙනවා.",
 "LESSONS.21.pts.5.fig.cap":"isEmpty වලින් මුළු stack එකම [] එක්ක compare කරලා ANSWER කියන පොඩි set එකේ තියෙන value එකකින් උත්තර දෙනවා.",
