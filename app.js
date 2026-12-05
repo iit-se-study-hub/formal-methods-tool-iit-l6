@@ -486,6 +486,21 @@ function go(i) { ti = (i + LESSONS.length) % LESSONS.length; pi = 0; renderTopic
 /* Used by the lesson search (search.js): open a lesson at one of its points (index in L.pts, -1 = top). */
 window.REHEARSAL_SEARCH = {
   short: SHORT, hint: "relations, override, injective",
+  /* ICT Prep questions are searchable too: question text, options, full answer and model B text. */
+  extra: () => typeof ICT === "undefined" ? [] : ICT.map((q, i) => {
+    const Bd = ICT_BADGES[q.b] || {}, grp = ICT_GROUPS[q.g] || "";
+    return {
+      label: "ICT Prep · " + (Bd.label || "") + " · Q" + q.n + " · " + tr("Question") + " " + (i + 1),
+      title: grp || tr("Question") + " " + (i + 1),
+      fields: [{ text: q.q, w: 3 }, { text: (q.o || []).join(" · "), w: 2 }, { text: q.a, w: 2 }, { text: q.code, w: 2 }, { text: grp, w: 4 }],
+      open() {
+        setMode("ict");
+        if (!dList().includes(i)) { dFilter = "all"; dq.filter = "all"; dTopic = ""; dq.topic = ""; dBadge = ""; dq.badge = ""; paintTopicFilter(); }
+        dGo(i);
+        const c = $("qa-card"); if (c) { c.scrollIntoView({ block: "start" }); c.classList.remove("found"); void c.offsetWidth; c.classList.add("found"); }
+      }
+    };
+  }),
   label: (L) => (DECKS[L.lec] && DECKS[L.lec].name) || L.lec,
   open(id, j) {
     const i = LESSONS.findIndex((x) => x.id === id); if (i < 0) return -1;
