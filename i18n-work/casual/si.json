@@ -691,7 +691,7 @@
  "LESSONS.21.pts.4.t": "**Stack machine**: «stack : seq(NAT)», «stack := []». පිටිපස්ස තමයි උඩ වෙන්නේ. Operations දෙක:",
  "LESSONS.21.pts.5.fig.alt": "SETS ANSWER = {Yes, No} සහ IF stack = [] THEN res := Yes ELSE res := No END තියෙන isEmpty operation එකේ code එක. හිස් stack එකකින් res := Yes දෙනවා; [4, 7, 9] කියන stack එකෙන් res := No දෙනවා.",
  "LESSONS.21.pts.5.fig.cap": "isEmpty වලින් මුළු stack එකම [] එක්ක compare කරලා ANSWER කියන පොඩි set එකේ තියෙන value එකකින් උත්තර දෙනවා.",
- "LESSONS.21.pts.5.t": "«isEmpty» වලින් «IF stack = [] THEN res := Yes ELSE res := No END» පාවිච්චි කරලා «SETS ANSWER = {Yes, No}» එකෙන් «Yes» හෝ «No» return කරනවා.",
+ "LESSONS.21.pts.5.t": "«isEmpty» වලින් «ANSWER» set එකෙන් «Yes» හෝ «No» return කරනවා:",
  "LESSONS.21.pts.6.fig.alt": "පිඟන් ගොඩක් (stack) වගේ; උඩ කියන්නේ sequence එකේ පිටිපස්සට. 9 උඩින්ම තියෙන පරණ stack එක [4, 7, 9]. හරි විදිය, parallel ව කරනකොට: front(old) = [4, 7] සහ last(old) = 9, ඒ නිසා res = 9. වැරදි විදිය, එකක් පස්සේ එකක් කළොත්: මුලින් stack එක [4, 7] වෙනවා, ඊට පස්සේ last ගත්තම 7 එනවා.",
  "LESSONS.21.pts.6.fig.cap": "|| එක්ක, last(stack) වලින් පරණ stack එක කියවලා අයින් කරපු පිඟාන වෙන 9 return කරනවා; ඒක පිළිවෙළකට (sequence එකකට) කළොත් වැරදිලා 7 return වෙනවා.",
  "LESSONS.21.pts.6.t": "ඇයි pop වල «||» තියෙන්නේ? කොටස් දෙකම කියවන්නේ **පරණ** stack එක. «last(stack)» කියන්නේ අලුත් අන්තිම එක නෙවෙයි, අයින් කරන item එක.",

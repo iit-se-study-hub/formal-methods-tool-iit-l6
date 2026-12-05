@@ -776,7 +776,7 @@ Source decks:
   - *Figure:* Top row: block x slides onto the front of z1, z2, z3 (x -> s). Bottom row: block y joins the back of z1, z2, z3 (s <- y). — x -> s puts x at the front; s <- y adds y at the back.
 - **Stack machine**: `stack : seq(NAT)`, `stack := []`. The back is the top. The two operations: `[Simple/Lecture/Exam]` _(source: L7-14, L7-16)_
   - *Figure:* Three stacks: start with 3 and 5, push(9) puts 9 on top, pop leaves 3 and 5 and sets 9 aside as res = 9. — push adds to the back (the top); pop returns last(stack) and keeps front(stack).
-- `isEmpty` returns `Yes` or `No` from `SETS ANSWER = {Yes, No}` with `IF stack = [] THEN res := Yes ELSE res := No END`. `[Lecture/Exam]` _(source: L7-15)_
+- `isEmpty` returns `Yes` or `No` from the set `ANSWER`: `[Lecture/Exam]` _(source: L7-15)_
   - *Figure:* The isEmpty operation code with SETS ANSWER = {Yes, No} and IF stack = [] THEN res := Yes ELSE res := No END. An empty stack gives res := Yes; the stack [4, 7, 9] gives res := No. — isEmpty compares the whole stack with [] and answers with a value from the small set ANSWER.
 - Why `||` in pop? Both parts read the **old** stack. `last(stack)` is the item being removed, not the new last one. `[Exam]` _(source: L7-16)_
   - *Figure:* A stack of plates; the top is the back of the sequence. Old stack [4, 7, 9] with 9 on top. Right, in parallel: front(old) = [4, 7] and last(old) = 9, so res = 9. Wrong, one after the other: stack becomes [4, 7] first, then last gives 7. — With ||, last(stack) reads the old stack and returns 9, the plate taken off; done in sequence it would wrongly return 7.
