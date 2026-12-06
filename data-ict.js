@@ -194,17 +194,21 @@ Which body is right?`,
   { b: "p22", n: 6, g: "parts", orig: true, topic: "states",
     q: R`Given the GhostTrainRide machine:
   MACHINE GhostTrainRide
-  SETS PEOPLE = { Joe, Bob, Ian, Mary, Sue, Mia, Tom, Tim, Zoe, Bill }
-  CONSTANTS RideCapacity, MaxQueuing
+  SETS
+    PEOPLE = { Joe, Bob, Ian, Mary, Sue, Mia, Tom, Tim, Zoe, Bill }
+  CONSTANTS
+    RideCapacity, MaxQueuing
   PROPERTIES
     10 <= card(PEOPLE) &
     RideCapacity : NAT1 & RideCapacity < card(PEOPLE) &
     MaxQueuing : NAT1 & MaxQueuing <= ( RideCapacity * 2 )
-  VARIABLES onRide, rideQueue
+  VARIABLES
+    onRide, rideQueue
   INVARIANT
     onRide <: PEOPLE & rideQueue <: PEOPLE & onRide /\ rideQueue = {} &
     card(onRide) <= RideCapacity & card(rideQueue) <= MaxQueuing
-  INITIALISATION onRide := {} || rideQueue := {}
+  INITIALISATION
+    onRide := {} || rideQueue := {}
 
 In plain English: (a) explain the three PROPERTIES predicates (3 marks) (b) explain the five INVARIANT predicates (7 marks).
 
@@ -516,9 +520,12 @@ Which body is right?`,
   { b: "m23", n: 6, g: "write", orig: true, topic: "seqmore",
     q: R`Given the incomplete machine:
   MACHINE Palindromes
-  VARIABLES pals
-  INVARIANT pals <: seq(NAT) & TODO
-  INITIALISATION pals := {}
+  VARIABLES
+    pals
+  INVARIANT
+    pals <: seq(NAT) & TODO
+  INITIALISATION
+    pals := {}
   OPERATIONS
     addEmpty = TODO;
     append(nn) = TODO
@@ -547,7 +554,8 @@ Which invariant is right?`,
     SHAPES = { Circle, Ellipse, Square, Triangle };
     COLOURS = { Red, Yellow, Green, Blue };
     RESPONSES = { Yes, No }
-  VARIABLES tokens
+  VARIABLES
+    tokens
 
 1. tokens records the tokens (shape and colour combinations) created so far: give its invariant and initialisation (2 marks). 2. coloursSeen(shape) returns the set of colours that shape has been created with (3 marks). 3. shapesSeen(colour) returns the set of shapes created with that colour (3 marks). 4. allDone returns Yes if every combination has been created, No otherwise (2 marks).
 
@@ -609,7 +617,23 @@ Which RouteStatus is right?`,
     a: R`(i) one city: just the departure city. (ii) 4 cities = MaxLength: full. (iii) 2 of 4: can be extended. A route with exactly one city is not empty; there is nothing else to fly to yet.` },
 
   { b: "m23", n: 10, g: "parts", orig: true, topic: "states",
-    q: R`Given the GhostTrainRide machine (PEOPLE has 10 people; PROPERTIES: 10 <= card(PEOPLE), RideCapacity : NAT1 & RideCapacity < card(PEOPLE), MaxQueuing : NAT1 & MaxQueuing <= RideCapacity * 2; INVARIANT: onRide <: PEOPLE, rideQueue <: PEOPLE, onRide /\ rideQueue = {}, card(onRide) <= RideCapacity, card(rideQueue) <= MaxQueuing).
+    q: R`Given the GhostTrainRide machine:
+  MACHINE GhostTrainRide
+  SETS
+    PEOPLE = { Joe, Bob, Ian, Mary, Sue, Mia, Tom, Tim, Zoe, Bill }
+  CONSTANTS
+    RideCapacity, MaxQueuing
+  PROPERTIES
+    10 <= card(PEOPLE) &
+    RideCapacity : NAT1 & RideCapacity < card(PEOPLE) &
+    MaxQueuing : NAT1 & MaxQueuing <= ( RideCapacity * 2 )
+  VARIABLES
+    onRide, rideQueue
+  INVARIANT
+    onRide <: PEOPLE & rideQueue <: PEOPLE & onRide /\ rideQueue = {} &
+    card(onRide) <= RideCapacity & card(rideQueue) <= MaxQueuing
+  INITIALISATION
+    onRide := {} || rideQueue := {}
 
 In plain English: 1. explain the three PROPERTIES predicates (3 marks) 2. explain the five INVARIANT predicates (7 marks).
 
@@ -660,9 +684,12 @@ Evaluate: 1. Strings /\ Orchestra 2. card(Orchestra) 3. family(Flute) 4. Instrum
 
   { b: "mk", n: 2, g: "parts", orig: true, topic: "variables",
     q: R`Consider this section of a B specification:
-  VARIABLES lower, upper
-  INVARIANT lower : NAT & upper : NAT & lower <= upper
-  INITIALISATION lower := 0 || upper := 1
+  VARIABLES
+    lower, upper
+  INVARIANT
+    lower : NAT & upper : NAT & lower <= upper
+  INITIALISATION
+    lower := 0 || upper := 1
 
 In your own words, explain the meaning of this section and each part within it.`,
     o: ["It sets up the state: two variables, an invariant giving their types and requiring lower <= upper, and an initialisation (0 and 1) that makes the invariant true",
@@ -773,9 +800,12 @@ Which is right?`,
   { b: "mk", n: 6, g: "parts", orig: true, topic: "states",
     q: R`Consider:
   MACHINE numbers
-  VARIABLES left, right
-  INVARIANT left <: NAT & right <: NAT & left <: right
-  INITIALISATION left := {} || right := {1}
+  VARIABLES
+    left, right
+  INVARIANT
+    left <: NAT & right <: NAT & left <: right
+  INITIALISATION
+    left := {} || right := {1}
   OPERATIONS
     extend = BEGIN left := left \/ {card(right)} || right := right \/ {card(left)} END
   END
@@ -789,9 +819,12 @@ Give the state 1. after initialisation (2) 2. after extend (3) 3. after extend a
     a: R`«||» updates both **at the same time**, each using the old values. Start: left = {}, right = {1}. extend: left gets card(right) = 1, right gets card(left) = 0, so left = {1}, right = {0, 1}. extend again: left gets card({0, 1}) = 2, right gets card({1}) = 1 (already there), so left = {1, 2}, right = {0, 1}. «left <: right» holds in the first two, but not the third (2 ∉ right).` },
   { b: "mks", n: 6, g: "parts", topic: "states",
     q: R`Consider:
-  VARIABLES a, b
-  INVARIANT a <: NAT & b <: NAT & b <: a
-  INITIALISATION a := {0} || b := {}
+  VARIABLES
+    a, b
+  INVARIANT
+    a <: NAT & b <: NAT & b <: a
+  INITIALISATION
+    a := {0} || b := {}
   OPERATIONS
     step = BEGIN a := a \/ {card(b) + 1} || b := b \/ {card(a)} END
 
@@ -806,12 +839,18 @@ Give the states after initialisation, after one step and after a second step. Do
   { b: "mk", n: 7, g: "parts", orig: true, topic: "machine",
     q: R`The structure of an abstract machine:
   MACHINE MyMachine
-  SETS S1 = { aa, bb }, S2 = {}
-  CONSTANTS C1
-  PROPERTIES C1 <: S1 & C1 = { aa }
-  VARIABLES xx, yy
-  INVARIANT xx : S1 & yy : C1 & xx /= yy
-  INITIALISATION xx := bb || yy := aa
+  SETS
+    S1 = { aa, bb }, S2 = {}
+  CONSTANTS
+    C1
+  PROPERTIES
+    C1 <: S1 & C1 = { aa }
+  VARIABLES
+    xx, yy
+  INVARIANT
+    xx : S1 & yy : C1 & xx /= yy
+  INITIALISATION
+    xx := bb || yy := aa
   END
 
 Explain the role that each part plays in specifying the machine.`,
@@ -821,7 +860,15 @@ Explain the role that each part plays in specifying the machine.`,
       "SETS: the basic types · CONSTANTS: fixed values built from them · PROPERTIES: define the constants · VARIABLES: the changing state · INVARIANT: always true of it · INITIALISATION: may break the invariant"],
     a: R`Mock marking: **SETS** define the underlying data types used by the other parts (1). **CONSTANTS** are derived types or values defined from the sets, including built-in ones like NAT (2). **PROPERTIES** give the actual definitions of the constants, here C1 = {aa} (2). **VARIABLES** hold values (possibly sets, relations, …) that can change over time (2). **INVARIANT** states what the variables must always satisfy: xx is in S1, yy is in C1, and they differ (2). **INITIALISATION** gives starting values to all the variables, which satisfy the invariant (1).` },
   { b: "mks", n: 7, g: "parts", topic: "machine",
-    q: R`Same MyMachine (S1 = {aa, bb}, C1 = {aa}, INVARIANT xx : S1 & yy : C1 & xx /= yy). Which INITIALISATION is the only valid one?`,
+    q: R`Same MyMachine:
+  SETS
+    S1 = { aa, bb }
+  PROPERTIES
+    C1 <: S1 & C1 = { aa }
+  INVARIANT
+    xx : S1 & yy : C1 & xx /= yy
+
+Which INITIALISATION is the only valid one?`,
     o: ["«xx := bb || yy := aa»", "«xx := aa || yy := aa»", "«xx := bb || yy := bb»", "«xx := aa || yy := bb»"],
     a: R`yy must be in C1, so yy = aa. xx must then differ from yy, so xx = bb. Every other choice breaks «yy : C1» or «xx /= yy».` },
 
@@ -1080,9 +1127,12 @@ What does each call report, and what is seats at the end?`,
   { b: "p23", n: 6, g: "write", orig: true, topic: "operations",
     q: R`Given:
   MACHINE TwoSets
-  VARIABLES First, Second
-  INVARIANT First <: NAT & Second <: NAT
-  INITIALISATION First := {} || Second := {}
+  VARIABLES
+    First, Second
+  INVARIANT
+    First <: NAT & Second <: NAT
+  INITIALISATION
+    First := {} || Second := {}
   OPERATIONS
     addFirst(nn) = PRE nn : NAT THEN First := First \/ {nn} END;
     addSecond(nn) = PRE nn : NAT THEN Second := Second \/ {nn} END
@@ -1111,7 +1161,8 @@ Which is right?`,
     BRANDS = { BMW, Citroen, Ferrari, Fiat, Ford, Renault, Rover };
     COLOURS = { Black, White, Red, Orange, Yellow, Green, Blue, Purple };
     RESPONSE = { Yes, No }
-  VARIABLES seenCars
+  VARIABLES
+    seenCars
 
 a) seenCars records the cars (brand and colour combinations) seen so far: give its invariant and initialisation (2 marks). b) coloursSeen(brand) returns the number of colours that brand has been seen in (4 marks). c) hasWinningBrand returns Yes if we have seen at least 3 different colours of any one brand, and No otherwise (4 marks).
 
@@ -1162,7 +1213,8 @@ What does that mean?`,
   SETS
     CITY = { Colombo, Dehiwala, Panadura, Wadduwa, Kalutara, Ambalangoda, Hikkaduwa, Galle, Matara };
     MESSAGE = { City_Added, Departure_City_Removed, ERROR_City_Already_In_Route, ERROR_Route_Empty, ERROR_Train_Route_Full }
-  VARIABLES railroute
+  VARIABLES
+    railroute
 
 Define: a) the INVARIANT (2) b) the INITIALISATION (2) c) AppendStationToRoute(city), adding a city to the end and reporting success or the error (3) d) RemoveDepartureStationFromRoute, removing the first city and reporting success or the error (3).
 
@@ -1205,8 +1257,10 @@ What are the four reports and the final route?`,
   SETS
     SYMBOLS = { XX, OO };
     REPORTS = { Not_On_Grid, Occupied, Placed_Symbol }
-  CONSTANTS Grid
-  VARIABLES Noughts, Crosses
+  CONSTANTS
+    Grid
+  VARIABLES
+    Noughts, Crosses
 
 Define (2 marks each): a) the PROPERTIES for Grid b) the INVARIANT c) the INITIALISATION d) report <-- placeSymbol(xx, yy, symbol), which places the symbol or reports why not (occupied, or not on the grid) e) squares <-- freeSquares, returning the squares with no OO or XX.
 

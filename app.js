@@ -724,7 +724,11 @@ function drillQ(s) {
   const parts = []; let code = [], prose = [], gap = false;
   const flush = () => {
     if (prose.length) { proseParts(prose.join("\n"), gap && parts.length).forEach((p) => parts.push(p)); prose = []; gap = false; }
-    if (code.length) { parts.push(`<span class="qcode">${code.map((l) => esc(tidy(l))).join("\n")}</span>`); code = []; gap = false; }
+    if (code.length) {
+      /* Keep each line's indent relative to the block's least-indented line, so clause bodies sit under their headers. */
+      const lead = (l) => l.match(/^ */)[0].length, min = Math.min(...code.map(lead));
+      parts.push(`<span class="qcode">${code.map((l) => " ".repeat(lead(l) - min) + esc(tidy(l))).join("\n")}</span>`); code = []; gap = false;
+    }
   };
   for (const l of s.split("\n")) {
     if (!l.trim()) { flush(); gap = true; continue; }
