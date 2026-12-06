@@ -614,7 +614,25 @@ const marks = store.get("marks", {});
      perm: on-screen option order per question   ans: option picked per question (0 = right)
      at:   the question showing (index into DSET), or -1 for the results page   topic, filter: the view.
    The number bar shows the questions in the current view by their number (1–50), coloured by result. */
-const fmtOpt = (s) => esc(s).replace(/«([^»]*)»/g, "<code>$1</code>");
+/* A long B operation body (IF / PRE / SELECT … THEN … END) is laid out one clause per line, indented like the
+   slides, instead of wrapping mid-statement. Short code stays inline. */
+function bBlock(c) {
+  if (c.length < 60 || !/\b(IF|PRE|SELECT)\b[\s\S]*\bTHEN\b/.test(c)) return null;
+  const lines = [], ind = (d) => "  ".repeat(Math.max(0, d));
+  let cur = "", d = 0;
+  const push = () => { if (cur.trim()) lines.push(ind(d) + cur.trim()); cur = ""; };
+  for (const t of c.split(/\b(IF|PRE|SELECT|THEN|ELSIF|ELSE|END)\b/)) {
+    if (t === "IF" || t === "PRE" || t === "SELECT") { push(); cur = t + " "; }
+    else if (t === "THEN") { cur += "THEN"; push(); d++; }
+    else if (t === "ELSIF") { push(); d--; cur = "ELSIF "; }
+    else if (t === "ELSE") { push(); d--; cur = "ELSE"; push(); d++; }
+    else if (t === "END") { push(); d--; cur = "END"; push(); }
+    else cur += t.trim() ? (cur && !cur.endsWith(" ") ? " " : "") + t.trim() + " " : "";
+  }
+  push();
+  return d === 0 ? lines.join("\n") : null;
+}
+const fmtOpt = (s) => esc(s).replace(/«([^»]*)»/g, (m, c) => { const b = bBlock(c); return b ? `<code class="bblk">${b}</code>` : "<code>" + c + "</code>"; });
 /* An option that answers several parts gets each part labelled with its expression (DRILL_LABELS in data-drill-mcq.js). */
 function optHTML(qi, o) {
   const L = DLAB[qi];
