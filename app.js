@@ -682,12 +682,22 @@ function dGo(at) { dq.at = at; saveDq(); renderDrill(); }
 /* Wording with part labels on one line ("Evaluate: (a) X (b) Y …") becomes a lead line plus one row per part:
    the label as a small tag, then the part. A part that is an expression (no plain English) is shown in the code font. */
 const PART_RE = /(^|\s)(\((?:[a-h]|i{1,3}|iv|v)\))\s/g;
+/* "1. X 2. Y" and "a) X b) Y" too, but only when the labels count up from 1 or a, so a sentence ending "… of 3." stays prose. */
+const PART_RE2 = /(^|\s)([1-9]\.|[a-h]\))\s/g;
+function splitParts(line) {
+  const bits = line.split(PART_RE);
+  if (bits.length >= 4) return bits;
+  const b2 = line.split(PART_RE2), labs = [];
+  for (let i = 2; i < b2.length; i += 3) labs.push(b2[i]);
+  const ok = labs.length >= 2 && labs.every((l, k) => l === (k + 1) + "." || l === String.fromCharCode(97 + k) + ")");
+  return ok ? b2 : bits;
+}
 const MATH_WORDS = new Set(["card", "dom", "ran", "pow", "iseq", "seq", "first", "last", "front", "tail", "rev", "conc", "size", "max", "min", "union", "inter", "prj1", "prj2", "skip", "begin", "end", "pre", "then", "else", "var", "not", "and", "bool", "true", "false"]);
-const isExpr = (t) => /[\\/{}|<>\[\]=:+*-]|\w\(/.test(t) && (t.match(/\b[a-z]{3,}\b/g) || []).filter((w) => !MATH_WORDS.has(w)).length < 2;
+const isExpr = (t) => /[\\/{}|<>\[\]=:+*^-]|\w\(/.test(t) && (t.match(/\b[a-z]{3,}\b/g) || []).filter((w) => !MATH_WORDS.has(w)).length < 2;
 function proseParts(text, sb) {
   const out = [];
   for (const line of text.split("\n")) {
-    const bits = line.split(PART_RE);   /* [lead, space, label, text, space, label, text, …] */
+    const bits = splitParts(line);   /* [lead, space, label, text, space, label, text, …] */
     const gapCls = !out.length && sb ? " sb" : "";
     if (bits.length < 4) {
       const last = out[out.length - 1];
