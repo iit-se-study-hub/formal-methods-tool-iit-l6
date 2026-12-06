@@ -234,10 +234,10 @@ Which state breaks the invariant?`,
 (b) getOnRide(person): the person leaves the queue and gets on the ride (5 marks)
 
 Which getOnRide is right?`,
-    o: ["«PRE person : rideQueue & card(onRide) < RideCapacity THEN rideQueue := rideQueue - {person} || onRide := onRide \/ {person} END»",
-      "«PRE person : PEOPLE & card(onRide) < RideCapacity THEN rideQueue := rideQueue - {person} || onRide := onRide \/ {person} END»",
-      "«PRE person : rideQueue & card(onRide) <= RideCapacity THEN rideQueue := rideQueue - {person} || onRide := onRide \/ {person} END»",
-      "«PRE person : rideQueue & card(onRide) < RideCapacity THEN onRide := onRide \/ {person} END»"],
+    o: ["«PRE person : rideQueue & card(onRide) < RideCapacity THEN rideQueue := rideQueue - {person} || onRide := onRide \\/ {person} END»",
+      "«PRE person : PEOPLE & card(onRide) < RideCapacity THEN rideQueue := rideQueue - {person} || onRide := onRide \\/ {person} END»",
+      "«PRE person : rideQueue & card(onRide) <= RideCapacity THEN rideQueue := rideQueue - {person} || onRide := onRide \\/ {person} END»",
+      "«PRE person : rideQueue & card(onRide) < RideCapacity THEN onRide := onRide \\/ {person} END»"],
     a: R`getOnRide must only move someone who **is in the queue**, and only when there is room: «card(onRide) < RideCapacity» (with «<=» a full ride could take one more and break the invariant). Both variables change together with «||»; if the person stays in the queue they'd be in both sets, breaking «onRide /\ rideQueue = {}». joinRideQueue needs: a known person, not already queuing, not on the ride, and space in the queue.`,
     code: R`joinRideQueue( person ) =
   PRE person : PEOPLE & person /: rideQueue & person /: onRide &
@@ -258,7 +258,7 @@ getOnRide( person ) =
     END
 
 Which invariant predicates can this break?`,
-    o: ["«onRide /\ rideQueue = {}» and «card(rideQueue) <= MaxQueuing»",
+    o: ["«onRide /\\ rideQueue = {}» and «card(rideQueue) <= MaxQueuing»",
       "Only «card(rideQueue) <= MaxQueuing»: someone on the ride can't call it",
       "«rideQueue <: PEOPLE» and «card(onRide) <= RideCapacity»",
       "None: the precondition already makes every predicate safe"],
@@ -513,7 +513,7 @@ END` },
 Which body is right?`,
     o: ["«IF needs(gg) <: dom(stock |> NAT1) THEN ans := Yes ELSE ans := No END»",
       "«IF needs(gg) <: dom(stock) THEN ans := Yes ELSE ans := No END»",
-      "«IF needs(gg) /\ dom(stock |> NAT1) /= {} THEN ans := Yes ELSE ans := No END»",
+      "«IF needs(gg) /\\ dom(stock |> NAT1) /= {} THEN ans := Yes ELSE ans := No END»",
       "«IF needs(gg) <: ran(stock |> NAT1) THEN ans := Yes ELSE ans := No END»"],
     a: R`«stock |> NAT1» keeps the parts with a count of at least 1; its domain is the set of parts in stock. gg can be made when **all** its parts are in that set: a subset test. «dom(stock)» is every part (counts of 0 too). A non-empty intersection only means one part is there. The range holds counts, not parts. Wrap as «ans <-- canMake(gg) = PRE gg : GADGET THEN IF … END END».` },
 
@@ -541,10 +541,10 @@ Which invariant is right?`,
     a: R`A palindrome reads the same backwards, so it equals its reverse, and this must hold for **every** sequence in pals (∀, not ∃). Matching only first and last misses e.g. «[1, 2, 3, 1]». «first»/«last» also fail on the empty sequence. Operations: «addEmpty = BEGIN pals := pals \/ {[]} END» and «append(nn) = PRE nn : NAT THEN pals := { ss | #tt.(tt : pals & ss = (nn -> tt) <- nn) } END». Wrapping a palindrome in the same number on both sides keeps it a palindrome, so the invariant still holds.` },
   { b: "m23s", n: 6, g: "write", topic: "seqmore",
     q: R`Same Palindromes machine. Which new operation keeps the invariant «!ss.(ss : pals => ss = rev(ss))» true?`,
-    o: ["«addPair(nn) = PRE nn : NAT THEN pals := pals \/ {[nn, nn]} END»",
-      "«addPair(nn) = PRE nn : NAT THEN pals := pals \/ {[nn, nn + 1]} END»",
+    o: ["«addPair(nn) = PRE nn : NAT THEN pals := pals \\/ {[nn, nn]} END»",
+      "«addPair(nn) = PRE nn : NAT THEN pals := pals \\/ {[nn, nn + 1]} END»",
       "«addFront(nn) = PRE nn : NAT THEN pals := { nn -> ss | ss : pals } END»",
-      "«addAll(ss) = PRE ss : seq(NAT) THEN pals := pals \/ {ss} END»"],
+      "«addAll(ss) = PRE ss : seq(NAT) THEN pals := pals \\/ {ss} END»"],
     a: R`«[nn, nn]» reads the same both ways, so adding it is safe. «[nn, nn + 1]» is not a palindrome. Putting nn only at the front breaks every non-empty palindrome (e.g. «[3]» becomes «[nn, 3]»). Adding any sequence ss could add a non-palindrome unless the precondition also says «ss = rev(ss)».` },
 
   { b: "m23", n: 7, g: "write", orig: true, topic: "restrict",
@@ -784,7 +784,7 @@ How does it differ from the PRE version?`,
 Which pair of INITIALISATION and buy update is right?`,
     o: ["«inventory := FRUIT * {0}» and «inventory := inventory <+ {fruit |-> inventory(fruit) + 1}»",
       "«inventory := {}» and «inventory := inventory <+ {fruit |-> inventory(fruit) + 1}»",
-      "«inventory := FRUIT * {0}» and «inventory := inventory \/ {fruit |-> 1}»",
+      "«inventory := FRUIT * {0}» and «inventory := inventory \\/ {fruit |-> 1}»",
       "«inventory := FRUIT * {0}» and «inventory(fruit) = inventory(fruit) + 1»"],
     a: R`With «inventory : FRUIT --> NAT» (total), every fruit needs a starting count: «FRUIT * {0}» pairs each fruit with 0 («{}» is not total, and «inventory(fruit)» would be undefined). To add one, **override** that fruit's pair; «\/» would add a second pair and stop it being a function. Assignment is «:=» (the mock's own answer has a slip, «inventory = …»). Updated clauses: VARIABLES budget, inventory; INVARIANT «budget : NAT & inventory : FRUIT --> NAT»; buy's THEN: «budget := budget - FruitPrice(fruit) || inventory := inventory <+ {fruit |-> inventory(fruit) + 1}».` },
   { b: "mks", n: 5, g: "write", topic: "override",
@@ -1142,16 +1142,16 @@ Add an operation lastUnique which returns the largest element of First which is 
     o: ["«rr <-- lastUnique = PRE First - Second /= {} THEN rr := max(First - Second) END»",
       "«rr <-- lastUnique = PRE First /= {} THEN rr := max(First - Second) END»",
       "«rr <-- lastUnique = BEGIN rr := max(First - Second) END»",
-      "«rr <-- lastUnique = PRE First - Second /= {} THEN rr := max(First /\ Second) END»"],
+      "«rr <-- lastUnique = PRE First - Second /= {} THEN rr := max(First /\\ Second) END»"],
     a: R`"In First but not in Second" is «First - Second». «max» of an empty set is undefined, so the precondition must say that **difference** is non-empty. First being non-empty isn't enough (First = Second = {3} leaves nothing). It only reports, so the state doesn't change. «First /\ Second» is the opposite: the shared elements.` },
   { b: "p23s", n: 6, g: "write", topic: "operations",
     q: R`Add an operation to TwoSets that returns the smallest number that is in both First and Second.
 
 Which is right?`,
-    o: ["«rr <-- firstShared = PRE First /\ Second /= {} THEN rr := min(First /\ Second) END»",
-      "«rr <-- firstShared = PRE First /= {} & Second /= {} THEN rr := min(First /\ Second) END»",
-      "«rr <-- firstShared = PRE First /\ Second /= {} THEN rr := min(First \/ Second) END»",
-      "«rr <-- firstShared = PRE First /\ Second /= {} THEN First := First - {min(First)} END»"],
+    o: ["«rr <-- firstShared = PRE First /\\ Second /= {} THEN rr := min(First /\\ Second) END»",
+      "«rr <-- firstShared = PRE First /= {} & Second /= {} THEN rr := min(First /\\ Second) END»",
+      "«rr <-- firstShared = PRE First /\\ Second /= {} THEN rr := min(First \\/ Second) END»",
+      "«rr <-- firstShared = PRE First /\\ Second /= {} THEN First := First - {min(First)} END»"],
     a: R`"In both" is the intersection. min needs a non-empty set, and two non-empty sets can still share nothing ({1} and {2}), so the precondition must be about the intersection itself. The union would include numbers in only one set. The last option changes the state and returns nothing.` },
 
   { b: "p23", n: 7, g: "write", orig: true, topic: "restrict",
@@ -1265,10 +1265,10 @@ What are the four reports and the final route?`,
 Define (2 marks each): a) the PROPERTIES for Grid b) the INVARIANT c) the INITIALISATION d) report <-- placeSymbol(xx, yy, symbol), which places the symbol or reports why not (occupied, or not on the grid) e) squares <-- freeSquares, returning the squares with no OO or XX.
 
 Which INVARIANT is right?`,
-    o: ["«Noughts <: Grid & Crosses <: Grid & Noughts /\ Crosses = {}»",
-      "«Noughts <: Grid & Crosses <: Grid & Noughts \/ Crosses = Grid»",
+    o: ["«Noughts <: Grid & Crosses <: Grid & Noughts /\\ Crosses = {}»",
+      "«Noughts <: Grid & Crosses <: Grid & Noughts \\/ Crosses = Grid»",
       "«Noughts : Grid & Crosses : Grid & Noughts /= Crosses»",
-      "«Noughts <: NAT & Crosses <: NAT & Noughts /\ Crosses = {}»"],
+      "«Noughts <: NAT & Crosses <: NAT & Noughts /\\ Crosses = {}»"],
     a: R`a) «Grid = (1..4) * (1..4)»: the 16 squares as pairs «row |-> column». b) Each variable is a **set of squares**, and no square holds both symbols. Requiring the union to be the whole grid would make the empty start invalid. Single squares («:») only hold one position. c) «Noughts := {} || Crosses := {}». d) and e) below.`,
     code: R`report <-- placeSymbol( xx, yy, symbol ) =
   PRE xx : INT & yy : INT & symbol : SYMBOLS
@@ -1285,10 +1285,10 @@ squares <-- freeSquares =
   squares := Grid - ( Noughts \/ Crosses )` },
   { b: "p23s", n: 10, g: "write", topic: "relations",
     q: R`In NoughtsCrosses (Grid = (1..4) * (1..4)), 3 noughts and 2 crosses have been placed. What does freeSquares return, and how many squares is that?`,
-    o: ["«Grid - (Noughts \/ Crosses)», 11 squares",
-      "«Grid - (Noughts /\ Crosses)», 16 squares",
+    o: ["«Grid - (Noughts \\/ Crosses)», 11 squares",
+      "«Grid - (Noughts /\\ Crosses)», 16 squares",
       "«Grid - Noughts - Crosses», 13 squares",
-      "«(Noughts \/ Crosses) - Grid», 0 squares"],
+      "«(Noughts \\/ Crosses) - Grid», 0 squares"],
     a: R`Free squares are those in the grid with no symbol: the grid minus the union of both sets. 16 − (3 + 2) = **11** (no square is in both, by the invariant). Taking away the intersection removes nothing, since it is always empty. «Grid - Noughts - Crosses» is the same set as the right answer, but it has 11 elements, not 13.` }
 ];
 ICT.forEach((q) => { if (q.marks == null) q.marks = 10; q.orig = !/s$/.test(q.b); });
